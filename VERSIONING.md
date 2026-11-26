@@ -10,13 +10,17 @@ User rule, effective 2026-11-12. This replaces the earlier rule that every versi
 
 ## Current state
 
-- Current version: **v6.2**
+- Current version: **v6.3**
 - Pending separate single-entry requests: **0 / 5**
-- Next automatic single-entry version bump: **v6.3**, after five more qualifying requests. A batch request can trigger it sooner.
+- Next automatic single-entry version bump: **v6.4**, after five more qualifying requests. A batch request can trigger it sooner.
 
-## Current cycle — toward v6.3
+## Current cycle — toward v6.4
 
 No pending separate single-entry additions.
+
+## Completed release — v6.3
+
+The 2026-11-26 batch request gave every extinct group on the flashcards real genera: restored Aepyornis, Dinornis, Mammut and Chaeropus as separate boxes, and added Mullerornis, Zygolophodon, Eurypterus, Meganeuropsis, Thoatherium, Pachyrukhos, Protosphyraena, Gobiatherium, Brazilosaurus and Koolasuchus. This triggers exactly one +0.1 bump to v6.3 and leaves the separate-entry counter at 0/5 toward v6.4. The flashcard changes in the same request (genera-only deck, dividers, Copy name, picture layout) do not count as additions.
 
 ## Completed release — v6.2
 

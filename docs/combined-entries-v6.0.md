@@ -68,3 +68,7 @@ The v6.0 additions of Daubentonia, Heterocephalus, Balaeniceps, Sagittarius, Mit
 ## Verification
 
 994 plotted taxa / 993 links. Both charts have matching parents, scientific titles, subtitles, ranks and accents (documented context overrides retained). Exactly the 50 authorized leaf nodes were removed, with no unexpected removals or parent changes. One LUCA root, no runtime errors, no node/card overlaps, no clipped card names and no card-chart connectors crossing unrelated cards. Card world 52556 × 4400. All 50 former genus names find their family on both views (100 checks); aliases match by key/value. Expanded isolated-browser editor tests cover original genus/family keys, independent notes, preserved image data/captions, reloads, cross-view access, backup/export/restore, unsaved-switch rejection and acceptance, desktop/phone/read-only views, and returning to a family without its own saved record. No fixture content is published; entry-content.js remains unchanged.
+
+## Restored in v6.3 (2026-11-26)
+
+At the user's request, four removed genus boxes are separate boxes again inside their retained families: Aepyornis (Aepyornithidae), Dinornis (Dinornithidae), Mammut (Mammutidae) and Chaeropus (Chaeropodidae). Their scientific names, saved notes and images use the same storage keys as before, and their entry-groups.js mappings were kept, so the family windows still link to them. Mullerornis and Zygolophodon were added beside Aepyornis and Mammut. The other 46 combined boxes are unchanged.
