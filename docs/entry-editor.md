@@ -38,3 +38,7 @@ Never turn off editing before obtaining and preserving the user's latest backup.
 `tools/verify-entry-editor.cjs` requires Playwright. Run it with Node and set `ATLAS_CHROME_PATH` if using an installed Chrome executable. Set `ATLAS_D3_PATH` to a local D3 bundle for offline verification, or allow the page's existing CDN dependency. The test routes site files from this repository to an isolated test origin and does not modify repository files or user browser data.
 
 Checks cover single-click highlighting, clicking selected entries after a delay, changing selection, enlarged images on desktop/phone/read-only views, actual chart activation in both views, text and image saving, captions, reloads, shared records, conflicting tabs, unsaved-close protection, backup download/restoration in a fresh browser, narrow phone layout, image removal, independent entries, invalid imports, read-only publication, safe plain-text rendering and backup recovery when browser storage fails, plus combined-box access to original family/genus keys, text and images, separate saves, unsaved-switch protection, backups/restoration and desktop/D3/phone/read-only access.
+
+## Flashcards
+
+The Extinct Flashcards page (gear menu, then Flashcards) reads and adds images in this same browser storage. A picture added on a flashcard appears in that entry's information window, and pictures added here appear on its flashcard. Backups made here include them.

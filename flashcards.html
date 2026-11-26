@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Extinct Flashcards - Animal Atlas</title><link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{--bg:#102f30;--panel:#173a37;--panel2:#1b4842;--line:#587b72;--txt:#eef6ef;--muted:#9fc3b4;--hover:#2f6a5f}
+html[data-theme=midnight]{--bg:#0c1222;--panel:#18223d;--panel2:#1c2848;--line:#3d4c80;--muted:#a9b8e8;--hover:#2a3a6a}
+html[data-theme=charcoal]{--bg:#151515;--panel:#262626;--panel2:#2c2c2c;--line:#555;--muted:#c4c4c4;--hover:#3a3a3a}
+html[data-theme=forest]{--bg:#0e2213;--panel:#1a3a22;--panel2:#1f4428;--line:#4d7d56;--muted:#a8d5ae;--hover:#2c5a36}
+html[data-theme=dark]{--bg:#000;--panel:#111;--panel2:#141414;--line:#333;--muted:#bdbdbd;--hover:#262626}
+html[data-theme=fossil]{--bg:#3a2a1d;--panel:#33251a;--panel2:#3f2d1f;--line:#7d5d3e;--muted:#e3c79c;--hover:#5a4129}
+html[data-theme=trex]{--bg:#22252a;--panel:#25282d;--panel2:#2a2e34;--line:#555c66;--muted:#cbd1da;--hover:#3a3f47}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--txt);font:13px ui-monospace,Consolas,monospace;display:flex;flex-direction:column;min-height:100vh}
+a{color:var(--muted)}
+button{font:inherit;color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{background:var(--hover);border-color:var(--txt)}
+button:focus-visible,.fc-card:focus-visible{outline:2px solid var(--muted);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:38px;height:38px;flex:none}
+h1{font:700 24px Georgia,serif;margin:0;white-space:nowrap}
+.sub{color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+.links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.links a{text-decoration:none;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:7px 11px;color:var(--txt);white-space:nowrap}
+.links a:hover{background:var(--hover);border-color:var(--txt)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;padding:18px 16px 26px;gap:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;max-width:760px}
+.chip{border-radius:999px;padding:6px 12px}
+.chip[aria-pressed=true]{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+.progress{width:min(640px,100%);height:5px;background:var(--panel2);border-radius:9px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--muted);width:0;transition:width .2s}
+.fc-card{width:min(640px,100%);height:min(440px,62vh);min-height:330px;perspective:1600px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.fc-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s ease}
+.fc-card.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-card.instant .fc-inner{transition:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:2px solid var(--line);background:var(--panel);box-shadow:0 14px 40px #0008;overflow:hidden}
+.front{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;border-color:var(--rank,#a1887f)}
+.front .rank{position:absolute;top:16px;left:18px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--rank,#a1887f);border:1px solid var(--rank,#a1887f);border-radius:999px;padding:3px 10px}
+.front .num{position:absolute;top:18px;right:20px;color:var(--muted);font-size:11px}
+.front .name{font:700 clamp(30px,6vw,48px) Georgia,serif;line-height:1.1;word-break:break-word}
+.front .dag{color:#ff5a5a;margin-right:.2em}
+.front .tip{position:absolute;bottom:16px;color:var(--muted);font-size:11px}
+.back{transform:rotateY(180deg);display:flex;flex-direction:column;padding:20px 22px;gap:10px;overflow:auto;cursor:pointer}
+.back .head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.back .bname{font:700 22px Georgia,serif}
+.back .meta{color:var(--muted);font-size:11px}
+.back .bio{font:15px/1.55 Georgia,serif;margin:0}
+.media{margin-top:auto;border:2px dashed var(--line);border-radius:12px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;cursor:default;position:relative}
+.media.drag{border-color:var(--txt);background:var(--hover)}
+.media.has{border-style:solid}
+.media .add{border-style:dashed}
+.media img{max-width:100%;max-height:min(34vh,260px);border-radius:8px;display:block;cursor:zoom-in}
+.media .cap{color:var(--muted);font-size:11px;text-align:center}
+.media .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}
+.media .row button{padding:5px 10px;font-size:12px}
+.media .from{color:var(--muted);font-size:10.5px;text-align:center}
+.media .msg{color:var(--muted);font-size:11px;text-align:center;min-height:14px}
+.media .msg.err{color:#ff8a8a}
+.nav{display:flex;align-items:center;gap:14px}
+.nav button{font-size:18px;width:52px;height:44px;padding:0}
+.count{min-width:100px;text-align:center;color:var(--muted)}
+.note{max-width:640px;color:var(--muted);font-size:11px;text-align:center;line-height:1.5;margin:0}
+.lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:50;padding:20px;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:8px}
+@media(max-width:650px){header{padding:9px 12px}.brand img{width:30px;height:30px}h1{font-size:18px}.sub{display:none}.links a{padding:6px 8px;font-size:12px}main{padding:12px 10px 20px}.fc-card{height:68vh;min-height:300px}.back{padding:16px}.back .bio{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.fc-inner{transition:none}}
+</style></head>
+<body>
+<header>
+  <div class="brand"><img src="favicon.svg" alt="Animal Atlas logo"><div><h1>Extinct Flashcards</h1><div class="sub">Animal Atlas &middot; extinct orders, families &amp; genera</div></div></div>
+  <nav class="links" aria-label="Back to the charts"><a href="animal-evolution-tree.html">&larr; Card view</a><a href="full-animal-tree.html">Full tree</a></nav>
+</header>
+<main>
+  <div class="bar" role="group" aria-label="Which cards">
+    <button class="chip" data-filter="all" type="button" aria-pressed="true">All</button>
+    <button class="chip" data-filter="order" type="button" aria-pressed="false">Orders</button>
+    <button class="chip" data-filter="family" type="button" aria-pressed="false">Families</button>
+    <button class="chip" data-filter="genus" type="button" aria-pressed="false">Genera</button>
+    <button id="shuffle" type="button" aria-pressed="false">&#128256; Shuffle</button>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="prog"></span></div>
+  <div class="fc-card" id="card" tabindex="0" role="button" aria-label="Flashcard. Press Space to flip.">
+    <div class="fc-inner">
+      <section class="face front" aria-live="polite"><span class="rank" id="fRank"></span><span class="num" id="fNum"></span><div class="name" id="fName"></div><span class="tip">Click or tap to flip &middot; swipe or use &larr; &rarr; to move</span></section>
+      <section class="face back">
+        <div class="head"><span class="bname" id="bName"></span><span class="meta" id="bMeta"></span></div>
+        <p class="bio" id="bBio"></p>
+        <div class="media" id="media"></div>
+      </section>
+    </div>
+  </div>
+  <div class="nav"><button id="prev" type="button" aria-label="Previous card">&larr;</button><span class="count" id="count"></span><button id="next" type="button" aria-label="Next card">&rarr;</button></div>
+  <p class="note" id="note"></p>
+</main>
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><img id="lbImg" alt=""></div>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+<script src="entry-content.js"></script>
+<script src="entry-groups.js"></script>
+<script src="flashcards-data.js"></script>
+<script>
+(function(){
+const root=document.documentElement;
+try{const t=localStorage.getItem('atlasTheme');if(t&&t!=='teal'&&t!=='light')root.setAttribute('data-theme',t)}catch(e){}
+const CARDS=(window.ANIMAL_ATLAS_FLASHCARDS||[]).slice();
+const content=window.ANIMAL_ATLAS_CONTENT||{entries:{}};
+const editing=content.editingEnabled!==false;
+const groups=Object.values(window.ANIMAL_ATLAS_ENTRY_GROUPS||{});
+const RANK={order:{label:'Order',color:'#ff8c00'},family:{label:'Family',color:'#ff3399'},genus:{label:'Genus',color:'#a1887f'}};
+const MAX_IMAGES=12,MAX_BYTES=15*1024*1024,allowed=/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+const $=id=>document.getElementById(id);
+const card=$('card'),media=$('media'),fileIn=$('file');
+let filter='all',shuffled=false,list=[],pos=0,flipped=false,shown=[],shownIdx=0,shownOwn=false,shownFrom='',loadToken=0;
+
+// ---------- deck
+function build(keepName){
+  list=CARDS.map((c,i)=>i).filter(i=>filter==='all'||CARDS[i].r===filter);
+  if(shuffled){for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}}
+  pos=0;if(keepName){const k=list.findIndex(i=>CARDS[i].n===keepName);if(k>=0)pos=k}
+  show(false);
+}
+function save(){try{localStorage.setItem('atlasFlashcards',JSON.stringify({filter,name:CARDS[list[pos]]&&CARDS[list[pos]].n}))}catch(e){}}
+function setFlip(f,instant){
+  flipped=f;if(instant){card.classList.add('instant');card.classList.toggle('flipped',f);void card.offsetWidth;card.classList.remove('instant')}else card.classList.toggle('flipped',f);
+  card.setAttribute('aria-label',(f?'Back of card: ':'Front of card: ')+(CARDS[list[pos]]?CARDS[list[pos]].n:'')+'. Press Space to flip.');
+}
+function show(animateFlip){
+  const c=CARDS[list[pos]];if(!c){$('fName').textContent='No cards';return}
+  setFlip(false,!animateFlip);
+  const rk=RANK[c.r]||RANK.genus;card.style.setProperty('--rank',rk.color);
+  $('fRank').textContent=rk.label;$('fNum').textContent=(pos+1)+' / '+list.length;
+  $('fName').innerHTML='';const d=document.createElement('span');d.className='dag';d.textContent='†';$('fName').append(d,document.createTextNode(c.n));
+  $('bName').textContent='† '+c.n;$('bMeta').textContent=rk.label+' · '+c.p;$('bBio').textContent=c.b;
+  $('count').textContent=(pos+1)+' / '+list.length;$('prog').style.width=((pos+1)/list.length*100)+'%';
+  loadImages(c.n);save();
+}
+function go(step){if(!list.length)return;pos=(pos+step+list.length)%list.length;show(false)}
+
+// ---------- images (same browser storage as the charts' entry editor)
+let dbP=null;
+function database(){if(!dbP)dbP=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('Browser storage is not available.'));const r=indexedDB.open('animal-atlas-entries',1);r.onupgradeneeded=()=>r.result.createObjectStore('entries',{keyPath:'name'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error||new Error('Browser storage could not be opened.'))});return dbP}
+async function getLocal(name){if(!editing)return null;try{const db=await database();return await new Promise((res,rej)=>{const q=db.transaction('entries','readonly').objectStore('entries').get(name);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)})}catch(e){return null}}
+function published(name){const e=(content.entries||{})[name];return e&&Array.isArray(e.images)?e:null}
+async function recordFor(name){return editing?((await getLocal(name))||published(name)):published(name)}
+async function imagesFor(name){
+  const own=await recordFor(name);if(own&&own.images&&own.images.length)return{imgs:own.images,from:name,own:true,local:editing&&!!(await getLocal(name))};
+  for(const g of groups){if(!g.some(m=>m.name===name))continue;for(const m of g){if(m.name===name)continue;const r=await recordFor(m.name);if(r&&r.images&&r.images.length)return{imgs:r.images,from:m.name,own:false,local:false}}}
+  return{imgs:[],from:name,own:true,local:false};
+}
+async function loadImages(name){const t=++loadToken;media.innerHTML='';const r=await imagesFor(name);if(t!==loadToken)return;shown=r.imgs;shownOwn=r.own;shownFrom=r.from;shownIdx=0;renderMedia(name,r.local)}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function renderMedia(name,local){
+  media.innerHTML='';media.classList.toggle('has',shown.length>0);
+  const msg=el('div','msg');
+  if(shown.length){
+    const im=shown[shownIdx];const img=el('img');img.src=im.data;img.alt=(im.caption||name)+' image';img.addEventListener('click',()=>{$('lbImg').src=im.data;$('lb').classList.add('open')});media.append(img);
+    if(im.caption)media.append(el('div','cap',im.caption));
+    if(!shownOwn)media.append(el('div','from','Image from the '+shownFrom+' page'));
+    const row=el('div','row');
+    if(shown.length>1){const p=el('button',null,'‹');p.type='button';p.setAttribute('aria-label','Previous image');p.onclick=()=>{shownIdx=(shownIdx-1+shown.length)%shown.length;renderMedia(name,local)};const n=el('button',null,'›');n.type='button';n.setAttribute('aria-label','Next image');n.onclick=()=>{shownIdx=(shownIdx+1)%shown.length;renderMedia(name,local)};row.append(p,el('span','cap',(shownIdx+1)+' / '+shown.length),n)}
+    if(editing){const a=el('button',null,'+ Add image');a.type='button';a.onclick=()=>pick(name);row.append(a);
+      if(shownOwn&&local){const rm=el('button',null,'Remove');rm.type='button';rm.onclick=()=>removeImage(name,shownIdx,im.data);row.append(rm)}}
+    media.append(row);
+  }else if(editing){
+    const a=el('button','add','+ Add an image');a.type='button';a.onclick=()=>pick(name);media.append(a,el('div','cap','JPG, PNG, WebP or AVIF · click, or drop a picture here'));
+  }else media.append(el('div','cap','No image yet.'));
+  media.append(msg);
+}
+function say(text,err){const m=media.querySelector('.msg');if(m){m.textContent=text;m.classList.toggle('err',!!err)}}
+let pickFor='';
+function pick(name){pickFor=name;fileIn.value='';fileIn.click()}
+fileIn.addEventListener('change',()=>{const f=fileIn.files&&fileIn.files[0];if(f)addImage(pickFor,f)});
+async function optimise(file){
+  if(!/^image\/(jpeg|png|webp|avif)$/.test(file.type))throw new Error('Please choose a JPG, PNG, WebP or AVIF image.');
+  if(file.size>MAX_BYTES)throw new Error('That image is over 15 MB.');
+  const url=URL.createObjectURL(file),img=new Image();
+  try{img.src=url;await img.decode();const s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(img.naturalWidth*s));cv.height=Math.max(1,Math.round(img.naturalHeight*s));cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);let data=cv.toDataURL('image/webp',.86);if(!data.startsWith('data:image/webp'))data=cv.toDataURL('image/jpeg',.9);if(!allowed.test(data))throw new Error('That image could not be read.');return data}
+  catch(e){throw e.message&&/JPG|15 MB|read/.test(e.message)?e:new Error('That image could not be read.')}finally{URL.revokeObjectURL(url)}
+}
+async function addImage(name,file){
+  if(!editing)return;say('Adding image…');
+  try{
+    const data=await optimise(file);const db=await database();const pub=published(name);
+    await new Promise((res,rej)=>{const tx=db.transaction('entries','readwrite'),st=tx.objectStore('entries'),g=st.get(name);
+      g.onsuccess=()=>{const base=g.result||(pub?{name,text:pub.text||'',images:(pub.images||[]).map(i=>({data:i.data,caption:i.caption||''}))}:{name,text:'',images:[]});
+        if(base.images.length>=MAX_IMAGES){tx.abort();rej(new Error('This entry already has 12 images.'));return}
+        base.images=base.images.concat([{data,caption:''}]);base.updatedAt=new Date().toISOString();st.put(base)};
+      tx.oncomplete=res;tx.onerror=()=>rej(tx.error||new Error('Could not save the image.'))});
+    if(CARDS[list[pos]]&&CARDS[list[pos]].n===name){await loadImages(name);shownIdx=Math.max(0,shown.length-1);renderMedia(name,true);say('Saved in this browser.')}
+  }catch(e){say(e.message||'Could not save the image.',true)}
+}
+async function removeImage(name,idx,data){
+  if(!confirm('Remove this image from '+name+'? It is also removed from the entry’s info window on the charts.'))return;
+  try{const db=await database();
+    await new Promise((res,rej)=>{const tx=db.transaction('entries','readwrite'),st=tx.objectStore('entries'),g=st.get(name);
+      g.onsuccess=()=>{const r=g.result;if(!r||!r.images||!r.images[idx]||r.images[idx].data!==data){tx.abort();rej(new Error('That image changed in another tab. Reload and try again.'));return}
+        r.images=r.images.slice(0,idx).concat(r.images.slice(idx+1));r.updatedAt=new Date().toISOString();st.put(r)};
+      tx.oncomplete=res;tx.onerror=()=>rej(tx.error||new Error('Could not remove the image.'))});
+    await loadImages(name);say('Image removed.');
+  }catch(e){say(e.message||'Could not remove the image.',true)}
+}
+['dragenter','dragover'].forEach(t=>media.addEventListener(t,e=>{if(!editing)return;e.preventDefault();media.classList.add('drag')}));
+['dragleave','drop'].forEach(t=>media.addEventListener(t,()=>media.classList.remove('drag')));
+media.addEventListener('drop',e=>{if(!editing)return;e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];const c=CARDS[list[pos]];if(f&&c)addImage(c.n,f)});
+// clicks inside the image area never flip the card
+['click','pointerdown','pointerup'].forEach(t=>media.addEventListener(t,e=>e.stopPropagation()));
+
+// ---------- flipping, swiping, keys
+let sx=0,sy=0,swiped=false,down=false;
+card.addEventListener('pointerdown',e=>{down=true;swiped=false;sx=e.clientX;sy=e.clientY});
+card.addEventListener('pointerup',e=>{if(!down)return;down=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(e.pointerType!=='mouse'&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=true;go(dx<0?1:-1)}});
+card.addEventListener('click',()=>{if(swiped){swiped=false;return}setFlip(!flipped)});
+document.addEventListener('keydown',e=>{
+  if($('lb').classList.contains('open')){if(e.key==='Escape')$('lb').classList.remove('open');return}
+  const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea'||tag==='select')return;
+  if(e.key==='ArrowRight'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}
+  else if((e.key===' '||e.key==='Enter')&&(e.target===card||e.target===document.body)){e.preventDefault();setFlip(!flipped)}
+});
+$('lb').addEventListener('click',()=>$('lb').classList.remove('open'));
+$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));build()}));
+$('shuffle').addEventListener('click',()=>{shuffled=!shuffled;$('shuffle').setAttribute('aria-pressed',shuffled?'true':'false');build(shuffled?null:(CARDS[list[pos]]||{}).n)});
+
+const counts={order:0,family:0,genus:0};CARDS.forEach(c=>counts[c.r]=(counts[c.r]||0)+1);
+document.querySelector('[data-filter=all]').textContent='All ('+CARDS.length+')';
+document.querySelector('[data-filter=order]').textContent='Orders ('+counts.order+')';
+document.querySelector('[data-filter=family]').textContent='Families ('+counts.family+')';
+document.querySelector('[data-filter=genus]').textContent='Genera ('+counts.genus+')';
+$('note').textContent=editing?'Images you add are saved only in this browser on this device, and they also appear in that animal’s info window on the charts (and vice versa). To keep them safe, use Download backup in any entry’s info window on the charts.':'Images shown here come from the Atlas’s published entry pages.';
+
+let start=null;try{start=JSON.parse(localStorage.getItem('atlasFlashcards')||'null')}catch(e){}
+if(start&&['all','order','family','genus'].includes(start.filter)){filter=start.filter;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.filter===filter?'true':'false'))}
+build(start&&start.name);
+})();
+</script>
+</body></html>

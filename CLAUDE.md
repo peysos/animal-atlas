@@ -10,6 +10,7 @@ The user is new to Claude Code, so explain things in plain language.
 - `full-animal-tree.html`: D3 site at `http://localhost:8080/full`. **Source of truth for all data.**
 - `animal-evolution-tree.html`: card site at `http://localhost:8080/`. Its `D` array is generated, so never hand-edit it.
 - `tools\`: build and server scripts. `tools\serve-animal-atlas.ps1` runs the 8080 server.
+- `flashcards.html` + `flashcards-data.js`: the Extinct Flashcards page (gear menu → 🃏 Flashcards on both charts). After adding or changing extinct taxa, run `tools\build-flashcards.ps1` and write a real bio for any card it lists as needing one (pass `-BiosJson`). Card images use the same browser storage as the entry editor; see HANDOFF.
 
 ## Rules
 1. **Never remove taxa** without explicit consent. Every node keeps a parent, and LUCA is the only root.
