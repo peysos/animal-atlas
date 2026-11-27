@@ -1,6 +1,6 @@
 # HANDOFF — Animal Atlas Evolution Tree
 
-**Date of handoff:** 2026-11-26 · **Current version: v6.3**
+**Date of handoff:** 2026-11-27 · **Current version: v6.4**
 
 ## 1. Where the project is
 
@@ -15,7 +15,9 @@ C:\Users\pkepe\OneDrive\Desktop\My computer\vibecode\Animal Atlas\
 | `favicon.svg` | site icon |
 | `entry-groups.js` | retained-family / former-genus mapping for original saved-page access |
 | `entry-editor.js` | shared per-entry text/image editor and read-only information window |
-| `entry-content.js` | published content/configuration; editing enabled for testing, no user content published yet |
+| `entry-content.js` | published content/configuration; editing still enabled. Since 2026-11-27 it holds the user's 184 published entries (219 pictures), written by `tools\publish-backup.ps1` |
+| `entry-images\` | the published pictures, one file per image (`<Name>-<n>.webp`), referenced by path from entry-content.js |
+| `gallery.html` | Gallery page (gear menu → 🖼️ Gallery on both charts, plus a link on the flashcards): every published picture, plus unpublished ones in this browser, grouped by flashcard section, with search and a full-screen viewer |
 | `tools\` | All build/verify PowerShell scripts (copied out of temp — treat these as the canonical copies) |
 | `backups\` | `*-v2.7.html` snapshot of both sites taken 2026-11-06 **before** the v2.8 color work |
 | `HANDOFF.md` | This file |
@@ -188,6 +190,7 @@ Parity check: `r.descendants().map(d=>d.data.title).sort()` (D3) vs `[...new Set
 
 ## 10. Version history
 
+- **v6.4 (2026-11-27, explicit version request)** — 1015 taxa (unchanged). Published the user's picture backup (184 entries, 219 pictures) with `tools\publish-backup.ps1`, added `gallery.html` and the gear-menu Gallery button (`#galBtn`) on both charts. entry-editor.js now also accepts `entry-images/...` paths as image data so published pictures can be saved back.
 - **v6.3 (2026-11-26, batch release)** — 1015 taxa. For the extinct groups that had no genera on the flashcards: restored the genus boxes Aepyornis, Dinornis, Mammut and Chaeropus (merged into their families in v6.0; now separate again at the user's request, so Dinornithidae and Chaeropodidae are deliberate single-genus families), added Mullerornis (Aepyornithidae) and Zygolophodon (Mammutidae), and one genus for each extinct order without families: Eurypterus, Meganeuropsis, Thoatherium, Pachyrukhos, Protosphyraena, Gobiatherium, Brazilosaurus, Koolasuchus. entry-groups.js still maps the four restored genera to their families, so old family-window links keep working. Flashcards became genera only (169) with group dividers, a Copy name button and a layout fix for pictures. Card world 55025 x 4400.
 - **v6.2 (2026-11-19, batch release)** — added Protocetus directly under Cetacea and Eobasileus (requested as eobasilieus) beside Uintatherium under Dinocerata. Protocetus is a semiaquatic early whale in Protocetidae, following the [2025 endocranial study](https://doi.org/10.1093/evolut/qpaf109). Eobasileus and Uintatherium belong to Uintatheriidae under Dinocerata, following the [Field Museum monograph](https://field.biodiversitylibrary.org/bibliography/3567) and [Smithsonian classification](https://repository.si.edu/bitstream/handle/10088/22954/SMC_136_Gazin_1958_1_1-112.pdf). Both attach to existing chart groups, matching the compact layout; no new repetitive family nodes and no changes to the user-directed Pakicetus → Ambulocetus → Cetacea stem. Both genera retain true genus rank fills with extinct red borders/daggers. Aliases include both species names, early whale and the requested misspelling eobasilieus. This two-animal batch bumps once to v6.2 and leaves counter 0/5 toward v6.3. 1001 taxa / 1000 links; card world 53718 x 4400. Both charts match, all existing IDs/titles/parents preserved, no overlaps/clipped names/card connector crossings, one LUCA root, twelve search checks and no runtime errors. Editor/config/combined-entry assets unchanged; isolated editor regression suite passes. Later (2026-11-26, no bump, not an addition): Extinct Flashcards page (flashcards.html, 167 cards with bios and image areas), opened from a new gear-menu button on both charts; see §6 Extinct Flashcards.
 

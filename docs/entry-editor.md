@@ -18,7 +18,7 @@ The mapping lives in entry-groups.js, loaded before the shared editor in both ch
 
 ## When the content is ready
 
-Download a fresh backup and provide it for publication. The text and images must first be preserved in the site's published content. After verifying that published content, set `editingEnabled: false` in `entry-content.js`. Both chart views then open a read-only information window with the published text, images and captions; Save, upload, backup and restore controls are hidden. Editing remains enabled for the current test.
+Download a fresh backup and provide it for publication. To publish it, run `powershell -ExecutionPolicy Bypass -File tools\publish-backup.ps1 -Backup <path to backup>`: each picture is saved as a file in `entry-images\` and the entries are written to `entry-content.js` (backup entries replace published ones of the same name; others are kept). Then verify both charts, the flashcards and the gallery, and publish to GitHub. The first backup was published this way on 2026-11-27 (184 entries, 219 pictures). The text and images must first be preserved in the site's published content. After verifying that published content, set `editingEnabled: false` in `entry-content.js`. Both chart views then open a read-only information window with the published text, images and captions; Save, upload, backup and restore controls are hidden. Editing remains enabled for the current test.
 
 Never turn off editing before obtaining and preserving the user's latest backup. Never replace user content with test fixtures. The test suite uses isolated browser contexts and publishes no sample notes or images.
 
@@ -26,7 +26,7 @@ Never turn off editing before obtaining and preserving the user's latest backup.
 
 - `entry-groups.js` lists the retained family and former genus pages without storing user-authored content.
 - `entry-editor.js` is shared by both views. Native `dialog`, scoped CSS and theme variables keep the existing chart layout intact. The chart's click handler calls `AnimalAtlasEntries.activate(scientificName, subtitle, wasSelected)` with selection state captured before updating the highlight. An already-selected entry opens without any timing requirement. Keyboard activation and the programmatic `open` method open immediately.
-- `entry-content.js` is the future published content store/configuration, currently with an empty `entries` object. Published records use the same format as backup records.
+- `entry-content.js` is the published content store/configuration. Published records use the same format as backup records, except that each image's `data` is a path such as `entry-images/Dunkleosteus-1.webp` instead of a data URL, so pages only download a picture when it is shown.
 - IndexedDB database `animal-atlas-entries`, object store `entries`, holds records `{name, text, images: [{data, caption}], updatedAt}`. Images are data URLs. Canonical scientific names are keys; `Animalia / Metazoa` maps to `Animalia` so both chart views share that entry. Renaming a taxon in future requires retaining or migrating its saved key.
 - Editing mode displays the browser's local record, falling back to published content. Read-only mode uses published content and ignores private local drafts.
 - A save compares the loaded record's timestamp with the currently stored one inside the same write transaction. Conflicting tabs produce an error instead of silently overwriting saved work. Failed saves retain the draft and keep backup download available.
@@ -42,3 +42,7 @@ Checks cover single-click highlighting, clicking selected entries after a delay,
 ## Flashcards
 
 The Extinct Flashcards page (gear menu, then Flashcards) reads and adds images in this same browser storage. A picture added on a flashcard appears in that entry's information window, and pictures added here appear on its flashcard. Backups made here include them.
+
+## Gallery
+
+`gallery.html` (gear menu, then Gallery) shows every picture on one scrolling page with the entry name and caption, grouped like the flashcards (entries that are not extinct genera go under "More of the tree"). While editing is enabled, pictures saved in this browser replace the published ones for the same entry, matching the information windows. It only reads storage, never writes.

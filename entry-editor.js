@@ -6,7 +6,8 @@
   const canonical = name => name === 'Animalia / Metazoa' ? 'Animalia' : name;
   const MAX_IMAGES = 12;
   const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
-  const allowedImage = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+  // Images are data URLs (browser-saved) or files in entry-images/ (published by tools\publish-backup.ps1).
+  const allowedImage = /^(?:data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+|entry-images\/[A-Za-z0-9-]+\.(?:webp|jpg|png))$/;
   let dbPromise, current = null, dirty = false, busy = false, opener = null, loadToken = 0;
   let storedAtOpen = null;
 

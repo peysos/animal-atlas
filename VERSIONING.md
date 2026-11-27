@@ -10,13 +10,17 @@ User rule, effective 2026-11-12. This replaces the earlier rule that every versi
 
 ## Current state
 
-- Current version: **v6.3**
+- Current version: **v6.4**
 - Pending separate single-entry requests: **0 / 5**
-- Next automatic single-entry version bump: **v6.4**, after five more qualifying requests. A batch request can trigger it sooner.
+- Next automatic single-entry version bump: **v6.5**, after five more qualifying requests. A batch request can trigger it sooner.
 
-## Current cycle — toward v6.4
+## Current cycle — toward v6.5
 
 No pending separate single-entry additions.
+
+## Completed release — v6.4
+
+On 2026-11-27 the user explicitly asked to upgrade the version after their 219 entry pictures were published and the Gallery page was added. The explicit request takes precedence; no additions were involved, so the separate-entry counter stays at 0/5, now toward v6.5.
 
 ## Completed release — v6.3
 

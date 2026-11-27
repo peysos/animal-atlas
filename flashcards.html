@@ -80,7 +80,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;padding:18px 1
 <body>
 <header>
   <div class="brand"><img src="favicon.svg" alt="Animal Atlas logo"><div><h1>Extinct Flashcards</h1><div class="sub">Animal Atlas &middot; every extinct genus</div></div></div>
-  <nav class="links" aria-label="Back to the charts"><a href="animal-evolution-tree.html">&larr; Card view</a><a href="full-animal-tree.html">Full tree</a></nav>
+  <nav class="links" aria-label="Back to the charts"><a href="animal-evolution-tree.html">&larr; Card view</a><a href="full-animal-tree.html">Full tree</a><a href="gallery.html">Gallery</a></nav>
 </header>
 <main>
   <div class="bar">
@@ -282,7 +282,7 @@ addOpt('all','All groups ('+CARDS.length+')');
 SECTIONS.forEach(([n])=>{const k=secInfo[n].cards.length;if(k)addOpt(n,secInfo[n].emoji+' '+n+' ('+k+')')});
 sel.addEventListener('change',()=>{section=sel.value;build()});
 $('shuffle').addEventListener('click',()=>{shuffled=!shuffled;$('shuffle').setAttribute('aria-pressed',shuffled?'true':'false');const it=list[pos];build(shuffled?null:(it&&it.card?it.card.n:null))});
-$('note').textContent=editing?'Images you add are saved only in this browser on this device, and they also appear in that animal’s info window on the charts (and vice versa). To keep them safe, use Download backup in any entry’s info window on the charts.':'Images shown here come from the Atlas’s published entry pages.';
+$('note').textContent=editing?'Images you add are saved only in this browser on this device, and they also appear in that animal’s info window on the charts (and vice versa). To keep new ones safe, use Download backup in any entry’s info window on the charts, then ask for them to be published.':'Images shown here come from the Atlas’s published entry pages.';
 
 let start=null;try{start=JSON.parse(localStorage.getItem('atlasFlashcards')||'null')}catch(e){}
 if(start&&start.section&&(start.section==='all'||secInfo[start.section]&&secInfo[start.section].cards.length)){section=start.section;sel.value=section}
