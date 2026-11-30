@@ -10,13 +10,17 @@ User rule, effective 2026-11-12. This replaces the earlier rule that every versi
 
 ## Current state
 
-- Current version: **v6.4**
+- Current version: **v6.5**
 - Pending separate single-entry requests: **0 / 5**
-- Next automatic single-entry version bump: **v6.5**, after five more qualifying requests. A batch request can trigger it sooner.
+- Next automatic single-entry version bump: **v6.6**, after five more qualifying requests. A batch request can trigger it sooner.
 
-## Current cycle — toward v6.5
+## Current cycle — toward v6.6
 
 No pending separate single-entry additions.
+
+## Completed release — v6.5
+
+The 2026-11-29 batch request added the three missing placental superorders (Afrotheria, Laurasiatheria, Euarchontoglires). This triggers exactly one +0.1 bump to v6.5 and leaves the separate-entry counter at 0/5 toward v6.6.
 
 ## Completed release — v6.4
 

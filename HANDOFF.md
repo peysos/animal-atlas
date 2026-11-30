@@ -1,6 +1,6 @@
 # HANDOFF — Animal Atlas Evolution Tree
 
-**Date of handoff:** 2026-11-27 · **Current version: v6.4**
+**Date of handoff:** 2026-11-29 · **Current version: v6.5**
 
 ## 1. Where the project is
 
@@ -31,7 +31,7 @@ Two synced interactive evolutionary-tree sites of animal life (plus context node
 - **Card site**: absolutely-positioned HTML cards + SVG elbow-path connectors (down → across the row gap → down, routed at `m=(p[4]+n[4])/2`). Search box with autocomplete (scientific names + rank word; common names via an alias map).
 - **D3 site**: `d3.stratify` + bezier links, `.n` nodes as `rect`s, same data, same search.
 
-**1015 taxa / 1014 links. No further removals without explicit consent; every retained node keeps a parent, exactly one root (LUCA).**
+**1018 taxa / 1017 links. No further removals without explicit consent; every retained node keeps a parent, exactly one root (LUCA).**
 
 ## 3. Data model
 
@@ -64,8 +64,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\serve-positions.ps1
 //   body: JSON.stringify(r.descendants().map(d=>({id:d.data.id,title:d.data.title,x:d.x,y:-d.y})))})
 # 3. generate the card file
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\rebuild-manual-full.ps1
-#    → must print: Manual nodes: 1015 · Bad parent indices: 0 · Overlapping card pairs: 0
-#      Only in manual: 0 · Only in D3: 0 · World: 55025 x 4400 · Root: LUCA parent=null
+#    → must print: Manual nodes: 1018 · Bad parent indices: 0 · Overlapping card pairs: 0
+#      Only in manual: 0 · Only in D3: 0 · World: 54932 x 4550 · Root: LUCA parent=null
 # 4. cleanup (kills servers, DELETES positions.json)
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\stop-animaltree-servers.ps1
 ```
@@ -79,7 +79,7 @@ Notes:
 2. **Version badge** follows [VERSIONING.md](VERSIONING.md): +0.1 after five separate single-entry addition requests, or exactly once per batch request. Supporting taxonomy nodes are not extra requested animals; duplicates and non-addition edits do not count. Explicit version requests take precedence. Current **v6.2**, counter **0 / 5**, after the 2026-11-19 batch of Protocetus and Eobasileus. Next automatic +0.1 release is v6.3. Persist the ledger in VERSIONING.md and keep both badges/changelogs in sync.
 3. **Changelog**: clicking the badge opens a modal (closes via Close button, backdrop, or Escape). Every version gets a `What&rsquo;s new</h2><h3>vX.Y</h3>` section in **both** files. Insert newest before the current top section (`<h3>v6.2 &mdash;`).
 4. **Both files stay in full parity** (same taxa, titles, subtitles, ranks). The D3 file is the data source; the card file's `D` is generated.
-5. **After every change, verify on both live pages**: no console errors, 1015 cards / 1014 links, 0 card-card overlaps, 0 line-through-card hits, one root, full title parity. See §8 snippets.
+5. **After every change, verify on both live pages**: no console errors, 1018 cards / 1017 links, 0 card-card overlaps, 0 line-through-card hits, one root, full title parity. See §8 snippets.
 6. Badge wording of ranks: see `kindName` in both files (must list identical words).
 
 ## 6. Rank & color system (v3.4)
@@ -120,7 +120,7 @@ Kind = `S` field 5 (or card `D[2]`) → CSS class + search-display word:
 
 **Click behavior (v3.0, both sites) — user rule:** a border keeps its color whether clicked or not. Extinct entries always stay red; never turn a border white on click (v2.9 did this by misreading the request, and the user rejected it). Clicking adds `.active`, which shows a soft white glow outside the border until another entry is clicked; there is no toggle-off or click-background-to-clear. Hover must not change a border's color. Card site: `.card.active` sets the glow via `box-shadow` and a 2px border. D3 site: `G.on('click',…)` plus `.n.active rect`, which sets the glow via `filter:drop-shadow`.
 
-Current kind+accent census in `S` (1015): blank 1·domain 3·kingdom 2·clade 33·root 1·phylum 14·class 29·genus 290·genus+a-ext 169·clade+a-ext 5·class+a-ext 2·family 262·subphylum 7·superorder 3·order+a-ext 15·family+a-ext 62·suborder+a-ext 1·order 101·suborder 4·subfamily 2·tribe 2·subtribe 1·infraclass 2·subclass 3·subclass+a-ext 1 (blank = LUCA).
+Current kind+accent census in `S` (1018): blank 1·domain 3·kingdom 2·clade 33·root 1·phylum 14·class 29·genus 290·genus+a-ext 169·clade+a-ext 5·class+a-ext 2·family 262·subphylum 7·superorder 6·order+a-ext 15·family+a-ext 62·suborder+a-ext 1·order 101·suborder 4·subfamily 2·tribe 2·subtribe 1·infraclass 2·subclass 3·subclass+a-ext 1 (blank = LUCA).
 
 **Card name sizing (v5.5):** `fitCardNames()` measures the bold name (including an extinct dagger) with the rendered font and widens only cards that need it. Base widths remain 104px for families and 124px for other ranks; names stay on one line while subtitles wrap naturally. It runs after card creation and again after fonts are ready. The rebuild preserves this hand-maintained code. Verified all 1001 names fit, with no card overlaps or connector crossings.
 
@@ -190,6 +190,7 @@ Parity check: `r.descendants().map(d=>d.data.title).sort()` (D3) vs `[...new Set
 
 ## 10. Version history
 
+- **v6.5 (2026-11-29, batch release)** — 1018 taxa. Added the placental superorders Afrotheria (Proboscidea, Sirenia, Tubulidentata, Hyracoidea), Laurasiatheria (Carnivora, Cetartiodactyla, Chiroptera, Perissodactyla, Eulipotyphla, Pholidota, plus the extinct Litopterna and Notoungulata, placed by ancient-protein evidence from Macrauchenia and Toxodon) and Euarchontoglires (Primates, Rodentia, Lagomorpha) beside Xenarthra. Dinocerata stays directly under Placentalia (placement unknown), at the user's choice. Card world 54932 x 4550.
 - **v6.4 (2026-11-27, explicit version request)** — 1015 taxa (unchanged). Published the user's picture backup (184 entries, 219 pictures) with `tools\publish-backup.ps1`, added `gallery.html` and the gear-menu Gallery button (`#galBtn`) on both charts. entry-editor.js now also accepts `entry-images/...` paths as image data so published pictures can be saved back.
 - **v6.3 (2026-11-26, batch release)** — 1015 taxa. For the extinct groups that had no genera on the flashcards: restored the genus boxes Aepyornis, Dinornis, Mammut and Chaeropus (merged into their families in v6.0; now separate again at the user's request, so Dinornithidae and Chaeropodidae are deliberate single-genus families), added Mullerornis (Aepyornithidae) and Zygolophodon (Mammutidae), and one genus for each extinct order without families: Eurypterus, Meganeuropsis, Thoatherium, Pachyrukhos, Protosphyraena, Gobiatherium, Brazilosaurus, Koolasuchus. entry-groups.js still maps the four restored genera to their families, so old family-window links keep working. Flashcards became genera only (169) with group dividers, a Copy name button and a layout fix for pictures. Card world 55025 x 4400.
 - **v6.2 (2026-11-19, batch release)** — added Protocetus directly under Cetacea and Eobasileus (requested as eobasilieus) beside Uintatherium under Dinocerata. Protocetus is a semiaquatic early whale in Protocetidae, following the [2025 endocranial study](https://doi.org/10.1093/evolut/qpaf109). Eobasileus and Uintatherium belong to Uintatheriidae under Dinocerata, following the [Field Museum monograph](https://field.biodiversitylibrary.org/bibliography/3567) and [Smithsonian classification](https://repository.si.edu/bitstream/handle/10088/22954/SMC_136_Gazin_1958_1_1-112.pdf). Both attach to existing chart groups, matching the compact layout; no new repetitive family nodes and no changes to the user-directed Pakicetus → Ambulocetus → Cetacea stem. Both genera retain true genus rank fills with extinct red borders/daggers. Aliases include both species names, early whale and the requested misspelling eobasilieus. This two-animal batch bumps once to v6.2 and leaves counter 0/5 toward v6.3. 1001 taxa / 1000 links; card world 53718 x 4400. Both charts match, all existing IDs/titles/parents preserved, no overlaps/clipped names/card connector crossings, one LUCA root, twelve search checks and no runtime errors. Editor/config/combined-entry assets unchanged; isolated editor regression suite passes. Later (2026-11-26, no bump, not an addition): Extinct Flashcards page (flashcards.html, 167 cards with bios and image areas), opened from a new gear-menu button on both charts; see §6 Extinct Flashcards.
