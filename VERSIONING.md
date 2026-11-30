@@ -10,13 +10,17 @@ User rule, effective 2026-11-12. This replaces the earlier rule that every versi
 
 ## Current state
 
-- Current version: **v6.5**
+- Current version: **v6.6**
 - Pending separate single-entry requests: **0 / 5**
-- Next automatic single-entry version bump: **v6.6**, after five more qualifying requests. A batch request can trigger it sooner.
+- Next automatic single-entry version bump: **v6.7**, after five more qualifying requests. A batch request can trigger it sooner.
 
-## Current cycle — toward v6.6
+## Current cycle — toward v6.7
 
 No pending separate single-entry additions.
+
+## Completed release — v6.6
+
+The 2026-11-30 batch request added the bird clades Palaeognathae, Galloanserae and Neoaves (with Tinamiformes and Tinamus as supporting additions). This triggers exactly one +0.1 bump to v6.6 and leaves the separate-entry counter at 0/5 toward v6.7.
 
 ## Completed release — v6.5
 
