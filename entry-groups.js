@@ -499,5 +499,15 @@ window.ANIMAL_ATLAS_ENTRY_GROUPS = {
       "name": "Architeuthis",
       "subtitle": "giant squid"
     }
+  ],
+  "Varanus": [
+    {
+      "name": "Varanus",
+      "subtitle": "Komodo dragons, monitors & extinct Megalania"
+    },
+    {
+      "name": "Megalania",
+      "subtitle": "extinct giant monitor (Varanus priscus)"
+    }
   ]
 };

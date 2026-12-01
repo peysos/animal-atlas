@@ -10,13 +10,17 @@ User rule, effective 2026-11-12. This replaces the earlier rule that every versi
 
 ## Current state
 
-- Current version: **v6.6**
-- Pending separate single-entry requests: **1 / 5**
-- Next automatic single-entry version bump: **v6.7**, after four more qualifying requests. A batch request can trigger it sooner.
+- Current version: **v6.7**
+- Pending separate single-entry requests: **0 / 5**
+- Next automatic single-entry version bump: **v6.8**, after five more qualifying requests. A batch request can trigger it sooner.
 
-## Current cycle — toward v6.7
+## Current cycle — toward v6.8
 
-1. 2026-11-30 — Avialae (birds and their closest extinct kin), placed inside Maniraptora around Aves and the early birds.
+No pending separate single-entry additions.
+
+## Completed release — v6.7
+
+The 2026-11-30 batch request added Dickinsonia, Hieraaetus (Haast's eagle), Cephalopterus, Trogoniformes with Pharomachrus (quetzal), Palaeophis, Hydrophis (sea snakes), Proteus (olm) and Kiwa (yeti crabs); tinamous were already present, and Megalania was merged into Varanus (not an addition). This triggers exactly one +0.1 bump to v6.7 and starts a fresh counter at 0/5 toward v6.8. The single addition logged before it (Avialae, 1/5) is closed by this release.
 
 ## Completed release — v6.6
 
