@@ -10,13 +10,17 @@ User rule, effective 2026-11-12. This replaces the earlier rule that every versi
 
 ## Current state
 
-- Current version: **v6.7**
+- Current version: **v6.8**
 - Pending separate single-entry requests: **0 / 5**
-- Next automatic single-entry version bump: **v6.8**, after five more qualifying requests. A batch request can trigger it sooner.
+- Next automatic single-entry version bump: **v6.9**, after five more qualifying requests. A batch request can trigger it sooner.
 
-## Current cycle — toward v6.8
+## Current cycle — toward v6.9
 
 No pending separate single-entry additions.
+
+## Completed release — v6.8
+
+The 2026-11-30 batch request added Charnia, Spriggina, Kimberella, Marrella, Wiwaxia, Harpia, Strigops, Opisthocomus (with Opisthocomiformes), Laticauda and Necturus (with Proteidae); Andrias and Cryptobranchus were already present. This triggers exactly one +0.1 bump to v6.8 and leaves the separate-entry counter at 0/5 toward v6.9.
 
 ## Completed release — v6.7
 
