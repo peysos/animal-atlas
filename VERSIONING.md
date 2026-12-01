@@ -10,13 +10,17 @@ User rule, effective 2026-11-12. This replaces the earlier rule that every versi
 
 ## Current state
 
-- Current version: **v6.8**
+- Current version: **v6.9**
 - Pending separate single-entry requests: **0 / 5**
-- Next automatic single-entry version bump: **v6.9**, after five more qualifying requests. A batch request can trigger it sooner.
+- Next automatic single-entry version bump: **v7.0**, after five more qualifying requests. A batch request can trigger it sooner.
 
-## Current cycle — toward v6.9
+## Current cycle — toward v7.0
 
 No pending separate single-entry additions.
+
+## Completed release — v6.9
+
+The 2026-12-01 batch request added the four sponge classes (Demospongiae, Hexactinellida, Calcarea, Homoscleromorpha). This triggers exactly one +0.1 bump to v6.9 and leaves the separate-entry counter at 0/5 toward v7.0.
 
 ## Completed release — v6.8
 
