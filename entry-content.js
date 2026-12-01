@@ -10,7 +10,6 @@ window.ANIMAL_ATLAS_CONTENT = {
     "Allosaurus": {"text":"","images":[{"data":"entry-images/Allosaurus-1.webp","caption":""}],"updatedAt":"2026-11-27T08:07:31.801Z"},
     "Ambulocetus": {"text":"","images":[{"data":"entry-images/Ambulocetus-1.webp","caption":"Ambulocetus"},{"data":"entry-images/Ambulocetus-2.webp","caption":"Ambulocetus skeleton"}],"updatedAt":"2026-11-13T16:27:16.767Z"},
     "Anguidae": {"text":"","images":[{"data":"entry-images/Anguidae-1.webp","caption":"Legless lizard/Slow worm"},{"data":"entry-images/Anguidae-2.webp","caption":"Texas alligator lizard"}],"updatedAt":"2026-11-14T23:11:52.275Z"},
-    "Anomalocaris": {"text":"","images":[{"data":"entry-images/Anomalocaris-1.webp","caption":""}],"updatedAt":"2026-11-27T00:05:57.906Z"},
     "Anurognathus": {"text":"","images":[{"data":"entry-images/Anurognathus-1.webp","caption":""}],"updatedAt":"2026-11-27T08:05:51.740Z"},
     "Apodidae": {"text":"","images":[{"data":"entry-images/Apodidae-1.webp","caption":"Swift"}],"updatedAt":"2026-11-14T23:35:48.795Z"},
     "Archaea": {"text":"","images":[{"data":"entry-images/Archaea-1.webp","caption":"Archaea"}],"updatedAt":"2026-11-13T17:18:12.062Z"},
