@@ -10,13 +10,17 @@ User rule, effective 2026-11-12. This replaces the earlier rule that every versi
 
 ## Current state
 
-- Current version: **v7.2**
+- Current version: **v7.3**
 - Pending separate single-entry requests: **0 / 5**
-- Next automatic single-entry version bump: **v7.3**, after five more qualifying requests. A batch request can trigger it sooner.
+- Next automatic single-entry version bump: **v7.4**, after five more qualifying requests. A batch request can trigger it sooner.
 
-## Current cycle — toward v7.3
+## Current cycle — toward v7.4
 
 No pending separate single-entry additions.
+
+## Completed release — v7.3
+
+The 2026-12-01 batch request added every suggestion from the major-group review (103 entries, incl. Triops). This triggers exactly one +0.1 bump to v7.3 and leaves the separate-entry counter at 0/5 toward v7.4.
 
 ## Completed release — v7.2
 
