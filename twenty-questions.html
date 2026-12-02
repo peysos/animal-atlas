@@ -137,7 +137,7 @@ const COST=5,WIN=5,START=25,REFILL=5,REFILL_MS=10*60*1000,MAXQ=20,KEY='atlas20q'
 const IRREG={mice:'mouse',geese:'goose',teeth:'tooth',feet:'foot',people:'person',men:'man',women:'woman',lice:'louse',children:'child',oxen:'ox',fungi:'fungus',cacti:'cactus',octopi:'octopus',wolves:'wolf',calves:'calf',halves:'half',leaves:'leaf',knives:'knife'};
 function sing(w){if(IRREG[w])return IRREG[w];if(w.length<4)return w;
   if(/ies$/.test(w))return w.slice(0,-3)+'y';
-  if(/(ches|shes|sses|xes|zes)$/.test(w))return w.slice(0,-2);
+  if(/(ches|shes|sses|xes|zes|uses|oses|ises)$/.test(w))return w.slice(0,-2);
   if(/(us|ss|is|os)$/.test(w))return w;
   if(/s$/.test(w))return w.slice(0,-1);return w}
 function norm(s){return String(s||'').toLowerCase().replace(/[’']/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(Boolean).map(sing).join(' ')}
@@ -149,27 +149,38 @@ N.forEach(n=>{if(n.p>=0)N[n.p].kids.push(n.i)});
 function anc(i){const a=[];let p=N[i].p;while(p>=0){a.push(p);p=N[p].p}return a}
 const genCount=new Array(N.length).fill(0);
 N.forEach(n=>{if(n.k==='genus'){genCount[n.i]++;anc(n.i).forEach(a=>genCount[a]++)}});
+// Names for each entry with a strength: the whole subtitle (e.g. "octopuses") 100, a hand-listed common name 95,
+// and one item of a list (e.g. "nautilus" in "octopuses, squid & nautilus") 90. So the octopus family beats Cephalopoda.
 function phrasesOf(n){
-  const out=new Set([norm(n.t)]);n.ex.forEach(e=>out.add(norm(e)));
+  const out=new Map();const put=(p,v)=>{p=norm(p);if(p&&!(out.get(p)>=v))out.set(p,v)};
   let s=n.s.replace(/^extinct\s+/i,'').replace(/^the\s+/i,'');
+  put(s,100);n.ex.forEach(e=>put(e,95));
   const inner=[];s=s.replace(/\(([^)]*)\)/g,(m,a)=>{inner.push(a);return ' '});
-  const parts=[];s.split(/\s+-\s+/).concat(inner).forEach(seg=>{
+  const segs=s.split(/\s+-\s+/).concat(inner);
+  segs.forEach(seg=>{
     const pcs=seg.split(/\s*,\s*|\s+&\s+|\s+and\s+/).map(x=>x.replace(/^(extinct|the|incl\.?)\s+/i,'').trim()).filter(Boolean);
+    const single=pcs.length===1&&segs.length===1;
     const last=pcs[pcs.length-1]||'';const lw=last.split(/\s+/);const head=lw[lw.length-1];
-    pcs.forEach(pc=>{parts.push(pc);if(pc!==last&&/s$/.test(head)&&!/s$/.test(pc)&&!pc.includes(' '+head))parts.push(pc+' '+head)});
+    pcs.forEach(pc=>{put(pc,single?100:90);if(pc!==last&&/s$/.test(head)&&!/s$/.test(pc)&&!pc.includes(' '+head))put(pc+' '+head,90)});
   });
-  parts.forEach(p=>{const v=norm(p);if(v)out.add(v)});
-  out.add(norm(n.s));
   return out}
 N.forEach(n=>{n.ph=phrasesOf(n);n.soup=new Set(norm(n.t+' '+n.s+' '+n.al+' '+n.ex.join(' ')).split(' '))});
 const byTitle={};N.forEach(n=>{byTitle[n.t.toLowerCase()]=n});
 const T=t=>byTitle[t.toLowerCase()];
 const GENERA=N.filter(n=>n.k==='genus');
 
-function score(n,X){if(!X)return 0;if(norm(n.t)===X)return 110;if(n.ph.has(X))return 100;
+function score(n,X){if(!X)return 0;if(norm(n.t)===X)return 110;if(n.ph.has(X))return n.ph.get(X);
   const w=X.split(' ');if(w.every(x=>STOP.has(x)))return 0;if(w.every(x=>n.soup.has(x)))return 40;return 0}
+// Every entry a name refers to. Strong matches (90+) only; a bigger group is dropped when a smaller entry inside it
+// matches at least as strongly (so "orca" means Orcinus, not Cetacea, and "octopus" means Octopodidae, not Cephalopoda).
+// If nothing matches strongly, fall back to the single best loose word match.
+function matchSet(X){if(!X)return[];
+  let c=N.filter(n=>score(n,X)>=90);
+  if(!c.length){const m=bestMatch(X,N);return m?[m.n]:[]}
+  c=c.filter(a=>!c.some(d=>d!==a&&anc(d.i).includes(a.i)&&score(d,X)>=score(a,X)));
+  return c.sort((a,b)=>score(b,X)-score(a,X)||genCount[b.i]-genCount[a.i])}
 function bestMatch(X,pool){let best=null,bs=0;for(const n of pool){const s=score(n,X);if(!s)continue;
-  if(s>bs||(s===bs&&genCount[n.i]>genCount[best.i])){best=n;bs=s}}return best?{n:best,s:bs}:null}
+  if(s>bs||(s===bs&&genCount[n.i]<genCount[best.i])){best=n;bs=s}}return best?{n:best,s:bs}:null}
 
 // ---------- group words with special meanings ----------
 const inG=(t,title)=>{const g=T(title);return !!g&&(t.i===g.i||anc(t.i).includes(g.i))};
@@ -180,10 +191,11 @@ const SPECIAL={
   invertebrate:{label:'an invertebrate (an animal without a backbone)',test:t=>inG(t,'Animalia')&&!inG(t,'Vertebrata')},
   animal:{label:'an animal',test:t=>inG(t,'Animalia')},
   'bird of prey':{label:'a bird of prey (hawks, eagles, falcons, owls and New World vultures)',test:t=>['Accipitriformes','Falconiformes','Strigiformes','Cathartiformes'].some(g=>inG(t,g))},
-  raptor:{label:'a bird of prey (hawks, eagles, falcons, owls and New World vultures)',test:t=>['Accipitriformes','Falconiformes','Strigiformes','Cathartiformes'].some(g=>inG(t,g))},
   dinosaur:{label:'a dinosaur (Dinosauria)',test:t=>inG(t,'Dinosauria'),note:t=>isBird(t)?'Birds are living dinosaurs!':''}
 };
-const WORDS={mammal:'Mammalia',bird:'Aves',amphibian:'Amphibia',insect:'Insecta',bug:'Insecta',spider:'Araneae',arachnid:'Arachnida',crustacean:'Crustacea',shark:'Selachii',ray:'Batoidea',whale:'Cetacea',dolphin:'Cetacea',cetacean:'Cetacea',primate:'Primates',rodent:'Rodentia',marsupial:'Marsupialia',snake:'Serpentes',lizard:'Lacertilia',turtle:'Testudines',tortoise:'Testudines',frog:'Anura',toad:'Anura',salamander:'Caudata',newt:'Caudata',mollusc:'Mollusca',mollusk:'Mollusca',snail:'Gastropoda',cephalopod:'Cephalopoda',jellyfish:'Cnidaria',cnidarian:'Cnidaria',coral:'Anthozoa',vertebrate:'Vertebrata',carnivore:'Carnivora',cat:'Felidae',dog:'Canidae',bear:'Ursidae',bat:'Chiroptera',pterosaur:'Pterosauria',beetle:'Coleoptera',butterfly:'Lepidoptera',moth:'Lepidoptera',ape:'Hominoidea',sponge:'Porifera',crocodilian:'Crocodylia',crocodile:'Crocodylia',echinoderm:'Echinodermata',arthropod:'Arthropoda',worm:null};
+const WORDS={mammal:'Mammalia',bird:'Aves',amphibian:'Amphibia',insect:'Insecta',bug:'Insecta',spider:'Araneae',arachnid:'Arachnida',crustacean:'Crustacea',shark:'Selachii',ray:'Batoidea',whale:'Cetacea',dolphin:'Delphinidae',cobra:'Naja',orangutan:'Pongo',cetacean:'Cetacea',primate:'Primates',rodent:'Rodentia',marsupial:'Marsupialia',snake:'Serpentes',lizard:'Lacertilia',turtle:'Testudines',frog:'Anura',salamander:'Caudata',newt:'Caudata',mollusc:'Mollusca',mollusk:'Mollusca',cephalopod:'Cephalopoda',jellyfish:'Cnidaria',cnidarian:'Cnidaria',coral:'Anthozoa',vertebrate:'Vertebrata',carnivore:'Carnivora',cat:'Felidae',dog:'Canidae',bear:'Ursidae',bat:'Chiroptera',pterosaur:'Pterosauria',beetle:'Coleoptera',butterfly:'Lepidoptera',moth:'Lepidoptera',ape:'Hominoidea',sponge:'Porifera',crocodilian:'Crocodylia',echinoderm:'Echinodermata',arthropod:'Arthropoda'};
+// Words that mean several unrelated groups (or a behaviour), so a yes/no answer would mislead.
+const VAGUE=new Set(['worm','fly','flyer','flying','swim','swimmer','swimming','sea creature','sea animal','water animal','land animal','predator','herbivore','plant eater','meat eater','pet','monster','big','small','creature','bug eater']);
 const TRAITS=[[/\b(fur|hair|furry|hairy|milk|nurse)\b/,'Mammalia','mammals have fur and make milk'],[/\bfeather/,'Avialae','birds and their closest kin'],[/\b(backbone|spine|vertebrae|skeleton inside)\b/,'Vertebrata','animals with a backbone'],[/\b(eight|8) legs?\b/,'Arachnida','arachnids have eight legs'],[/\b(six|6) legs?\b/,'Insecta','insects have six legs'],[/\bpouch\b/,'Marsupialia','pouched mammals'],[/\btentacle/,'Cephalopoda','octopuses, squid and kin']];
 
 // ---------- state ----------
@@ -261,14 +273,17 @@ function interpret(raw){const t=target();const q=raw.toLowerCase().replace(/[’
   const X=norm(x);if(!X)return null;
   if(SPECIAL[X]){const sp=SPECIAL[X];const yes=sp.test(t);return{a:yes?'Yes':'No',why:(yes?'It is ':'It is not ')+sp.label+'.'+(sp.note&&sp.note(t)?' '+sp.note(t):''),counts:true}}
   if(WORDS[X]){const g=T(WORDS[X]);if(g){const r=answerGroup(t,g);if(r.a==='Yes'&&isBird(t)&&g.t==='Reptilia')r.why+=' Birds are reptiles on the tree.';r.counts=true;return r}}
-  const m=bestMatch(X,N);if(!m)return{unknown:x};
-  const g=m.n;
-  if(g.k==='genus'){if(g.i===t.i)return{win:true};return{a:'No',why:'It is not '+g.t+' ('+g.s+').',counts:true}}
-  const r=answerGroup(t,g);r.counts=true;
+  if(VAGUE.has(X))return{vague:x};
+  const M=matchSet(X);if(!M.length)return{unknown:x};
+  if(M.some(n=>n.i===t.i))return{win:true};
+  const hit=M.find(n=>n.k!=='genus'&&anc(t.i).includes(n.i));
+  if(!hit){const names=M.slice(0,3).map(n=>n.t+' ('+n.s+')').join(', ');return{a:'No',why:'It is not '+(M.length>1?'any of: ':'')+names+(M.length>3?' …':'')+'.',counts:true}}
+  const g=hit;const r={a:'Yes',why:'It is in '+g.t+' ('+g.s+')',counts:true};
   if(r.a==='Yes'&&isBird(t)&&['Dinosauria','Theropoda','Saurischia','Archosauria','Reptilia','Maniraptora'].includes(g.t))r.why+=' Birds are living dinosaurs!';
   return r}
 function ask(e){if(e)e.preventDefault();const r=st.round;if(!r||r.over)return;const raw=$('qIn').value.trim();if(!raw)return;
   const res=interpret(raw);$('qIn').value='';
+  if(res&&res.vague!==undefined){$('msg').className='msg warn';$('msg').textContent='“'+res.vague+'” covers several unrelated groups, so I can’t answer that (it didn’t use a question). Try a more exact group, e.g. annelid (earthworms), flatworm or roundworm.';return}
   if(!res||res.unknown!==undefined){$('msg').className='msg warn';$('msg').textContent='I can’t answer that one (it didn’t use a question). Ask about a group, e.g. “Is it a mammal?” or “Is it in Felidae?”, or whether it’s extinct.';return}
   $('msg').className='msg';$('msg').textContent='';
   if(res.win){record(raw,'Correct!','',true);return finish(true)}
@@ -276,8 +291,8 @@ function ask(e){if(e)e.preventDefault();const r=st.round;if(!r||r.over)return;co
 function guess(){const r=st.round;if(!r||r.over)return;const raw=$('qIn').value.trim();if(!raw){$('msg').className='msg warn';$('msg').textContent='Type the genus or animal you want to guess, then press Guess.';return}
   const t=target();const X=norm(raw.replace(/^(is it|it'?s|it is|my guess is)\s+(an?|the)?\s*/i,''));$('qIn').value='';
   // Right if it is the genus name or one of its common names; a looser word match only counts when no other genus matches as well.
-  let ok=score(t,X)>=100;
-  if(!ok&&score(t,X)===40)ok=!GENERA.some(g=>g!==t&&score(g,X)>=40);
+  const st0=score(t,X);let ok=st0>=90&&!GENERA.some(g=>score(g,X)>st0);
+  if(!ok&&st0===40)ok=!GENERA.some(g=>g!==t&&score(g,X)>=40);
   $('msg').textContent='';
   if(ok){record('Guess: '+raw,'Correct!','',true);finish(true)}else record('Guess: '+raw,'Wrong','',true)}
 function giveUp(){if(!st.round||st.round.over)return;if(!confirm('Give up this round? The 5 tokens are not returned.'))return;finish(false,true)}
