@@ -10,13 +10,17 @@ User rule, effective 2026-11-12. This replaces the earlier rule that every versi
 
 ## Current state
 
-- Current version: **v7.0**
+- Current version: **v7.1**
 - Pending separate single-entry requests: **0 / 5**
-- Next automatic single-entry version bump: **v7.1**, after five more qualifying requests. A batch request can trigger it sooner.
+- Next automatic single-entry version bump: **v7.2**, after five more qualifying requests. A batch request can trigger it sooner.
 
-## Current cycle — toward v7.1
+## Current cycle — toward v7.2
 
 No pending separate single-entry additions.
+
+## Completed release — v7.1
+
+The 2026-12-01 batch request added the lizard clades Gekkota, Dibamia, Scincoidea, Lacertoidea, Iguania (with Pleurodonta and Acrodonta) and Anguimorpha, plus Dibamus, Cordylus and Salvator so no clade is empty or single. This triggers exactly one +0.1 bump to v7.1 and leaves the separate-entry counter at 0/5 toward v7.2.
 
 ## Completed release — v7.0
 
