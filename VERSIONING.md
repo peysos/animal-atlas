@@ -10,13 +10,17 @@ User rule, effective 2026-11-12. This replaces the earlier rule that every versi
 
 ## Current state
 
-- Current version: **v6.9**
-- Pending separate single-entry requests: **1 / 5**
-- Next automatic single-entry version bump: **v7.0**, after four more qualifying requests. A batch request can trigger it sooner.
+- Current version: **v7.0**
+- Pending separate single-entry requests: **0 / 5**
+- Next automatic single-entry version bump: **v7.1**, after five more qualifying requests. A batch request can trigger it sooner.
 
-## Current cycle — toward v7.0
+## Current cycle — toward v7.1
 
-1. 2026-12-01 — Siphonophorae (siphonophores) under Hydrozoa, with the Portuguese man o' war family moved in and Praya (giant siphonophores) added beside it.
+No pending separate single-entry additions.
+
+## Completed release — v7.0
+
+The 2026-12-01 batch request added Amphiuma, Tomistoma, Agalychnis and Cynops (with Gavialis restored beside Tomistoma). This triggers exactly one +0.1 bump to v7.0 and starts a fresh counter at 0/5 toward v7.1. The single addition logged before it (Siphonophorae, 1/5) is closed by this release.
 
 ## Completed release — v6.9
 

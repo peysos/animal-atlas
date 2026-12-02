@@ -71,4 +71,8 @@ The v6.0 additions of Daubentonia, Heterocephalus, Balaeniceps, Sagittarius, Mit
 
 ## Restored in v6.3 (2026-11-26)
 
-At the user's request, four removed genus boxes are separate boxes again inside their retained families: Aepyornis (Aepyornithidae), Dinornis (Dinornithidae), Mammut (Mammutidae) and Chaeropus (Chaeropodidae). Their scientific names, saved notes and images use the same storage keys as before, and their entry-groups.js mappings were kept, so the family windows still link to them. Mullerornis and Zygolophodon were added beside Aepyornis and Mammut. The other 46 combined boxes are unchanged.
+At the user's request, four removed genus boxes are separate boxes again inside their retained families: Aepyornis (Aepyornithidae), Dinornis (Dinornithidae), Mammut (Mammutidae) and Chaeropus (Chaeropodidae). Their scientific names, saved notes and images use the same storage keys as before, and their entry-groups.js mappings were kept, so the family windows still link to them. Mullerornis and Zygolophodon were added beside Aepyornis and Mammut.
+
+## Restored in v7.0 (2026-12-01)
+
+At the user's request Gavialis is a separate box again inside Gavialidae, beside the newly added Tomistoma (false gharial). Its entry-groups.js mapping is kept. The other 45 combined boxes are unchanged.
