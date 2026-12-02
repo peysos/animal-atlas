@@ -44,6 +44,7 @@ main{max-width:760px;margin:0 auto;padding:18px 16px 30px;display:flex;flex-dire
 .chips button{padding:4px 9px;font-size:11.5px;border-radius:14px}
 .msg{min-height:18px;color:var(--muted);font-size:12px;margin-top:8px}
 .msg.warn{color:var(--gold)}
+.msg .didyou{margin-top:6px;padding:4px 10px;font-size:12px;border-color:var(--gold);color:var(--txt)}
 ol.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 ol.log li{display:flex;gap:10px;align-items:baseline;background:var(--panel2);border-radius:8px;padding:7px 10px}
 ol.log .n{color:var(--muted);min-width:22px}
@@ -151,8 +152,9 @@ const genCount=new Array(N.length).fill(0);
 N.forEach(n=>{if(n.k==='genus'){genCount[n.i]++;anc(n.i).forEach(a=>genCount[a]++)}});
 // Names for each entry with a strength: the whole subtitle (e.g. "octopuses") 100, a hand-listed common name 95,
 // and one item of a list (e.g. "nautilus" in "octopuses, squid & nautilus") 90. So the octopus family beats Cephalopoda.
+const DISP=new Map(); // normalised name -> how to show it in "Did you mean ...?"
 function phrasesOf(n){
-  const out=new Map();const put=(p,v)=>{p=norm(p);if(p&&!(out.get(p)>=v))out.set(p,v)};
+  const out=new Map();const put=(p,v)=>{const raw=p;p=norm(p);if(p&&!(out.get(p)>=v))out.set(p,v);if(p&&!DISP.has(p))DISP.set(p,raw.toLowerCase().replace(/\s+/g,' ').trim())};
   let s=n.s.replace(/^extinct\s+/i,'').replace(/^the\s+/i,'');
   put(s,100);n.ex.forEach(e=>put(e,95));
   const inner=[];s=s.replace(/\(([^)]*)\)/g,(m,a)=>{inner.push(a);return ' '});
@@ -164,13 +166,24 @@ function phrasesOf(n){
     pcs.forEach(pc=>{put(pc,single?100:90);if(pc!==last&&lw.length>1&&/s$/.test(head)&&!/s$/.test(pc)&&!pc.includes(' '+head))put(pc+' '+head,90)});
   });
   return out}
-N.forEach(n=>{n.ph=phrasesOf(n);n.soup=new Set(norm(n.t+' '+n.s+' '+n.al+' '+n.ex.join(' ')).split(' '))});
+// English forms of a scientific name: Chordata -> chordat(e), Mammalia -> mammal, Felidae -> felid, Primates -> primat(e).
+function stemsOfTitle(t){t=t.toLowerCase();if(!/^[a-z]+$/.test(t))return new Set();const s=new Set([t]);
+  [['idae','id'],['inae','in'],['ae',''],['ia',''],['ea','e'],['a',''],['es',''],['i','']].forEach(([e,r])=>{if(t.endsWith(e)&&t.length-e.length>=3)s.add(t.slice(0,-e.length)+r)});return s}
+function stemsOfWord(x){const s=new Set([x]);[['ian',''],['an',''],['e',''],['s','']].forEach(([e,r])=>{if(x.endsWith(e)&&x.length-e.length>=3)s.add(x.slice(0,-e.length)+r)});return s}
+N.forEach(n=>{n.ph=phrasesOf(n);n.st=stemsOfTitle(n.t);
+  n.soup=new Set(norm(n.t+' '+n.s+' '+n.al+' '+n.ex.join(' ')).split(' '));
+  n.nameSoup=new Set(norm(n.t+' '+n.al+' '+n.ex.join(' ')).split(' '))});
 const byTitle={};N.forEach(n=>{byTitle[n.t.toLowerCase()]=n});
 const T=t=>byTitle[t.toLowerCase()];
 const GENERA=N.filter(n=>n.k==='genus');
 
-function score(n,X){if(!X)return 0;if(norm(n.t)===X)return 110;if(n.ph.has(X))return n.ph.get(X);
-  const w=X.split(' ');if(w.every(x=>STOP.has(x)))return 0;if(w.every(x=>n.soup.has(x)))return 40;return 0}
+function score(n,X){if(!X)return 0;if(norm(n.t)===X)return 110;
+  if(X.length>=5&&!X.includes(' ')&&[...stemsOfWord(X)].some(s=>n.st.has(s)))return 105;
+  if(n.ph.has(X))return n.ph.get(X);
+  const w=X.split(' ');if(w.every(x=>STOP.has(x)))return 0;
+  if(w.every(x=>n.nameSoup.has(x)))return 45;   // all words are among its own names / search words
+  if(w.every(x=>n.soup.has(x)))return 40;       // only found in its description
+  return 0}
 // Every entry a name refers to. Strong matches (90+) only; a bigger group is dropped when a smaller entry inside it
 // matches at least as strongly (so "orca" means Orcinus, not Cetacea, and "octopus" means Octopodidae, not Cephalopoda).
 // If nothing matches strongly, fall back to the single best loose word match.
@@ -180,7 +193,7 @@ function matchSet(X){if(!X)return[];
   c=c.filter(a=>!c.some(d=>d!==a&&anc(d.i).includes(a.i)&&score(d,X)>=score(a,X)));
   return c.sort((a,b)=>score(b,X)-score(a,X)||genCount[b.i]-genCount[a.i])}
 function bestMatch(X,pool){let best=null,bs=0;for(const n of pool){const s=score(n,X);if(!s)continue;
-  if(s>bs||(s===bs&&genCount[n.i]<genCount[best.i])){best=n;bs=s}}return best?{n:best,s:bs}:null}
+  if(s>bs||(s===bs&&genCount[n.i]>genCount[best.i])){best=n;bs=s}}return best?{n:best,s:bs}:null}
 
 // ---------- group words with special meanings ----------
 const inG=(t,title)=>{const g=T(title);return !!g&&(t.i===g.i||anc(t.i).includes(g.i))};
@@ -196,6 +209,22 @@ const SPECIAL={
 const WORDS={mammal:'Mammalia',bird:'Aves',amphibian:'Amphibia',insect:'Insecta',bug:'Insecta',spider:'Araneae',arachnid:'Arachnida',crustacean:'Crustacea',shark:'Selachii',ray:'Batoidea',whale:'Cetacea',dolphin:'Delphinidae',cobra:'Naja',orangutan:'Pongo',cetacean:'Cetacea',primate:'Primates',rodent:'Rodentia',marsupial:'Marsupialia',snake:'Serpentes',lizard:'Lacertilia',turtle:'Testudines',frog:'Anura',salamander:'Caudata',newt:'Caudata',mollusc:'Mollusca',mollusk:'Mollusca',cephalopod:'Cephalopoda',jellyfish:'Cnidaria',cnidarian:'Cnidaria',coral:'Anthozoa',vertebrate:'Vertebrata',carnivore:'Carnivora',cat:'Felidae',dog:'Canidae',bear:'Ursidae',bat:'Chiroptera',pterosaur:'Pterosauria',beetle:'Coleoptera',butterfly:'Lepidoptera',moth:'Lepidoptera',ape:'Hominoidea',sponge:'Porifera',crocodilian:'Crocodylia',echinoderm:'Echinodermata',arthropod:'Arthropoda'};
 // Words that mean several unrelated groups (or a behaviour), so a yes/no answer would mislead.
 const VAGUE=new Set(['worm','fly','flyer','flying','swim','swimmer','swimming','sea creature','sea animal','water animal','land animal','predator','herbivore','plant eater','meat eater','pet','monster','big','small','creature','bug eater']);
+
+// ---------- spelling help: "Did you mean ...?" ----------
+function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let prev=Array.from({length:b.length+1},(_,j)=>j);
+  for(let i=1;i<=a.length;i++){const cur=[i];let best=i;for(let j=1;j<=b.length;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));if(cur[j]<best)best=cur[j]}
+    if(best>max)return max+1;prev=cur}return prev[b.length]}
+function vocabOf(nodes,withWords){const v=new Map();
+  if(withWords)Object.keys(WORDS).concat(Object.keys(SPECIAL),['extinct','alive']).forEach(w=>v.set(norm(w),w));
+  nodes.forEach(n=>{v.set(norm(n.t),n.t);n.ph.forEach((s,k)=>{if(s>=90&&k.split(' ').length<=4&&!v.has(k))v.set(k,DISP.get(k)||k)})});
+  return v}
+let VOC_ALL=null,VOC_GEN=null;
+function suggest(X,gen){if(!X||X.length<3)return null;if(!VOC_ALL){VOC_ALL=vocabOf(N,true);VOC_GEN=vocabOf(GENERA,false)}
+  const voc=gen?VOC_GEN:VOC_ALL;const max=X.length<=4?1:X.length<=8?2:3;let best=null,bd=max+1;
+  for(const [k,show] of voc){if(k===X)return null;const d=lev(X,k,max);if(d<bd){bd=d;best=show}}
+  return bd<=max?best:null}
+function showSuggestion(text,word,onPick){const m=$('msg');m.className='msg warn';m.textContent=text+' ';
+  if(word){const b=document.createElement('button');b.type='button';b.className='didyou';b.textContent='Did you mean “'+word+'”?';b.onclick=onPick;m.append(b)}}
 const TRAITS=[[/\b(fur|hair|furry|hairy|milk|nurse)\b/,'Mammalia','mammals have fur and make milk'],[/\bfeather/,'Avialae','birds and their closest kin'],[/\b(backbone|spine|vertebrae|skeleton inside)\b/,'Vertebrata','animals with a backbone'],[/\b(eight|8) legs?\b/,'Arachnida','arachnids have eight legs'],[/\b(six|6) legs?\b/,'Insecta','insects have six legs'],[/\bpouch\b/,'Marsupialia','pouched mammals'],[/\btentacle/,'Cephalopoda','octopuses, squid and kin']];
 
 // ---------- state ----------
@@ -284,12 +313,20 @@ function interpret(raw){const t=target();const q=raw.toLowerCase().replace(/[’
 function ask(e){if(e)e.preventDefault();const r=st.round;if(!r||r.over)return;const raw=$('qIn').value.trim();if(!raw)return;
   const res=interpret(raw);$('qIn').value='';
   if(res&&res.vague!==undefined){$('msg').className='msg warn';$('msg').textContent='“'+res.vague+'” covers several unrelated groups, so I can’t answer that (it didn’t use a question). Try a more exact group, e.g. annelid (earthworms), flatworm or roundworm.';return}
-  if(!res||res.unknown!==undefined){$('msg').className='msg warn';$('msg').textContent='I can’t answer that one (it didn’t use a question). Ask about a group, e.g. “Is it a mammal?” or “Is it in Felidae?”, or whether it’s extinct.';return}
+  if(!res||res.unknown!==undefined){
+    const word=res&&res.unknown?suggest(norm(res.unknown),false):null;
+    if(word){const low=raw.toLowerCase();const at=low.lastIndexOf(res.unknown);
+      const fixed=at>=0?raw.slice(0,at)+word+raw.slice(at+res.unknown.length):'Is it a '+word+'?';
+      showSuggestion('I don’t know “'+res.unknown+'” (it didn’t use a question).',word,()=>{$('qIn').value=fixed;ask()});return}
+    $('msg').className='msg warn';$('msg').textContent='I can’t answer that one (it didn’t use a question). Ask about a group, e.g. “Is it a mammal?” or “Is it in Felidae?”, or whether it’s extinct.';return}
   $('msg').className='msg';$('msg').textContent='';
   if(res.win){record(raw,'Correct!','',true);return finish(true)}
   record(raw,res.a,res.why,res.counts)}
 function guess(){const r=st.round;if(!r||r.over)return;const raw=$('qIn').value.trim();if(!raw){$('msg').className='msg warn';$('msg').textContent='Type the genus or animal you want to guess, then press Guess.';return}
   const t=target();const X=norm(raw.replace(/^(is it|it'?s|it is|my guess is)\s+(an?|the)?\s*/i,''));$('qIn').value='';
+  // A name the game doesn't know at all is probably a typo: suggest a spelling and don't use a question.
+  if(!GENERA.some(g=>score(g,X)>0)){const word=suggest(X,true);
+    showSuggestion(word?'I don’t know that name (it didn’t use a question).':'I don’t know that name, so it didn’t use a question. Check the spelling or try its scientific name.',word,()=>{$('qIn').value=word;guess()});return}
   // Right if it is the genus name or one of its common names; a looser word match only counts when no other genus matches as well.
   const st0=score(t,X);let ok=st0>=90&&!GENERA.some(g=>score(g,X)>st0);
   if(!ok&&st0===40)ok=!GENERA.some(g=>g!==t&&score(g,X)>=40);

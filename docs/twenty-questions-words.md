@@ -9,7 +9,8 @@ Generated from the game itself (`twenty-questions.html` and `twenty-questions-da
 3. These little words at the front are removed (repeatedly): a, an, the, some, kind of, type of, sort of, part of, in, inside, within, from, (a) member of, related to, considered, classified as, belong(s/ing) to, under, one of, of, any, (an) example of. Example: "in the cat family" becomes "cat family".
 4. A rank word at the end is removed: family, order, class, group, clade, genus, phylum, superorder, suborder, infraclass, subfamily, tribe. "cat family" becomes "cat".
 5. Plurals are turned into singulars, so "cats", "octopuses", "geese" and "wolves" work like "cat", "octopus", "goose" and "wolf".
-6. If nothing is left that the game recognises, it says it can't answer and **does not use a question**.
+6. **Spelling help:** if a word is close to a name the game knows (1 to 3 letters off, depending on length), it shows a **Did you mean ...?** button that asks again with the right spelling. A misspelled guess that matches no genus also gets a suggestion and does not use a question.
+7. If nothing is left that the game recognises, it says it can't answer and **does not use a question**.
 
 ## Extinct or alive
 
@@ -107,6 +108,8 @@ worm, fly, flyer, flying, swim, swimmer, swimming, sea creature, sea animal, wat
 ## How names are matched
 
 Every entry on the chart answers to its **scientific name** and to the names below. When a name fits several entries, the game uses the most specific ones: a bigger group is ignored if a smaller entry inside it matches at least as well. If no name below matches, it tries a looser match on the search words (all the words must appear), and if that fails too, it can't answer.
+
+**English forms of scientific names** also work for every entry: chordate = Chordata, vertebrate = Vertebrata, arthropod = Arthropoda, mammal = Mammalia, amphibian = Amphibia, felid = Felidae, hominid = Hominidae, primate = Primates, panther = Panthera, and so on.
 
 Strength of each name: **whole description** (the box's subtitle, e.g. "octopuses") is strongest, then **hand-listed common names** (from `tools/common-names.json`), then **one item of a list** (e.g. "nautilus" in "octopuses, squid & nautilus").
 
