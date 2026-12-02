@@ -29,7 +29,7 @@ main{max-width:760px;margin:0 auto;padding:18px 16px 30px;display:flex;flex-dire
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
 .wallet{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .tokens{font:700 22px Georgia,serif;display:flex;align-items:center;gap:8px}
-.tokens .coin{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#3a2a00;font:700 15px ui-monospace,Consolas,monospace}
+.tokens .coin{width:38px;height:38px;flex:none;filter:drop-shadow(0 2px 2px #0007)}
 .refill{color:var(--muted);font-size:12px}
 .stats{color:var(--muted);font-size:12px}
 .start{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -73,7 +73,7 @@ details p,details li{line-height:1.55}
 <main>
   <section class="box wallet" aria-label="Tokens">
     <div>
-      <div class="tokens"><span class="coin" aria-hidden="true">T</span><span id="tok">25</span> tokens</div>
+      <div class="tokens"><svg class="coin" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="cg" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f4c542"/><stop offset="1" stop-color="#b8860b"/></radialGradient><linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#8a6100"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="url(#cr)"/><circle cx="32" cy="32" r="26.5" fill="url(#cg)" stroke="#a87400" stroke-width="1.5"/><circle cx="32" cy="32" r="23" fill="none" stroke="#c9961c" stroke-width="1" stroke-dasharray="2 2.2" opacity=".8"/><g transform="translate(32 33.5) scale(.5) translate(-33 -30.5)" fill="#9a6a08" stroke="#6e4a00" stroke-width="2" stroke-linejoin="round"><ellipse cx="14" cy="24" rx="7" ry="9.5" transform="rotate(-20 14 24)"/><ellipse cx="26.5" cy="14" rx="7" ry="10" transform="rotate(-8 26.5 14)"/><ellipse cx="39.5" cy="14" rx="7" ry="10" transform="rotate(8 39.5 14)"/><ellipse cx="52" cy="24" rx="7" ry="9.5" transform="rotate(20 52 24)"/><path d="M32 29c10.5 0 19 8.4 19 17 0 6.4-5.2 10.5-11.4 10.5-3.1 0-5.2-1.2-7.6-1.2s-4.5 1.2-7.6 1.2C18.2 56.5 13 52.4 13 46c0-8.6 8.5-17 19-17z"/></g><ellipse cx="24" cy="18" rx="9" ry="4" fill="#fff" opacity=".35" transform="rotate(-25 24 18)"/></svg><span id="tok">25</span> tokens</div>
       <div class="refill" id="refill" role="status" aria-live="polite"></div>
     </div>
     <div class="stats" id="stats"></div>
@@ -140,7 +140,7 @@ function sing(w){if(IRREG[w])return IRREG[w];if(w.length<4)return w;
   if(/(ches|shes|sses|xes|zes|uses|oses|ises)$/.test(w))return w.slice(0,-2);
   if(/(us|ss|is|os)$/.test(w))return w;
   if(/s$/.test(w))return w.slice(0,-1);return w}
-function norm(s){return String(s||'').toLowerCase().replace(/[’']/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(Boolean).map(sing).join(' ')}
+function norm(s){return String(s||'').toLowerCase().replace(/[’']/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(Boolean).map(sing).map(w=>w.length>3&&/se$/.test(w)?w.slice(0,-1):w).join(' ')} // "porpoise" and "porpoises" both become "porpois"
 const STOP=new Set('the a an and of extinct giant great common true typical small large little big early other wild desert north south northern southern eastern western american european african asian australian golden red blue green black white brown grey gray sea species relative kin like type group family order class genus lizard'.split(' '));
 
 // ---------- tree ----------
@@ -161,7 +161,7 @@ function phrasesOf(n){
     const pcs=seg.split(/\s*,\s*|\s+&\s+|\s+and\s+/).map(x=>x.replace(/^(extinct|the|incl\.?)\s+/i,'').trim()).filter(Boolean);
     const single=pcs.length===1&&segs.length===1;
     const last=pcs[pcs.length-1]||'';const lw=last.split(/\s+/);const head=lw[lw.length-1];
-    pcs.forEach(pc=>{put(pc,single?100:90);if(pc!==last&&/s$/.test(head)&&!/s$/.test(pc)&&!pc.includes(' '+head))put(pc+' '+head,90)});
+    pcs.forEach(pc=>{put(pc,single?100:90);if(pc!==last&&lw.length>1&&/s$/.test(head)&&!/s$/.test(pc)&&!pc.includes(' '+head))put(pc+' '+head,90)});
   });
   return out}
 N.forEach(n=>{n.ph=phrasesOf(n);n.soup=new Set(norm(n.t+' '+n.s+' '+n.al+' '+n.ex.join(' ')).split(' '))});
