@@ -11,12 +11,12 @@ User rule, effective 2026-11-12. This replaces the earlier rule that every versi
 ## Current state
 
 - Current version: **v6.9**
-- Pending separate single-entry requests: **0 / 5**
-- Next automatic single-entry version bump: **v7.0**, after five more qualifying requests. A batch request can trigger it sooner.
+- Pending separate single-entry requests: **1 / 5**
+- Next automatic single-entry version bump: **v7.0**, after four more qualifying requests. A batch request can trigger it sooner.
 
 ## Current cycle — toward v7.0
 
-No pending separate single-entry additions.
+1. 2026-12-01 — Siphonophorae (siphonophores) under Hydrozoa, with the Portuguese man o' war family moved in and Praya (giant siphonophores) added beside it.
 
 ## Completed release — v6.9
 
