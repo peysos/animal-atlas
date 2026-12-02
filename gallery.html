@@ -71,6 +71,7 @@ h2 .k{font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
 </div>
 <script src="entry-content.js"></script>
 <script src="flashcards-data.js"></script>
+<script src="entry-groups.js"></script>
 <script>
 (function(){
 const root=document.documentElement;
@@ -81,6 +82,8 @@ const $=id=>document.getElementById(id);
 // Groups follow the flashcard sections; pictures for entries that are not extinct genera go in "More of the tree".
 const ORDER=[['Invertebrates','\u{1F982}'],['Fish','\u{1F41F}'],['Amphibians & early tetrapods','\u{1F438}'],['Synapsids','\u{1F9B4}'],['Mammals','\u{1F9A3}'],['Reptiles','\u{1F422}'],['Marine reptiles','\u{1F30A}'],['Crocodile relatives','\u{1F40A}'],['Pterosaurs','\u{1F409}'],['Dinosaurs','\u{1F996}'],['Birds','\u{1F426}'],['More of the tree','\u{1F333}']];
 const sectionOf={};(window.ANIMAL_ATLAS_FLASHCARDS||[]).forEach(c=>{sectionOf[c.n]=c.g});
+// Saved pages linked to a chart entry (entry-groups.js, e.g. Ramapithecus -> Sivapithecus) use that entry's group.
+Object.entries(window.ANIMAL_ATLAS_ENTRY_GROUPS||{}).forEach(([k,ms])=>{if(sectionOf[k])(ms||[]).forEach(m=>{if(m&&m.name&&!sectionOf[m.name])sectionOf[m.name]=sectionOf[k]})});
 const OTHER='More of the tree';
 const safe=/^(?:data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+|entry-images\/[A-Za-z0-9-]+\.(?:webp|jpg|png))$/;
 

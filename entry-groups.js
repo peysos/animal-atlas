@@ -509,5 +509,15 @@ window.ANIMAL_ATLAS_ENTRY_GROUPS = {
       "name": "Megalania",
       "subtitle": "extinct giant monitor (Varanus priscus)"
     }
+  ],
+  "Sivapithecus": [
+    {
+      "name": "Sivapithecus",
+      "subtitle": "extinct ape - previously known as Ramapithecus"
+    },
+    {
+      "name": "Ramapithecus",
+      "subtitle": "earlier saved page"
+    }
   ]
 };
