@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20 Questions - Animal Atlas</title><link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{--bg:#102f30;--panel:#173a37;--panel2:#1b4842;--line:#587b72;--txt:#eef6ef;--muted:#9fc3b4;--hover:#2f6a5f;--yes:#3fb27f;--no:#e0645c;--gold:#f2c14e}
+html[data-theme=midnight]{--bg:#0c1222;--panel:#18223d;--panel2:#1c2848;--line:#3d4c80;--muted:#a9b8e8;--hover:#2a3a6a}
+html[data-theme=charcoal]{--bg:#151515;--panel:#262626;--panel2:#2c2c2c;--line:#555;--muted:#c4c4c4;--hover:#3a3a3a}
+html[data-theme=forest]{--bg:#0e2213;--panel:#1a3a22;--panel2:#1f4428;--line:#4d7d56;--muted:#a8d5ae;--hover:#2c5a36}
+html[data-theme=dark]{--bg:#000;--panel:#111;--panel2:#141414;--line:#333;--muted:#bdbdbd;--hover:#262626}
+html[data-theme=fossil]{--bg:#3a2a1d;--panel:#33251a;--panel2:#3f2d1f;--line:#7d5d3e;--muted:#e3c79c;--hover:#5a4129}
+html[data-theme=trex]{--bg:#22252a;--panel:#25282d;--panel2:#2a2e34;--line:#555c66;--muted:#cbd1da;--hover:#3a3f47}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--txt);font:13px ui-monospace,Consolas,monospace}
+button,input,select{font:inherit;color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+button,select{cursor:pointer}
+button:hover:not(:disabled),select:hover{background:var(--hover);border-color:var(--txt)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--muted);outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:38px;height:38px;flex:none}
+h1{font:700 24px Georgia,serif;margin:0;white-space:nowrap}
+.sub{color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+.links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.links a{text-decoration:none;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:7px 11px;color:var(--txt);white-space:nowrap}
+.links a:hover{background:var(--hover);border-color:var(--txt)}
+main{max-width:760px;margin:0 auto;padding:18px 16px 30px;display:flex;flex-direction:column;gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.wallet{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tokens{font:700 22px Georgia,serif;display:flex;align-items:center;gap:8px}
+.tokens .coin{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#3a2a00;font:700 15px ui-monospace,Consolas,monospace}
+.refill{color:var(--muted);font-size:12px}
+.stats{color:var(--muted);font-size:12px}
+.start{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.start .go{font-weight:700;border-color:var(--gold)}
+.status{font:16px/1.5 Georgia,serif;margin:0 0 10px}
+.count{color:var(--muted);font-size:12px;margin-bottom:8px}
+.meter{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;margin-bottom:12px}
+.meter span{display:block;height:100%;background:var(--gold);width:0;transition:width .25s}
+.ask{display:flex;gap:8px;flex-wrap:wrap}
+.ask input{flex:1 1 260px;min-width:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{padding:4px 9px;font-size:11.5px;border-radius:14px}
+.msg{min-height:18px;color:var(--muted);font-size:12px;margin-top:8px}
+.msg.warn{color:var(--gold)}
+ol.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ol.log li{display:flex;gap:10px;align-items:baseline;background:var(--panel2);border-radius:8px;padding:7px 10px}
+ol.log .n{color:var(--muted);min-width:22px}
+ol.log .q{flex:1}
+ol.log .a{font-weight:700;white-space:nowrap}
+ol.log .a.yes{color:var(--yes)}
+ol.log .a.no{color:var(--no)}
+ol.log .why{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.reveal{text-align:center}
+.reveal h2{font:700 26px Georgia,serif;margin:6px 0 2px}
+.reveal .rsub{color:var(--muted);margin-bottom:10px}
+.reveal .result{font:700 18px Georgia,serif}
+.reveal .result.win{color:var(--yes)}.reveal .result.lose{color:var(--no)}
+.reveal .path{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0}
+.reveal img{max-width:100%;max-height:300px;border-radius:10px;margin:8px auto;display:block;background:#0005}
+details{color:var(--muted)}
+details summary{cursor:pointer;color:var(--txt)}
+details p,details li{line-height:1.55}
+.hidden{display:none!important}
+@media(max-width:650px){header{padding:9px 12px}.brand img{width:30px;height:30px}h1{font-size:18px}.sub{display:none}.links a{padding:6px 8px;font-size:12px}main{padding:12px 10px 24px}.box{padding:12px}.tokens{font-size:19px}}
+</style></head>
+<body>
+<header>
+  <div class="brand"><img src="favicon.svg" alt="Animal Atlas logo"><div><h1>20 Questions</h1><div class="sub">Animal Atlas &middot; guess the genus</div></div></div>
+  <nav class="links" aria-label="Other pages"><a href="animal-evolution-tree.html">&larr; Back to the tree</a><a href="flashcards.html">Flashcards</a><a href="gallery.html">Gallery</a></nav>
+</header>
+<main>
+  <section class="box wallet" aria-label="Tokens">
+    <div>
+      <div class="tokens"><span class="coin" aria-hidden="true">T</span><span id="tok">25</span> tokens</div>
+      <div class="refill" id="refill" role="status" aria-live="polite"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="box" id="lobby">
+    <p class="status">I&rsquo;ll secretly pick a genus from the Atlas. Ask up to <strong>20 yes-or-no questions</strong>, then guess it. Scientific names and common names both count.</p>
+    <div class="start">
+      <label for="pool">Animals:</label>
+      <select id="pool"><option value="all">All genera</option><option value="living">Living only</option><option value="extinct">Extinct only</option></select>
+      <button class="go" id="startBtn" type="button">Start a round (&minus;5 tokens)</button>
+    </div>
+    <div class="msg" id="lobbyMsg"></div>
+  </section>
+
+  <section class="box hidden" id="game" aria-label="Current round">
+    <p class="status">I&rsquo;m thinking of a genus&hellip;</p>
+    <div class="count" id="count"></div>
+    <div class="meter" aria-hidden="true"><span id="meter"></span></div>
+    <form class="ask" id="askForm" autocomplete="off">
+      <input id="qIn" type="text" maxlength="140" placeholder="Ask a yes/no question, e.g. Is it a mammal?" aria-label="Your question or guess">
+      <button type="submit" id="askBtn">Ask</button>
+      <button type="button" id="guessBtn" title="Guess the genus (uses one question)">Guess</button>
+      <button type="button" id="giveBtn">Give up</button>
+    </form>
+    <div class="chips" id="chips"></div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="box hidden reveal" id="reveal" aria-live="polite"></section>
+
+  <section class="box hidden" id="logBox"><ol class="log" id="log"></ol></section>
+
+  <section class="box">
+    <details>
+      <summary>How to play &amp; what you can ask</summary>
+      <ul>
+        <li>Each round costs <strong>5 tokens</strong>. Guess right and you get <strong>5 tokens</strong> back. You start with 25.</li>
+        <li>When you can&rsquo;t afford a round, you earn <strong>5 tokens every 10 minutes</strong> (even while away) until you&rsquo;re back to 25.</li>
+        <li>Ask about <strong>groups</strong>: &ldquo;Is it a mammal?&rdquo;, &ldquo;Is it a bird?&rdquo;, &ldquo;Is it a fish?&rdquo;, &ldquo;Is it in Carnivora?&rdquo;, &ldquo;Is it in the cat family?&rdquo;. Any group on the chart works, by scientific or common name.</li>
+        <li>Ask about the <strong>past</strong>: &ldquo;Is it extinct?&rdquo; or &ldquo;Is it still alive?&rdquo;.</li>
+        <li>A few body questions work too: &ldquo;Does it have fur?&rdquo;, &ldquo;Does it have feathers?&rdquo;, &ldquo;Does it have a backbone?&rdquo;, &ldquo;Does it have eight legs?&rdquo;.</li>
+        <li>Questions the game can&rsquo;t understand don&rsquo;t use up a question. Guesses do, and so does asking &ldquo;Is it a lion?&rdquo;.</li>
+        <li>Answers follow the tree, so birds count as dinosaurs, and whales are inside Cetartiodactyla with hippos.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+<script src="entry-content.js"></script>
+<script src="entry-groups.js"></script>
+<script src="twenty-questions-data.js"></script>
+<script>
+(function(){
+const root=document.documentElement;
+try{const t=localStorage.getItem('atlasTheme');if(t&&t!=='teal'&&t!=='light')root.setAttribute('data-theme',t)}catch(e){}
+const $=id=>document.getElementById(id);
+const RAW=window.ANIMAL_ATLAS_20Q||[];
+const COST=5,WIN=5,START=25,REFILL=5,REFILL_MS=10*60*1000,MAXQ=20,KEY='atlas20q';
+
+// ---------- text helpers ----------
+const IRREG={mice:'mouse',geese:'goose',teeth:'tooth',feet:'foot',people:'person',men:'man',women:'woman',lice:'louse',children:'child',oxen:'ox',fungi:'fungus',cacti:'cactus',octopi:'octopus',wolves:'wolf',calves:'calf',halves:'half',leaves:'leaf',knives:'knife'};
+function sing(w){if(IRREG[w])return IRREG[w];if(w.length<4)return w;
+  if(/ies$/.test(w))return w.slice(0,-3)+'y';
+  if(/(ches|shes|sses|xes|zes)$/.test(w))return w.slice(0,-2);
+  if(/(us|ss|is|os)$/.test(w))return w;
+  if(/s$/.test(w))return w.slice(0,-1);return w}
+function norm(s){return String(s||'').toLowerCase().replace(/[’']/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(Boolean).map(sing).join(' ')}
+const STOP=new Set('the a an and of extinct giant great common true typical small large little big early other wild desert north south northern southern eastern western american european african asian australian golden red blue green black white brown grey gray sea species relative kin like type group family order class genus lizard'.split(' '));
+
+// ---------- tree ----------
+const N=RAW.map((r,i)=>({i,t:r[0],p:r[1],s:r[2],k:r[3],x:!!r[4],al:r[5]||'',ex:(r[6]||'').split('|').filter(Boolean),kids:[]}));
+N.forEach(n=>{if(n.p>=0)N[n.p].kids.push(n.i)});
+function anc(i){const a=[];let p=N[i].p;while(p>=0){a.push(p);p=N[p].p}return a}
+const genCount=new Array(N.length).fill(0);
+N.forEach(n=>{if(n.k==='genus'){genCount[n.i]++;anc(n.i).forEach(a=>genCount[a]++)}});
+function phrasesOf(n){
+  const out=new Set([norm(n.t)]);n.ex.forEach(e=>out.add(norm(e)));
+  let s=n.s.replace(/^extinct\s+/i,'').replace(/^the\s+/i,'');
+  const inner=[];s=s.replace(/\(([^)]*)\)/g,(m,a)=>{inner.push(a);return ' '});
+  const parts=[];s.split(/\s+-\s+/).concat(inner).forEach(seg=>{
+    const pcs=seg.split(/\s*,\s*|\s+&\s+|\s+and\s+/).map(x=>x.replace(/^(extinct|the|incl\.?)\s+/i,'').trim()).filter(Boolean);
+    const last=pcs[pcs.length-1]||'';const lw=last.split(/\s+/);const head=lw[lw.length-1];
+    pcs.forEach(pc=>{parts.push(pc);if(pc!==last&&/s$/.test(head)&&!/s$/.test(pc)&&!pc.includes(' '+head))parts.push(pc+' '+head)});
+  });
+  parts.forEach(p=>{const v=norm(p);if(v)out.add(v)});
+  out.add(norm(n.s));
+  return out}
+N.forEach(n=>{n.ph=phrasesOf(n);n.soup=new Set(norm(n.t+' '+n.s+' '+n.al+' '+n.ex.join(' ')).split(' '))});
+const byTitle={};N.forEach(n=>{byTitle[n.t.toLowerCase()]=n});
+const T=t=>byTitle[t.toLowerCase()];
+const GENERA=N.filter(n=>n.k==='genus');
+
+function score(n,X){if(!X)return 0;if(norm(n.t)===X)return 110;if(n.ph.has(X))return 100;
+  const w=X.split(' ');if(w.every(x=>STOP.has(x)))return 0;if(w.every(x=>n.soup.has(x)))return 40;return 0}
+function bestMatch(X,pool){let best=null,bs=0;for(const n of pool){const s=score(n,X);if(!s)continue;
+  if(s>bs||(s===bs&&genCount[n.i]>genCount[best.i])){best=n;bs=s}}return best?{n:best,s:bs}:null}
+
+// ---------- group words with special meanings ----------
+const inG=(t,title)=>{const g=T(title);return !!g&&(t.i===g.i||anc(t.i).includes(g.i))};
+const isBird=t=>inG(t,'Aves');
+const SPECIAL={
+  fish:{label:'a fish (a backboned animal that is not a four-limbed tetrapod)',test:t=>inG(t,'Vertebrata')&&!inG(t,'Tetrapoda')},
+  reptile:{label:'a reptile (not counting birds)',test:t=>inG(t,'Reptilia')&&!inG(t,'Avialae'),note:t=>isBird(t)?'Birds evolved from reptiles, but here birds don’t count as reptiles.':''},
+  invertebrate:{label:'an invertebrate (an animal without a backbone)',test:t=>inG(t,'Animalia')&&!inG(t,'Vertebrata')},
+  animal:{label:'an animal',test:t=>inG(t,'Animalia')},
+  'bird of prey':{label:'a bird of prey (hawks, eagles, falcons, owls and New World vultures)',test:t=>['Accipitriformes','Falconiformes','Strigiformes','Cathartiformes'].some(g=>inG(t,g))},
+  raptor:{label:'a bird of prey (hawks, eagles, falcons, owls and New World vultures)',test:t=>['Accipitriformes','Falconiformes','Strigiformes','Cathartiformes'].some(g=>inG(t,g))},
+  dinosaur:{label:'a dinosaur (Dinosauria)',test:t=>inG(t,'Dinosauria'),note:t=>isBird(t)?'Birds are living dinosaurs!':''}
+};
+const WORDS={mammal:'Mammalia',bird:'Aves',amphibian:'Amphibia',insect:'Insecta',bug:'Insecta',spider:'Araneae',arachnid:'Arachnida',crustacean:'Crustacea',shark:'Selachii',ray:'Batoidea',whale:'Cetacea',dolphin:'Cetacea',cetacean:'Cetacea',primate:'Primates',rodent:'Rodentia',marsupial:'Marsupialia',snake:'Serpentes',lizard:'Lacertilia',turtle:'Testudines',tortoise:'Testudines',frog:'Anura',toad:'Anura',salamander:'Caudata',newt:'Caudata',mollusc:'Mollusca',mollusk:'Mollusca',snail:'Gastropoda',cephalopod:'Cephalopoda',jellyfish:'Cnidaria',cnidarian:'Cnidaria',coral:'Anthozoa',vertebrate:'Vertebrata',carnivore:'Carnivora',cat:'Felidae',dog:'Canidae',bear:'Ursidae',bat:'Chiroptera',pterosaur:'Pterosauria',beetle:'Coleoptera',butterfly:'Lepidoptera',moth:'Lepidoptera',ape:'Hominoidea',sponge:'Porifera',crocodilian:'Crocodylia',crocodile:'Crocodylia',echinoderm:'Echinodermata',arthropod:'Arthropoda',worm:null};
+const TRAITS=[[/\b(fur|hair|furry|hairy|milk|nurse)\b/,'Mammalia','mammals have fur and make milk'],[/\bfeather/,'Avialae','birds and their closest kin'],[/\b(backbone|spine|vertebrae|skeleton inside)\b/,'Vertebrata','animals with a backbone'],[/\b(eight|8) legs?\b/,'Arachnida','arachnids have eight legs'],[/\b(six|6) legs?\b/,'Insecta','insects have six legs'],[/\bpouch\b/,'Marsupialia','pouched mammals'],[/\btentacle/,'Cephalopoda','octopuses, squid and kin']];
+
+// ---------- state ----------
+let st;function fresh(){return{tokens:START,refillStart:null,wins:0,losses:0,round:null}}
+try{st=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){st=null}
+if(!st||typeof st.tokens!=='number')st=fresh();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function refill(){const now=Date.now();
+  if(st.tokens<COST&&!st.refillStart)st.refillStart=now;
+  if(st.refillStart){const k=Math.floor((now-st.refillStart)/REFILL_MS);
+    if(k>0){st.tokens=Math.min(START,st.tokens+REFILL*k);st.refillStart+=k*REFILL_MS}
+    if(st.tokens>=START)st.refillStart=null}
+  save()}
+function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+
+// ---------- rendering ----------
+const target=()=>st.round?T(st.round.t):null;
+function drawWallet(){refill();$('tok').textContent=st.tokens;
+  $('refill').textContent=st.refillStart?'Next +5 tokens in '+fmt(st.refillStart+REFILL_MS-Date.now()):(st.tokens<COST?'':'Each round costs 5. Win to get 5 back.');
+  $('stats').textContent='Wins '+st.wins+' · Losses '+st.losses;
+  const can=st.tokens>=COST;$('startBtn').disabled=!can||!!(st.round&&!st.round.over);
+  $('lobbyMsg').textContent=can?'':'Not enough tokens. You get 5 more every 10 minutes.';$('lobbyMsg').className='msg'+(can?'':' warn')}
+function drawRound(){const r=st.round;$('lobby').classList.toggle('hidden',!!(r&&!r.over));
+  $('game').classList.toggle('hidden',!r||r.over);$('logBox').classList.toggle('hidden',!r||!r.log.length);
+  if(!r){$('reveal').classList.add('hidden');return}
+  const used=r.log.filter(e=>e.counts).length;
+  $('count').textContent='Questions used: '+used+' of '+MAXQ+(used<MAXQ?' · '+(MAXQ-used)+' left':'');
+  $('meter').style.width=(used/MAXQ*100)+'%';
+  const ol=$('log');ol.textContent='';let k=0;
+  r.log.forEach(e=>{const li=document.createElement('li');const n=document.createElement('span');n.className='n';n.textContent=e.counts?(++k)+'.':'–';
+    const q=document.createElement('span');q.className='q';q.textContent=e.q;if(e.why){const w=document.createElement('span');w.className='why';w.textContent=e.why;q.append(w)}
+    const a=document.createElement('span');a.className='a '+(e.a==='Yes'||e.a==='Correct!'?'yes':(e.a==='No'||e.a==='Wrong'?'no':''));a.textContent=e.a;li.append(n,q,a);ol.prepend(li)});
+  if(r.over)drawReveal();else $('reveal').classList.add('hidden')}
+function pictureFor(name){const ce=(window.ANIMAL_ATLAS_CONTENT||{}).entries||{};
+  const tryN=n=>{const e=ce[n];return e&&e.images&&e.images[0]?e.images[0].data:null};
+  let src=tryN(name);if(src)return src;
+  const g=(window.ANIMAL_ATLAS_ENTRY_GROUPS||{})[name];if(g)for(const m of g){src=tryN(m.name);if(src)return src}
+  for(const [k,ms] of Object.entries(window.ANIMAL_ATLAS_ENTRY_GROUPS||{}))if(ms.some(m=>m.name===name)){src=tryN(k);if(src)return src}
+  return null}
+function drawReveal(){const r=st.round,t=target();const box=$('reveal');box.classList.remove('hidden');box.textContent='';
+  const res=document.createElement('div');res.className='result '+(r.won?'win':'lose');res.textContent=r.won?'You got it! +5 tokens':(r.gaveUp?'You gave up.':'Out of questions!');
+  const h=document.createElement('h2');h.textContent=(t.x?'† ':'')+t.t;
+  const s=document.createElement('div');s.className='rsub';s.textContent=t.s;
+  const path=document.createElement('div');path.className='path';const chain=anc(t.i).reverse().map(a=>N[a].t);const ai=chain.indexOf('Animalia');path.textContent=chain.slice(ai>=0?ai:0).concat(t.t).join(' › ');
+  box.append(res,h,s);const src=pictureFor(t.t);if(src){const im=document.createElement('img');im.src=src;im.alt=t.t;box.append(im)}
+  const again=document.createElement('button');again.type='button';again.className='go';again.textContent='Play again (−5 tokens)';
+  again.disabled=st.tokens<COST;again.onclick=()=>{st.round=null;save();start()};
+  const back=document.createElement('button');back.type='button';back.textContent='Close';back.onclick=()=>{st.round=null;save();drawAll()};
+  const row=document.createElement('div');row.className='start';row.style.justifyContent='center';row.style.marginTop='10px';row.append(again,back);
+  box.append(path,row)}
+function drawAll(){drawWallet();drawRound()}
+
+// ---------- game logic ----------
+function start(){refill();if(st.round&&st.round.over)st.round=null;if(st.tokens<COST||st.round)return drawAll();
+  const mode=$('pool').value;const pool=GENERA.filter(g=>mode==='all'||(mode==='living'?!g.x:g.x));
+  const pick=pool[Math.floor(Math.random()*pool.length)];
+  st.tokens-=COST;st.round={t:pick.t,log:[],over:false,won:false,gaveUp:false};
+  save();drawAll();$('msg').textContent='';$('qIn').value='';$('qIn').focus()}
+function finish(won,gaveUp){const r=st.round;r.over=true;r.won=won;r.gaveUp=!!gaveUp;
+  if(won){st.tokens+=WIN;st.wins++}else st.losses++;
+  if(st.tokens>=COST)st.refillStart=null;save();drawAll()}
+function used(){return st.round.log.filter(e=>e.counts).length}
+function record(q,a,why,counts){st.round.log.push({q,a,why,counts});save();drawRound();
+  if(counts&&used()>=MAXQ&&!st.round.over)finish(false)}
+function answerGroup(t,g,label){const yes=t.i===g.i||anc(t.i).includes(g.i);return{a:yes?'Yes':'No',why:(yes?'It is in ':'It is not in ')+g.t+(label?' ('+label+')':(g.s?' ('+g.s+')':''))}}
+function interpret(raw){const t=target();const q=raw.toLowerCase().replace(/[’]/g,"'").replace(/[?!.]+/g,' ').replace(/\s+/g,' ').trim();
+  if(!q)return null;
+  const neg=/\b(not|n't|no longer)\b/.test(q);
+  if(/\b(extinct|died out|dead|prehistoric|gone extinct|fossil only)\b/.test(q)){const yes=neg?!t.x:t.x;return{a:yes?'Yes':'No',why:t.x?'It is extinct.':'It is still alive today.',counts:true}}
+  if(/\b(alive|living|extant|still around|exist today|exists today|around today|still exist)\b/.test(q)){const yes=neg?t.x:!t.x;return{a:yes?'Yes':'No',why:t.x?'It is extinct.':'It is still alive today.',counts:true}}
+  if(/\b(have|has|got|with)\b/.test(q))for(const [re,title,label] of TRAITS)if(re.test(q)){const g=T(title);const r=answerGroup(t,g,label);r.counts=true;return r}
+  let x=q.replace(/^(is|was|are|does|did|can|could|would|will)\s+(it|this|that|the animal|this animal|your animal|the genus|they|its)\s+/,'');
+  let prev;do{prev=x;x=x.replace(/^(a|an|the|some|kind of|type of|sort of|part of|in|inside|within|from|a member of|member of|related to|considered|classified as|belong to|belongs to|belonging to|under|one of|of|any|an example of|example of)\s+/,'')}while(x!==prev);
+  x=x.replace(/\s+(family|order|class|group|clade|genus|phylum|superorder|suborder|infraclass|subfamily|tribe)$/,'');
+  const X=norm(x);if(!X)return null;
+  if(SPECIAL[X]){const sp=SPECIAL[X];const yes=sp.test(t);return{a:yes?'Yes':'No',why:(yes?'It is ':'It is not ')+sp.label+'.'+(sp.note&&sp.note(t)?' '+sp.note(t):''),counts:true}}
+  if(WORDS[X]){const g=T(WORDS[X]);if(g){const r=answerGroup(t,g);if(r.a==='Yes'&&isBird(t)&&g.t==='Reptilia')r.why+=' Birds are reptiles on the tree.';r.counts=true;return r}}
+  const m=bestMatch(X,N);if(!m)return{unknown:x};
+  const g=m.n;
+  if(g.k==='genus'){if(g.i===t.i)return{win:true};return{a:'No',why:'It is not '+g.t+' ('+g.s+').',counts:true}}
+  const r=answerGroup(t,g);r.counts=true;
+  if(r.a==='Yes'&&isBird(t)&&['Dinosauria','Theropoda','Saurischia','Archosauria','Reptilia','Maniraptora'].includes(g.t))r.why+=' Birds are living dinosaurs!';
+  return r}
+function ask(e){if(e)e.preventDefault();const r=st.round;if(!r||r.over)return;const raw=$('qIn').value.trim();if(!raw)return;
+  const res=interpret(raw);$('qIn').value='';
+  if(!res||res.unknown!==undefined){$('msg').className='msg warn';$('msg').textContent='I can’t answer that one (it didn’t use a question). Ask about a group, e.g. “Is it a mammal?” or “Is it in Felidae?”, or whether it’s extinct.';return}
+  $('msg').className='msg';$('msg').textContent='';
+  if(res.win){record(raw,'Correct!','',true);return finish(true)}
+  record(raw,res.a,res.why,res.counts)}
+function guess(){const r=st.round;if(!r||r.over)return;const raw=$('qIn').value.trim();if(!raw){$('msg').className='msg warn';$('msg').textContent='Type the genus or animal you want to guess, then press Guess.';return}
+  const t=target();const X=norm(raw.replace(/^(is it|it'?s|it is|my guess is)\s+(an?|the)?\s*/i,''));$('qIn').value='';
+  // Right if it is the genus name or one of its common names; a looser word match only counts when no other genus matches as well.
+  let ok=score(t,X)>=100;
+  if(!ok&&score(t,X)===40)ok=!GENERA.some(g=>g!==t&&score(g,X)>=40);
+  $('msg').textContent='';
+  if(ok){record('Guess: '+raw,'Correct!','',true);finish(true)}else record('Guess: '+raw,'Wrong','',true)}
+function giveUp(){if(!st.round||st.round.over)return;if(!confirm('Give up this round? The 5 tokens are not returned.'))return;finish(false,true)}
+
+const CHIPS=['Is it a mammal?','Is it extinct?','Is it a bird?','Is it a fish?','Is it a dinosaur?','Is it an invertebrate?','Is it in Carnivora?','Does it have fur?'];
+CHIPS.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{$('qIn').value=c;$('qIn').focus()};$('chips').append(b)});
+$('startBtn').onclick=start;$('askForm').addEventListener('submit',ask);$('guessBtn').onclick=guess;$('giveBtn').onclick=giveUp;
+try{const p=localStorage.getItem('atlas20qPool');if(p)$('pool').value=p}catch(e){}
+$('pool').onchange=()=>{try{localStorage.setItem('atlas20qPool',$('pool').value)}catch(e){}};
+window.addEventListener('storage',e=>{if(e.key===KEY){try{st=JSON.parse(e.newValue)||fresh()}catch(x){}drawAll()}});
+drawAll();setInterval(drawWallet,1000);
+})();
+</script>
+</body></html>

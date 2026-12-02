@@ -16,3 +16,5 @@ Both pages are plain HTML files with shared entry-editor assets and no build ste
 Select an entry (white glow), then click or tap it again to open the test editor, write text, add images and captions, then Save. Work is stored only in your current browser; it is not automatically published. Download a backup regularly so it can be restored or used to publish the finished content. [Editor guide](docs/entry-editor.md).
 
 The **Gallery** (gear menu → 🖼️ Gallery) shows every published picture on one page, with names and captions.
+
+**20 Questions** (gear menu → ❓ 20 Questions) is a guessing game: the Atlas picks a secret genus and you ask up to 20 yes-or-no questions about its groups, then guess it by scientific or common name. Rounds cost tokens, wins pay them back, and tokens refill over time.

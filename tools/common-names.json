@@ -1,0 +1,741 @@
+{
+"_note": "Extra everyday names accepted as guesses in 20 Questions (on top of each genus's subtitle and search words). Also merged into the charts' search words. Lower case.",
+"Panthera": [
+"lion",
+"tiger",
+"leopard",
+"jaguar",
+"snow leopard",
+"big cat"
+],
+"Canis": [
+"wolf",
+"gray wolf",
+"grey wolf",
+"dog",
+"domestic dog",
+"coyote",
+"jackal",
+"dingo"
+],
+"Felis": [
+"cat",
+"house cat",
+"domestic cat",
+"wildcat",
+"kitten"
+],
+"Ursus": [
+"bear",
+"brown bear",
+"grizzly bear",
+"grizzly",
+"polar bear",
+"black bear"
+],
+"Ailuropoda": [
+"giant panda",
+"panda",
+"panda bear"
+],
+"Equus": [
+"horse",
+"zebra",
+"donkey",
+"pony",
+"wild ass"
+],
+"Bos": [
+"cow",
+"cattle",
+"bull",
+"ox",
+"yak",
+"bison"
+],
+"Sus": [
+"pig",
+"hog",
+"boar",
+"wild boar"
+],
+"Ovis": [
+"sheep",
+"ram",
+"lamb",
+"bighorn sheep"
+],
+"Capra": [
+"goat",
+"ibex"
+],
+"Camelus": [
+"camel",
+"dromedary",
+"bactrian camel"
+],
+"Lama": [
+"llama",
+"guanaco",
+"alpaca"
+],
+"Gallus": [
+"chicken",
+"rooster",
+"hen",
+"junglefowl"
+],
+"Meleagris": [
+"turkey",
+"wild turkey"
+],
+"Pavo": [
+"peacock",
+"peafowl",
+"peahen"
+],
+"Anas": [
+"duck",
+"mallard"
+],
+"Branta": [
+"canada goose",
+"goose"
+],
+"Homo": [
+"human",
+"person",
+"people",
+"man",
+"woman",
+"neanderthal",
+"homo sapiens"
+],
+"Pan": [
+"chimpanzee",
+"chimp",
+"bonobo"
+],
+"Gorilla": [
+"gorilla"
+],
+"Pongo": [
+"orangutan",
+"orang utan"
+],
+"Hylobates": [
+"gibbon",
+"lar gibbon"
+],
+"Papio": [
+"baboon"
+],
+"Macaca": [
+"macaque",
+"rhesus monkey",
+"snow monkey"
+],
+"Lemur": [
+"ring-tailed lemur",
+"lemur"
+],
+"Elephas": [
+"asian elephant",
+"indian elephant",
+"elephant"
+],
+"Loxodonta": [
+"african elephant",
+"elephant"
+],
+"Hippopotamus": [
+"hippo",
+"hippopotamus"
+],
+"Giraffa": [
+"giraffe"
+],
+"Okapia": [
+"okapi"
+],
+"Rhinoceros": [
+"rhino",
+"indian rhino",
+"javan rhino"
+],
+"Ceratotherium": [
+"white rhino",
+"rhino"
+],
+"Acinonyx": [
+"cheetah"
+],
+"Puma": [
+"cougar",
+"puma",
+"mountain lion",
+"panther"
+],
+"Lynx": [
+"lynx",
+"bobcat"
+],
+"Vulpes": [
+"fox",
+"red fox",
+"arctic fox",
+"fennec fox"
+],
+"Crocuta": [
+"hyena",
+"spotted hyena"
+],
+"Gulo": [
+"wolverine"
+],
+"Mustela": [
+"weasel",
+"ferret",
+"stoat",
+"ermine",
+"mink"
+],
+"Lutra": [
+"otter"
+],
+"Procyon": [
+"raccoon"
+],
+"Mephitis": [
+"skunk"
+],
+"Suricata": [
+"meerkat"
+],
+"Phoca": [
+"seal",
+"harbor seal",
+"harbour seal"
+],
+"Zalophus": [
+"sea lion",
+"california sea lion"
+],
+"Orcinus": [
+"orca",
+"killer whale"
+],
+"Tursiops": [
+"dolphin",
+"bottlenose dolphin"
+],
+"Balaenoptera": [
+"blue whale",
+"fin whale",
+"minke whale"
+],
+"Megaptera": [
+"humpback whale",
+"humpback"
+],
+"Monodon": [
+"narwhal"
+],
+"Delphinapterus": [
+"beluga",
+"beluga whale",
+"white whale"
+],
+"Macropus": [
+"kangaroo",
+"grey kangaroo",
+"gray kangaroo"
+],
+"Vombatus": [
+"wombat"
+],
+"Sarcophilus": [
+"tasmanian devil"
+],
+"Didelphis": [
+"opossum",
+"possum"
+],
+"Petaurus": [
+"sugar glider"
+],
+"Tachyglossus": [
+"echidna",
+"spiny anteater"
+],
+"Mus": [
+"mouse",
+"house mouse"
+],
+"Rattus": [
+"rat",
+"brown rat",
+"black rat"
+],
+"Oryctolagus": [
+"rabbit",
+"bunny"
+],
+"Lepus": [
+"hare",
+"jackrabbit",
+"snowshoe hare"
+],
+"Sciurus": [
+"squirrel",
+"red squirrel",
+"gray squirrel",
+"grey squirrel"
+],
+"Tamias": [
+"chipmunk"
+],
+"Castor": [
+"beaver"
+],
+"Cavia": [
+"guinea pig",
+"cavy"
+],
+"Hydrochoerus": [
+"capybara"
+],
+"Erinaceus": [
+"hedgehog"
+],
+"Talpa": [
+"mole"
+],
+"Desmodus": [
+"vampire bat"
+],
+"Pteropus": [
+"flying fox",
+"fruit bat"
+],
+"Dasypus": [
+"armadillo",
+"nine-banded armadillo"
+],
+"Myrmecophaga": [
+"anteater",
+"giant anteater"
+],
+"Alces": [
+"moose",
+"elk"
+],
+"Cervus": [
+"red deer",
+"elk",
+"wapiti",
+"deer"
+],
+"Rangifer": [
+"reindeer",
+"caribou"
+],
+"Gazella": [
+"gazelle"
+],
+"Columba": [
+"pigeon",
+"rock dove",
+"dove"
+],
+"Corvus": [
+"crow",
+"raven"
+],
+"Pica": [
+"magpie"
+],
+"Aquila": [
+"golden eagle",
+"eagle"
+],
+"Haliaeetus": [
+"bald eagle",
+"sea eagle",
+"eagle"
+],
+"Falco": [
+"falcon",
+"peregrine falcon",
+"kestrel"
+],
+"Bubo": [
+"owl",
+"eagle owl",
+"great horned owl",
+"snowy owl"
+],
+"Turdus": [
+"robin",
+"american robin",
+"blackbird",
+"thrush"
+],
+"Aptenodytes": [
+"penguin",
+"emperor penguin",
+"king penguin"
+],
+"Pelecanus": [
+"pelican"
+],
+"Phoenicopterus": [
+"flamingo"
+],
+"Ara": [
+"macaw",
+"parrot",
+"scarlet macaw"
+],
+"Cacatua": [
+"cockatoo"
+],
+"Dromaius": [
+"emu"
+],
+"Casuarius": [
+"cassowary"
+],
+"Vultur": [
+"condor",
+"andean condor"
+],
+"Cathartes": [
+"turkey vulture",
+"buzzard",
+"vulture"
+],
+"Archilochus": [
+"hummingbird"
+],
+"Ramphastos": [
+"toucan",
+"toco toucan"
+],
+"Dryocopus": [
+"woodpecker",
+"pileated woodpecker",
+"black woodpecker"
+],
+"Alcedo": [
+"kingfisher",
+"common kingfisher"
+],
+"Merops": [
+"bee-eater",
+"bee eater"
+],
+"Crocodylus": [
+"crocodile",
+"croc",
+"saltwater crocodile",
+"nile crocodile"
+],
+"Alligator": [
+"alligator",
+"gator"
+],
+"Chelonia": [
+"green sea turtle",
+"sea turtle"
+],
+"Chelonoidis": [
+"galapagos tortoise",
+"giant tortoise",
+"tortoise"
+],
+"Python": [
+"python"
+],
+"Boa": [
+"boa",
+"boa constrictor"
+],
+"Naja": [
+"cobra",
+"king cobra"
+],
+"Crotalus": [
+"rattlesnake"
+],
+"Iguana": [
+"iguana",
+"green iguana"
+],
+"Varanus": [
+"komodo dragon",
+"monitor lizard",
+"monitor",
+"megalania"
+],
+"Chamaeleo": [
+"chameleon"
+],
+"Gekko": [
+"gecko",
+"tokay gecko"
+],
+"Pogona": [
+"bearded dragon"
+],
+"Rana": [
+"frog",
+"common frog"
+],
+"Bufo": [
+"toad",
+"common toad"
+],
+"Ambystoma": [
+"axolotl",
+"tiger salamander"
+],
+"Carcharodon": [
+"great white shark",
+"great white",
+"white shark"
+],
+"Sphyrna": [
+"hammerhead",
+"hammerhead shark"
+],
+"Carassius": [
+"goldfish"
+],
+"Cyprinus": [
+"carp",
+"koi"
+],
+"Thunnus": [
+"tuna",
+"bluefin tuna"
+],
+"Salmo": [
+"salmon",
+"atlantic salmon",
+"brown trout",
+"trout"
+],
+"Oncorhynchus": [
+"salmon",
+"rainbow trout",
+"trout"
+],
+"Hippocampus": [
+"seahorse",
+"sea horse"
+],
+"Pygocentrus": [
+"piranha"
+],
+"Electrophorus": [
+"electric eel"
+],
+"Apis": [
+"honey bee",
+"honeybee",
+"bee"
+],
+"Bombus": [
+"bumblebee",
+"bumble bee",
+"bee"
+],
+"Danaus": [
+"monarch butterfly",
+"monarch",
+"butterfly"
+],
+"Drosophila": [
+"fruit fly"
+],
+"Aedes": [
+"mosquito"
+],
+"Anopheles": [
+"mosquito",
+"malaria mosquito"
+],
+"Schistocerca": [
+"locust",
+"grasshopper"
+],
+"Atta": [
+"leafcutter ant",
+"ant"
+],
+"Solenopsis": [
+"fire ant",
+"ant"
+],
+"Scarabaeus": [
+"scarab",
+"dung beetle"
+],
+"Periplaneta": [
+"cockroach",
+"roach"
+],
+"Mantis": [
+"praying mantis",
+"mantis"
+],
+"Theraphosa": [
+"goliath birdeater",
+"tarantula"
+],
+"Brachypelma": [
+"tarantula",
+"red-knee tarantula"
+],
+"Pandinus": [
+"emperor scorpion",
+"scorpion"
+],
+"Lumbricus": [
+"earthworm",
+"worm"
+],
+"Hirudo": [
+"leech"
+],
+"Helix": [
+"snail",
+"roman snail",
+"garden snail"
+],
+"Loligo": [
+"squid"
+],
+"Asterias": [
+"starfish",
+"sea star"
+],
+"Strongylocentrotus": [
+"sea urchin",
+"urchin"
+],
+"Limulus": [
+"horseshoe crab"
+],
+"Callinectes": [
+"blue crab",
+"crab"
+],
+"Penaeus": [
+"prawn",
+"shrimp",
+"tiger prawn"
+],
+"Smilodon": [
+"sabertooth",
+"saber-toothed cat",
+"sabre-toothed cat",
+"saber tooth tiger",
+"sabertooth tiger"
+],
+"Mammuthus": [
+"mammoth",
+"woolly mammoth"
+],
+"Mammut": [
+"mastodon",
+"american mastodon"
+],
+"Otodus": [
+"megalodon",
+"meg"
+],
+"Raphus": [
+"dodo"
+],
+"Ectopistes": [
+"passenger pigeon"
+],
+"Thylacinus": [
+"thylacine",
+"tasmanian tiger",
+"tasmanian wolf"
+],
+"Coelodonta": [
+"woolly rhino",
+"woolly rhinoceros"
+],
+"Megaloceros": [
+"irish elk",
+"giant deer"
+],
+"Aenocyon": [
+"dire wolf"
+],
+"Arctodus": [
+"short-faced bear"
+],
+"Megatherium": [
+"giant ground sloth",
+"ground sloth"
+],
+"Glyptodon": [
+"glyptodont"
+],
+"Pinguinus": [
+"great auk"
+],
+"Hydrodamalis": [
+"steller's sea cow",
+"stellers sea cow",
+"sea cow"
+],
+"Dinornis": [
+"moa",
+"giant moa"
+],
+"Aepyornis": [
+"elephant bird"
+],
+"Velociraptor": [
+"raptor"
+],
+"Tyrannosaurus": [
+"t rex",
+"t-rex",
+"trex"
+],
+"Hallucigenia": [
+"hallucigenia"
+],
+"Pelagornis": [
+"bony-toothed bird",
+"pelagornithid"
+],
+"Helicoprion": [
+"buzz saw shark",
+"buzzsaw shark"
+],
+"Stethacanthus": [
+"anvil shark",
+"ironing board shark"
+],
+"Jaekelopterus": [
+"giant sea scorpion",
+"sea scorpion"
+],
+"Demodex": [
+"face mite",
+"eyelash mite",
+"demodex mite"
+],
+"Arthropleura": [
+"giant millipede"
+]
+}
