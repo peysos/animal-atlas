@@ -65,7 +65,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\serve-positions.ps1
 # 3. generate the card file
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\rebuild-manual-full.ps1
 #    → must print: Manual nodes: 1180 · Bad parent indices: 0 · Overlapping card pairs: 0
-#      Only in manual: 0 · Only in D3: 0 · World: 60687 x 4550 · Root: LUCA parent=null
+#      Only in manual: 0 · Only in D3: 0 · World: 60678 x 4550 · Root: LUCA parent=null
 # 4. cleanup (kills servers, DELETES positions.json)
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\stop-animaltree-servers.ps1
 # 5. refresh the 20 Questions data (and the flashcards if extinct genera changed)
@@ -200,6 +200,7 @@ Parity check: `r.descendants().map(d=>d.data.title).sort()` (D3) vs `[...new Set
   - **Same version, 2026-12-01:** added the family Amphiumidae above Amphiuma at the user's request, so every Caudata child is a family (single addition, counter 1/5). 1176 taxa; card world 60388 x 4550.
   - **Same version, 2026-12-01:** added Hemitheconyx (African fat-tailed geckos) in Eublepharidae (single addition, counter 2/5). 1177 taxa; card world 60591 x 4550.
   - **Same version, 2026-12-02:** added Amphicyonidae (extinct bear dogs) under Carnivora with Amphicyon (counter 3/5), and Prototaxites as an extinct kingdom under Eukaryota (counter 4/5). 1180 taxa; card world 60687 x 4550; flashcards 183.
+  - **Same version, 2026-12-03:** at the user's request Peripatus became Peripatoides (New Zealand velvet worms), and its family Peripatidae became Peripatopsidae (southern velvet worms), the family Peripatoides belongs to. Not an addition. Card world 60678 x 4550.
 - **v7.2 (2026-12-01, batch release)** — 1070 taxa. Added Sceloporus (Phrynosomatidae), Moloch (Agamidae) and Ouroborus, with a new family Cordylidae under Scincoidea holding Cordylus and Ouroborus. Card world 51952 x 4550.
 - **v7.1 (2026-12-01, batch release)** — 1066 taxa. Lacertilia now holds the six lizard clades: Gekkota (Gekkonidae, Eublepharidae, Diplodactylidae), Dibamia (new genus Dibamus), Scincoidea (Scincidae + new Cordylus), Lacertoidea (Lacertidae + new Salvator), Iguania (split into Pleurodonta: Iguanidae, Dactyloidae, Phrynosomatidae; and Acrodonta: Chamaeleonidae, Agamidae) and Anguimorpha (Varanidae, Anguidae, Helodermatidae). Serpentes stays a separate suborder. Card world 51715 x 4550.
 - **v7.0 (2026-12-01, batch release)** — 1055 taxa. Added Amphiuma (directly under Caudata), Cynops (Salamandridae), Agalychnis (directly under Anura) and Tomistoma (Gavialidae), and restored Gavialis as its own box beside Tomistoma (entry-groups.js mapping kept). Card world 51427 x 4550.

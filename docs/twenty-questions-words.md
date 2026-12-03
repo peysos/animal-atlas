@@ -504,7 +504,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Penaeus | prawn, shrimp, tiger prawn |
 | Perameles | long-nosed bandicoot |
 | Perca | european, yellow perch |
-| Peripatus | neotropical velvet worm |
+| Peripatoides | new zealand velvet worm |
 | Periplaneta | american cockroach, cockroach, roach |
 | † Perucetus | colossal early whale |
 | Petaurus | sugar glider |
@@ -1126,7 +1126,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Peramelidae | family | true bandicoot |
 | Percidae | family | true perch |
 | Perciformes | order | perch, relative |
-| Peripatidae | family | tropical velvet worm family |
+| Peripatopsidae | family | southern velvet worm |
 | Perissodactyla | order | odd-toed ungulate |
 | Petauridae | family | glider, possum |
 | Petromyzontidae | family | northern lamprey family |
