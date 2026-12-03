@@ -139,7 +139,7 @@ const IRREG={mice:'mouse',geese:'goose',teeth:'tooth',feet:'foot',people:'person
 function sing(w){if(IRREG[w])return IRREG[w];if(w.length<4)return w;
   if(/ies$/.test(w))return w.slice(0,-3)+'y';
   if(/(ches|shes|sses|xes|zes|uses|oses|ises)$/.test(w))return w.slice(0,-2);
-  if(/(us|ss|is|os)$/.test(w))return w;
+  if(/(us|ss|is)$/.test(w))return w;
   if(/s$/.test(w))return w.slice(0,-1);return w}
 function norm(s){return String(s||'').toLowerCase().replace(/[’']/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(Boolean).map(sing).map(w=>w.length>3&&/se$/.test(w)?w.slice(0,-1):w).join(' ')} // "porpoise" and "porpoises" both become "porpois"
 const STOP=new Set('the a an and of extinct giant great common true typical small large little big early other wild desert north south northern southern eastern western american european african asian australian golden red blue green black white brown grey gray sea species relative kin like type group family order class genus lizard'.split(' '));
@@ -190,7 +190,8 @@ function score(n,X){if(!X)return 0;if(norm(n.t)===X)return 110;
 function matchSet(X){if(!X)return[];
   let c=N.filter(n=>score(n,X)>=90);
   if(!c.length){const m=bestMatch(X,N);return m?[m.n]:[]}
-  c=c.filter(a=>!c.some(d=>d!==a&&anc(d.i).includes(a.i)&&score(d,X)>=score(a,X)));
+  // Ties keep the bigger group only when the name is its main or hand-listed name (95+), not one item of a list (90).
+  c=c.filter(a=>{const sa=score(a,X);return !c.some(d=>{if(d===a||!anc(d.i).includes(a.i))return false;const sd=score(d,X);return sd>sa||(sd===sa&&sa<95)})});
   return c.sort((a,b)=>score(b,X)-score(a,X)||genCount[b.i]-genCount[a.i])}
 function bestMatch(X,pool){let best=null,bs=0;for(const n of pool){const s=score(n,X);if(!s)continue;
   if(s>bs||(s===bs&&genCount[n.i]>genCount[best.i])){best=n;bs=s}}return best?{n:best,s:bs}:null}
@@ -198,13 +199,20 @@ function bestMatch(X,pool){let best=null,bs=0;for(const n of pool){const s=score
 // ---------- group words with special meanings ----------
 const inG=(t,title)=>{const g=T(title);return !!g&&(t.i===g.i||anc(t.i).includes(g.i))};
 const isBird=t=>inG(t,'Aves');
+// Hoofed mammals: odd-toed (Perissodactyla) and even-toed (Cetartiodactyla minus whales), plus extinct hoofed orders.
+const UNG={label:'a hoofed mammal (ungulate)',test:t=>['Perissodactyla','Litopterna','Notoungulata','Dinocerata','Mesonychia'].some(g=>inG(t,g))||(inG(t,'Cetartiodactyla')&&!inG(t,'Cetacea')),
+  note:t=>inG(t,'Cetacea')?'Whales evolved from hoofed mammals, but here they don’t count.':''};
 const SPECIAL={
   fish:{label:'a fish (a backboned animal that is not a four-limbed tetrapod)',test:t=>inG(t,'Vertebrata')&&!inG(t,'Tetrapoda')},
   reptile:{label:'a reptile (not counting birds)',test:t=>inG(t,'Reptilia')&&!inG(t,'Avialae'),note:t=>isBird(t)?'Birds evolved from reptiles, but here birds don’t count as reptiles.':''},
   invertebrate:{label:'an invertebrate (an animal without a backbone)',test:t=>inG(t,'Animalia')&&!inG(t,'Vertebrata')},
   animal:{label:'an animal',test:t=>inG(t,'Animalia')},
   'bird of prey':{label:'a bird of prey (hawks, eagles, falcons, owls and New World vultures)',test:t=>['Accipitriformes','Falconiformes','Strigiformes','Cathartiformes'].some(g=>inG(t,g))},
-  dinosaur:{label:'a dinosaur (Dinosauria)',test:t=>inG(t,'Dinosauria'),note:t=>isBird(t)?'Birds are living dinosaurs!':''}
+  dinosaur:{label:'a dinosaur (Dinosauria)',test:t=>inG(t,'Dinosauria'),note:t=>isBird(t)?'Birds are living dinosaurs!':''},
+  monkey:{label:'a monkey (Old World or New World monkey, not an ape)',test:t=>['Cercopithecidae','Atelidae','Cebidae'].some(g=>inG(t,g))},
+  ungulate:UNG,'hoofed mammal':UNG,'hoofed animal':UNG,'hooved mammal':UNG,'hooved animal':UNG,
+  'odd toed ungulate':{label:'an odd-toed ungulate (Perissodactyla: horses, rhinos, tapirs)',test:t=>inG(t,'Perissodactyla')},
+  'even toed ungulate':{label:'an even-toed ungulate (deer, cattle, pigs, camels, giraffes, hippos)',test:t=>inG(t,'Cetartiodactyla')&&!inG(t,'Cetacea'),note:t=>inG(t,'Cetacea')?'Whales evolved from even-toed ungulates, but here they don’t count.':''}
 };
 const WORDS={mammal:'Mammalia',bird:'Aves',amphibian:'Amphibia',insect:'Insecta',bug:'Insecta',spider:'Araneae',arachnid:'Arachnida',crustacean:'Crustacea',shark:'Selachii',ray:'Batoidea',whale:'Cetacea',dolphin:'Delphinidae',cobra:'Naja',orangutan:'Pongo',cetacean:'Cetacea',primate:'Primates',rodent:'Rodentia',marsupial:'Marsupialia',snake:'Serpentes',lizard:'Lacertilia',turtle:'Testudines',frog:'Anura',salamander:'Caudata',newt:'Caudata',mollusc:'Mollusca',mollusk:'Mollusca',cephalopod:'Cephalopoda',jellyfish:'Cnidaria',cnidarian:'Cnidaria',coral:'Anthozoa',vertebrate:'Vertebrata',carnivore:'Carnivora',cat:'Felidae',dog:'Canidae',bear:'Ursidae',bat:'Chiroptera',pterosaur:'Pterosauria',beetle:'Coleoptera',butterfly:'Lepidoptera',moth:'Lepidoptera',ape:'Hominoidea',sponge:'Porifera',crocodilian:'Crocodylia',echinoderm:'Echinodermata',arthropod:'Arthropoda'};
 // Words that mean several unrelated groups (or a behaviour), so a yes/no answer would mislead.
@@ -306,7 +314,8 @@ function interpret(raw){const t=target();const q=raw.toLowerCase().replace(/[’
   const M=matchSet(X);if(!M.length)return{unknown:x};
   if(M.some(n=>n.i===t.i))return{win:true};
   const hit=M.find(n=>n.k!=='genus'&&anc(t.i).includes(n.i));
-  if(!hit){const names=M.slice(0,3).map(n=>n.t+' ('+n.s+')').join(', ');return{a:'No',why:'It is not '+(M.length>1?'any of: ':'')+names+(M.length>3?' …':'')+'.',counts:true}}
+  if(!hit){const names=M.slice(0,3).map(n=>(n.k!=='genus'&&M.length>1?'in ':'')+n.t+' ('+n.s+')').join(', ');
+    if(M.length===1&&M[0].k!=='genus')return{a:'No',why:'It is not in '+M[0].t+' ('+M[0].s+').',counts:true};return{a:'No',why:'It is not '+(M.length>1?'any of: ':'')+names+(M.length>3?' …':'')+'.',counts:true}}
   const g=hit;const r={a:'Yes',why:'It is in '+g.t+' ('+g.s+')',counts:true};
   if(r.a==='Yes'&&isBird(t)&&['Dinosauria','Theropoda','Saurischia','Archosauria','Reptilia','Maniraptora'].includes(g.t))r.why+=' Birds are living dinosaurs!';
   return r}

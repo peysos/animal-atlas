@@ -13,7 +13,7 @@ def sing(w):
     if len(w) < 4: return w
     if w.endswith('ies'): return w[:-3] + 'y'
     if re.search(r'(ches|shes|sses|xes|zes|uses|oses|ises)$', w): return w[:-2]
-    if re.search(r'(us|ss|is|os)$', w): return w
+    if re.search(r'(us|ss|is)$', w): return w
     if w.endswith('s'): return w[:-1]
     return w
 def norm(s):
@@ -26,7 +26,7 @@ def pretty(p):
     # readable singular form for the list (the game itself compares normalised forms)
     words = []
     for w in re.sub(r'[^a-z0-9\'\- ]+', ' ', p.lower()).split():
-        if w.endswith("'s"): words.append(w); continue   # haast's
+        if w.endswith("'s") or w.endswith('ros'): words.append(w); continue   # haast's, rhinoceros
         s = sing(w)
         if s != w and s + 'es' == w and re.search(r'(ois|oos|ous)$', s): s = s + 'e'   # porpoises -> porpoise, octopuses -> octopus
         words.append(s)
@@ -97,7 +97,7 @@ w('These have their own meaning instead of one group on the chart.')
 w('')
 w('| Word | Yes when |')
 w('|---|---|')
-for word, meaning in [('fish', 'it has a backbone but is not a four-limbed tetrapod (sharks, ray-finned fish, lobe-finned fish, lampreys, hagfish)'), ('reptile', 'it is in Reptilia but is not a bird (non-bird dinosaurs count; birds get a note)'), ('invertebrate', 'it is an animal without a backbone'), ('animal', 'it is in Animalia'), ('dinosaur', 'it is in Dinosauria (birds count, with a "birds are living dinosaurs" note)'), ('bird of prey', 'it is in Accipitriformes, Falconiformes, Strigiformes or Cathartiformes (hawks, eagles, falcons, owls, New World vultures)')]:
+for word, meaning in [('fish', 'it has a backbone but is not a four-limbed tetrapod (sharks, ray-finned fish, lobe-finned fish, lampreys, hagfish)'), ('reptile', 'it is in Reptilia but is not a bird (non-bird dinosaurs count; birds get a note)'), ('invertebrate', 'it is an animal without a backbone'), ('animal', 'it is in Animalia'), ('dinosaur', 'it is in Dinosauria (birds count, with a "birds are living dinosaurs" note)'), ('bird of prey', 'it is in Accipitriformes, Falconiformes, Strigiformes or Cathartiformes (hawks, eagles, falcons, owls, New World vultures)'), ('monkey', 'it is in Cercopithecidae, Atelidae or Cebidae (Old World and New World monkeys; apes do not count)'), ('ungulate / hoofed mammal / hoofed animal', 'it is an odd-toed ungulate (Perissodactyla) or an even-toed ungulate (Cetartiodactyla except whales), or in the extinct hoofed groups Litopterna, Notoungulata, Dinocerata or Mesonychia'), ('odd-toed ungulate', 'it is in Perissodactyla (horses, rhinos, tapirs)'), ('even-toed ungulate', 'it is in Cetartiodactyla but is not a whale (deer, cattle, pigs, camels, giraffes, hippos)')]:
     w('| %s | %s |' % (word, meaning))
 w('')
 w('## Shortcut words')

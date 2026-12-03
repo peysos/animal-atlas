@@ -755,5 +755,44 @@
 "bear dog",
 "beardog",
 "giant bear dog"
+],
+"Rhinocerotidae": [
+"rhino",
+"rhinoceros"
+],
+"Columbidae": [
+"pigeon",
+"dove"
+],
+"Dromaeosauridae": [
+"raptor",
+"dromaeosaur"
+],
+"Macropodidae": [
+"kangaroo",
+"wallaby"
+],
+"Glyptodontidae": [
+"glyptodont"
+],
+"Hadrosauridae": [
+"hadrosaur",
+"duck-billed dinosaur",
+"duckbill"
+],
+"Cingulata": [
+"armadillo"
+],
+"Palaeopropithecidae": [
+"sloth lemur",
+"lemur"
+],
+"Daubentoniidae": [
+"aye-aye",
+"lemur"
+],
+"Dinopithecus": [
+"giant baboon",
+"baboon"
 ]
 }

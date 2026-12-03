@@ -46,6 +46,10 @@ These have their own meaning instead of one group on the chart.
 | animal | it is in Animalia |
 | dinosaur | it is in Dinosauria (birds count, with a "birds are living dinosaurs" note) |
 | bird of prey | it is in Accipitriformes, Falconiformes, Strigiformes or Cathartiformes (hawks, eagles, falcons, owls, New World vultures) |
+| monkey | it is in Cercopithecidae, Atelidae or Cebidae (Old World and New World monkeys; apes do not count) |
+| ungulate / hoofed mammal / hoofed animal | it is an odd-toed ungulate (Perissodactyla) or an even-toed ungulate (Cetartiodactyla except whales), or in the extinct hoofed groups Litopterna, Notoungulata, Dinocerata or Mesonychia |
+| odd-toed ungulate | it is in Perissodactyla (horses, rhinos, tapirs) |
+| even-toed ungulate | it is in Cetartiodactyla but is not a whale (deer, cattle, pigs, camels, giraffes, hippos) |
 
 ## Shortcut words
 
@@ -165,7 +169,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | † Archaeopteryx | early bird |
 | † Archelon | largest sea turtle |
 | Archilochus | hummingbird, ruby-throated hummingbird |
-| Arctocebus | calabar angwantibos, golden, golden angwantibos |
+| Arctocebus | calabar angwantibo, golden, golden angwantibo |
 | † Arctodus | short-faced bear |
 | Ardea | great heron |
 | † Argentavis | giant teratorn |
@@ -202,7 +206,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Bubo | eagle owl, great horned owl, owl, snowy owl |
 | Buceros | great hornbill |
 | Bufo | common toad, toad |
-| Cacatua | cockatoo, white cockatoos |
+| Cacatua | cockatoo, white cockatoo |
 | Caecilia | south american caecilian |
 | Caiman | spectacled caiman |
 | Calanus | calanoid copepod |
@@ -229,14 +233,14 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Cavia | cavy, guinea pig |
 | Cebus | capuchin monkey |
 | Cephalopterus | umbrellabird |
-| Ceratotherium | rhino, white rhino, white rhinos |
+| Ceratotherium | rhino, white rhino |
 | Cervus | deer, elk, red deer, wapiti |
 | † Chaeropus | pig-footed bandicoot |
 | Chamaeleo | chameleon, true chameleon |
 | † Charnia | ediacaran frond |
 | Chelifer | book scorpion |
 | Chelonia | green sea turtle, sea turtle |
-| Chelonoidis | galapagos tortoise, giant tortoise, tortoise |
+| Chelonoidis | galapago tortoise, giant tortoise, tortoise |
 | Chelydra | common snapping turtle |
 | Chimaera | shortnose chimaera |
 | Chinchilla | (scientific name only) |
@@ -245,13 +249,13 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Chrysoperla | green lacewing |
 | Ciconia | black stork, white, white stork |
 | Clupea | atlantic, pacific herring |
-| † Coelodonta | woolly rhino, woolly rhinoceros, woolly rhinos |
+| † Coelodonta | woolly rhino, woolly rhinoceros |
 | Colius | speckled, speckled mousebird, white-backed mousebird |
 | Coluber | north american racer |
 | Columba | dove, pigeon, rock dove, rock pigeon |
 | † Confuciusornis | early beaked bird |
 | Cordylus | girdled lizard |
-| Correlophus | crested geckos |
+| Correlophus | crested gecko |
 | Corvus | crow, raven, true crow |
 | Crassostrea | cupped oyster |
 | Crocodylus | croc, crocodile, nile crocodile, saltwater crocodile, true crocodile |
@@ -261,7 +265,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Cryptochiton | giant pacific chiton |
 | Cryptoprocta | fossa, relative |
 | Ctenocephalides | cat, cat flea, dog flea |
-| Cuculus | common cuckoos |
+| Cuculus | common cuckoo |
 | Cyanocitta | blue, blue jay, steller's jay |
 | Cymothoa | tongue-eating louse |
 | Cynomys | prairie dog |
@@ -270,7 +274,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | † Dactylioceras | ribbed jurassic ammonite |
 | Danaus | butterfly, monarch, monarch butterfly |
 | Dasyatis | common stingray |
-| Dasypus | armadillo, nine-banded armadillo, nine-banded armadillos |
+| Dasypus | armadillo, nine-banded armadillo |
 | Dasyurus | quoll |
 | † Deinonychus | terrible-clawed hunter |
 | † Deinosuchus | basal eusuchian |
@@ -288,7 +292,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | † Dimetrodon | sail-backed predator |
 | † Dinocephalosaurus | long-necked marine hunter |
 | Dinomys | pacarana |
-| † Dinopithecus | giant baboon |
+| † Dinopithecus | baboon, giant baboon |
 | † Dinornis | giant moa, moa |
 | Diomedea | great albatross |
 | † Diplocaulus | boomerang-headed amphibian |
@@ -320,7 +324,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | † Eryops | giant amphibian |
 | Esox | muskellunge, northern pike |
 | Eubalaena | true right whale |
-| Eublepharis | leopard geckos |
+| Eublepharis | leopard gecko |
 | Eunectes | anaconda |
 | Euphausia | antarctic, northern krill |
 | † Eurypterus | common sea scorpion |
@@ -338,7 +342,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Gavia | common loon, common loon diver, other diver |
 | Gavialis | gharial |
 | Gazella | gazelle |
-| Gekko | gecko, tokay gecko, tokay geckos |
+| Gekko | gecko, tokay gecko |
 | Geococcyx | roadrunner |
 | † Gigantopithecus | giant ape |
 | Giraffa | giraffe, giraffe specy |
@@ -355,7 +359,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | † Helicoprion | buzz saw shark, buzz-saw-toothed fish, buzzsaw shark |
 | Helix | garden snail, roman snail, snail |
 | Heloderma | beaded lizard, gila monster |
-| Hemitheconyx | african fat-tailed geckos |
+| Hemitheconyx | african fat-tailed gecko |
 | † Henodus | box-shaped placodont |
 | † Heracles | giant new zealand parrot |
 | Herpestes | typical mongoose |
@@ -363,7 +367,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Hieraaetus | booted eagle, eagle, haast's eagle |
 | Hippocampus | sea horse, seahorse, seahorse specy |
 | Hippoglossus | halibut |
-| Hippopotamus | common hippos, hippo |
+| Hippopotamus | common hippo, hippo |
 | Hirudo | leech, medicinal leech |
 | Hirundo | barn swallow |
 | Holothuria | tropical sea cucumber |
@@ -396,7 +400,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Kiwa | yeti crab |
 | † Koolasuchus | last-surviving temnospondyl |
 | Lacerta | green lizard |
-| Lama | alpaca, guanaco, guanacos, llama |
+| Lama | alpaca, guanaco, llama |
 | Larus | typical gull |
 | Laticauda | sea krait |
 | † Leedsichthys | giant filter-feeding fish |
@@ -418,7 +422,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Macaca | macaque, rhesus monkey, snow monkey |
 | † Macrauchenia | long-snouted litoptern |
 | Macrochelys | alligator snapping turtle |
-| Macropus | gray kangaroo, grey kangaroo, grey kangaroos, kangaroo |
+| Macropus | gray kangaroo, grey kangaroo, kangaroo |
 | Macrotermes | mound-building termite |
 | † Mammut | american mastodon, mastodon |
 | † Mammuthus | mammoth, woolly mammoth |
@@ -513,11 +517,11 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Phalangium | common harvestmen |
 | Pharomachrus | quetzal |
 | † Phascolonus | giant wombat |
-| Phelsuma | day geckos |
+| Phelsuma | day gecko |
 | Phidippus | bold jumping spider |
 | Phoca | harbor seal, harbour seal, seal |
 | Phocoena | harbour porpoise, vaquita |
-| Phoenicopterus | american flamingos, flamingo, greater, greater flamingos |
+| Phoenicopterus | american flamingo, flamingo, greater, greater flamingo |
 | † Phorusrhacos | giant terror bird |
 | Phryganistria | giant stick insect |
 | Phrynosoma | horned lizard |
@@ -541,7 +545,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Prionace | blue shark |
 | † Prionosuchus | giant crocodile-like amphibian |
 | Procavia | rock hyrax |
-| † Procoptodon | short-faced kangaroos |
+| † Procoptodon | short-faced kangaroo |
 | Procyon | raccoon, raccoon specy |
 | † Prolacerta | early prolacertiform |
 | Proteus | olm |
@@ -566,10 +570,10 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | † Raphus | dodo |
 | Rattus | black rat, brown rat, rat |
 | Regalecus | giant oarfish |
-| Rhacodactylus | gargoyle geckos, new caledonian giant, new caledonian giant geckos |
+| Rhacodactylus | gargoyle gecko, new caledonian giant, new caledonian giant gecko |
 | † Rhamphorhynchus | long-tailed pterosaur |
 | Rhinella | cane toad, toad |
-| Rhinoceros | indian, indian rhino, indian rhinos, javan rhino, javan rhinos, rhino |
+| Rhinoceros | indian, indian rhino, javan rhino, rhino |
 | Rhynchocyon | giant elephant shrew |
 | Salamandra | fire salamander |
 | Salmo | atlantic salmon, brown trout, salmon, trout |
@@ -619,7 +623,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Tamias | chipmunk |
 | † Tanystropheus | giraffe-necked reptile |
 | † Tarbosaurus | alarming lizard |
-| Tauraco | green turacos |
+| Tauraco | green turaco |
 | Tenrec | common tenrec |
 | Tetraodon | freshwater pufferfish |
 | Theraphosa | goliath birdeater, tarantula |
@@ -762,7 +766,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Bucerotidae | family | hornbill family |
 | Bucerotiformes | order | hoopoe, hornbill |
 | Bufonidae | family | true toad |
-| Cacatuidae | family | cockatoos |
+| Cacatuidae | family | cockatoo |
 | Caeciliidae | family | common caecilian |
 | Calcarea | class | chalky sponge |
 | Camelidae | family | camel, llama |
@@ -808,7 +812,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Chirodropidae | family | box jellyfish family |
 | Chiroptera | order | bat |
 | Chlamydoselachidae | family | frilled shark family |
-| Chlamyphoridae | family | fairy armadillos, giant, giant armadillos |
+| Chlamyphoridae | family | fairy armadillo, giant, giant armadillo |
 | Choloepodidae | family | two-toed sloth |
 | Chondrichthyes | class | ray, shark |
 | Chordata | phylum | notochord animal |
@@ -816,7 +820,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Cichliformes | order | cichlid, convict blenny |
 | Ciconiidae | family | stork family |
 | Ciconiiformes | order | stork |
-| Cingulata | order | armadillos, glyptodont |
+| Cingulata | order | armadillo, glyptodont |
 | Cirolanidae | family | marine scavenging isopod |
 | Cirripedia | subclass | barnacle |
 | Clupeidae | family | herring, sardine |
@@ -827,7 +831,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Coliiformes | order | mousebird |
 | Collembola | class | springtail |
 | Colubridae | family | typical snake |
-| Columbidae | family | dove family, pigeon |
+| Columbidae | family | dove, dove family, pigeon |
 | Columbiformes | order | dove, pigeon |
 | Comatulida | order | feather star |
 | Conidae | family | cone snail |
@@ -846,7 +850,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Ctenophora | phylum | comb jelly |
 | Cubozoa | class | box jellyfish |
 | Cuculidae | family | cuckoo family |
-| Cuculiformes | order | cuckoos, roadrunner |
+| Cuculiformes | order | cuckoo, roadrunner |
 | Culicidae | family | mosquitoe |
 | Cyaneidae | family | lion's mane jelly |
 | Cyclostomata | clade | jawless fish |
@@ -855,10 +859,10 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Cypriniformes | order | carp, loach, minnow |
 | Dactyloidae | family | anole |
 | Dasyatidae | family | stingray |
-| Dasypodidae | family | long-nosed armadillos |
+| Dasypodidae | family | long-nosed armadillo |
 | Dasyuridae | family | dasyurid |
 | Dasyuromorphia | order | quoll, tasmanian devil |
-| Daubentoniidae | family | aye-aye family |
+| Daubentoniidae | family | aye-aye, aye-aye family, lemur |
 | Decapoda | order | crab, lobster, shrimp |
 | † Deinotheriidae | family | down-tusked proboscidean |
 | Delphinidae | family | dolphin |
@@ -866,7 +870,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Demospongiae | class | bath sponge, demosponge |
 | Dendrobatidae | family | poison frog |
 | Dermochelyidae | family | leatherback turtle |
-| Dermoptera | order | colugos, colugos - flying lemur, flying lemur |
+| Dermoptera | order | colugo, colugo - flying lemur, flying lemur |
 | † Desmostylia | order | desmostylian, desmostylian - placement debated, placement debated |
 | Deuterostomia | clade | deuterostome clade |
 | Dibamia | clade | blind lizard |
@@ -881,17 +885,17 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Dinosauria | clade | bird included, dinosaur, dinosaur - bird included |
 | Diodontidae | family | porcupinefish |
 | Diomedeidae | family | albatross family |
-| Diplodactylidae | family | australasian geckos |
+| Diplodactylidae | family | australasian gecko |
 | † Diplodocidae | family | whip-tailed sauropod |
 | Diplopoda | class | millipede |
 | Diplura | class | two-pronged bristletail |
 | Dipnoi | subclass | lungfish |
 | Dipodidae | family | jerboa |
-| Diprotodontia | order | kangaroos, koala, wombat |
+| Diprotodontia | order | kangaroo, koala, wombat |
 | † Diprotodontidae | family | giant wombat relative |
 | Diptera | order | true fly |
 | † Dorypygidae | family | dorypygid trilobite |
-| † Dromaeosauridae | family | raptor dinosaur |
+| † Dromaeosauridae | family | dromaeosaur, raptor, raptor dinosaur |
 | Drosophilidae | family | fruit fly |
 | Dugongidae | family | dugong, sea cow |
 | Ecdysozoa | clade | molting clade |
@@ -916,7 +920,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Esocidae | family | pickerel family, pike |
 | Esociformes | order | mudminnow, pike |
 | Euarchontoglires | superorder | primate, rabbit, rodent |
-| Eublepharidae | family | eyelid geckos |
+| Eublepharidae | family | eyelid gecko |
 | Eukaryota | domain | arising from archaea, domain, domain arising from archaea |
 | Eulipotyphla | order | hedgehog, shrew |
 | Eumetazoa | clade | true tissue |
@@ -938,10 +942,10 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Gastropoda | class | slug, snail |
 | Gavialidae | family | gharial |
 | Gaviiformes | order | diver, loon, loon - diver |
-| Gekkonidae | family | geckos |
-| Gekkota | clade | geckos |
+| Gekkonidae | family | gecko |
+| Gekkota | clade | gecko |
 | Giraffidae | family | giraffe, okapis |
-| † Glyptodontidae | family | giant armored glyptodont |
+| † Glyptodontidae | family | giant armored glyptodont, glyptodont |
 | Gnathostomata | clade | jawed vertebrate |
 | † Gorgonopsidae | family | sabre-toothed synapsid |
 | Gorillini | tribe | gorilla |
@@ -950,7 +954,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Gymnophiona | order | caecilian |
 | Gymnotidae | family | electric knifefish family |
 | Gymnotiformes | order | knifefish |
-| † Hadrosauridae | family | duck-billed dinosaur |
+| † Hadrosauridae | family | duck-billed dinosaur, duckbill, hadrosaur |
 | Helicidae | family | land snail |
 | Helodermatidae | family | venomous beaded lizard |
 | Hemichordata | phylum | acorn worm |
@@ -963,7 +967,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Hexactinellida | class | glass sponge |
 | Hexanchiformes | order | cow, cow shark, frilled shark |
 | Hexapoda | subphylum | six-legged arthropod |
-| Hippopotamidae | family | hippos |
+| Hippopotamidae | family | hippo |
 | Hirudinidae | family | leech |
 | Hirundinidae | family | martin, swallow |
 | Holocephali | subclass | chimaera, chimaera - ghost shark, ghost shark |
@@ -1017,10 +1021,10 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Lophiidae | family | goosefish |
 | Lophiiformes | order | anglerfish |
 | Lophotrochozoa | clade | spiral-cleaving clade |
-| Lorisidae | family | angwantibos, loris, pottos |
+| Lorisidae | family | angwantibo, loris, potto |
 | LUCA | root | common ancestor |
 | Lumbricidae | family | earthworm |
-| Macropodidae | family | kangaroos, wallaby |
+| Macropodidae | family | kangaroo, wallaby |
 | Macroscelidea | order | elephant shrew, elephant shrew - sengis, sengis |
 | Malacostraca | class | crab, shrimp, woodlice |
 | Mammalia | class | hair, milk |
@@ -1050,7 +1054,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | † Multituberculata | order | multituberculate |
 | Muraenidae | family | moray eel |
 | Muridae | family | mouse, rat |
-| Musophagiformes | order | turacos |
+| Musophagiformes | order | turaco |
 | Mustelidae | family | otter, weasel |
 | Myliobatidae | family | eagle ray |
 | Myliobatiformes | order | eagle ray, stingray |
@@ -1104,13 +1108,13 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | † Pachycephalosauridae | family | dome-headed dinosaur |
 | † Pachycormiformes | order | pachycormid fish |
 | Palaeognathae | clade | ratite, tinamous |
-| † Palaeopropithecidae | family | sloth lemur |
+| † Palaeopropithecidae | family | lemur, sloth lemur |
 | † Palorchestidae | family | marsupial tapir |
 | Panarthropoda | clade | arthropod, relative |
 | Pancrustacea | clade | crustacean, hexapod |
 | Pandionidae | family | osprey |
-| Panina | subtribe | bonobos, chimpanzee |
-| † Paraceratheriidae | family | giant hornless rhinos |
+| Panina | subtribe | bonobo, chimpanzee |
+| † Paraceratheriidae | family | giant hornless rhino |
 | † Parareptilia | clade | parareptile lineage |
 | Parazoa | clade | informal grouping, sponge-grade animal, sponge-grade animal - informal grouping |
 | † Pareiasauridae | family | armored pareiasaur |
@@ -1137,7 +1141,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Phocidae | family | true seal |
 | Phocoenidae | family | porpoise |
 | Phoenicopteridae | family | flamingo family |
-| Phoenicopteriformes | order | flamingos |
+| Phoenicopteriformes | order | flamingo |
 | † Pholidosauridae | family | long-snouted crocodyliform |
 | Pholidota | order | pangolin |
 | † Phorusrhacidae | family | terror bird |
@@ -1203,7 +1207,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | † Rhamphorhynchidae | family | long-tailed pterosaur |
 | Rheidae | family | rhea |
 | Rhincodontidae | family | whale shark |
-| Rhinocerotidae | family | rhinoceros |
+| Rhinocerotidae | family | rhino, rhinoceros |
 | Rhynchocephalia | order | tuatara |
 | Rodentia | order | gnawing mammal |
 | Sagittariidae | family | secretary bird family |
@@ -1306,5 +1310,5 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Vespertilionidae | family | evening bat |
 | Viperidae | family | viper |
 | Vombatidae | family | wombat |
-| Xenarthra | superorder | anteater, armadillos, sloth |
+| Xenarthra | superorder | anteater, armadillo, sloth |
 | Xiphosura | order | horseshoe crab |
