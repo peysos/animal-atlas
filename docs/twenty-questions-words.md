@@ -1181,7 +1181,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Protopteridae | family | african lungfish family |
 | † Protostegidae | family | giant sea turtle |
 | Protostomia | clade | protostome clade |
-| † Prototaxites | kingdom | giant devonian organism, giant devonian organism - its own kingdom, its own kingdom |
+| † Prototaxites | kingdom | giant devonian organism |
 | Protura | class | conehead |
 | Pseudoscorpiones | order | pseudoscorpion |
 | Psittacidae | family | true parrot |
