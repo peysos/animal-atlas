@@ -164,7 +164,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Apus | common swift |
 | Aquila | eagle, golden eagle |
 | Ara | macaw, parrot, scarlet macaw |
-| † Arandaspis | early armored jawless fish |
+| † Arandaspis | arandaspid, early armored jawless fish, ostracoderm |
 | Arapaima | arapaima - pirarucu, pirarucu |
 | † Archaeoindris | gorilla-sized lemur |
 | † Archaeopteryx | early bird |
@@ -674,7 +674,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | † Zygolophodon | miocene mastodon |
 | † Zygomaturus | bull-sized diprotodontid |
 
-## Groups you can ask about (636)
+## Groups you can ask about (635)
 
 Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name listed.
 
@@ -1103,7 +1103,6 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Orycteropodidae | family | aardvark family |
 | Osteichthyes | clade | bony vertebrate |
 | Osteoglossiformes | order | bonytongue |
-| † Ostracodermi | clade | armored jawless fish, armored jawless fish - informal grouping, informal grouping, ostracoderm |
 | Ostreidae | family | oyster |
 | Otariidae | family | fur seal, sea lion |
 | Other eukaryotes | clade | protist lineage |
