@@ -91,6 +91,27 @@ w('|---|---|')
 for words, grp in [('fur, hair, furry, hairy, milk, nurse', 'Mammalia (mammals)'), ('feather(s)', 'Avialae (birds and their closest kin)'), ('backbone, spine, vertebrae, skeleton inside', 'Vertebrata (animals with a backbone)'), ('eight legs / 8 legs', 'Arachnida (arachnids)'), ('six legs / 6 legs', 'Insecta (insects)'), ('pouch', 'Marsupialia (marsupials)'), ('tentacle(s)', 'Cephalopoda (octopuses, squid and kin)')]:
     w('| %s | %s |' % (words, grp))
 w('')
+w('## Trait questions (habitat, flight, diet, legs, beak, size, time)')
+w('')
+w('Every genus has a line in `tools/traits-*.txt` with its habitat, flight, diet, legs, beak, rough weight, the time it lived, venom and eggs. These questions are answered from that line. They only work once the secret is a genus (they always are). Sizes and dates are rough estimates. Gold answers mean **Partly**, **About the same** or **Unknown**.')
+w('')
+w('| Ask about | Example words | Answer |')
+w('|---|---|---|')
+for a, b, c in [
+    ('Water or land', 'aquatic, marine, lives in water, swims; land animal, terrestrial, lives on land; semi-aquatic, amphibious, water and land', 'Yes / No; semi-aquatic animals get **Partly** for aquatic or land questions'),
+    ('Flying', 'can it fly, can it glide, is it a flyer / glider', 'gliders (flying squirrels, Draco...) are **No** for fly and **Yes** for glide'),
+    ('Diet', 'carnivore, meat eater, predator, hunts, eats fish; herbivore, plant eater; omnivore; insectivore, eats insects; filter feeder; parasite, drinks blood; scavenger, detritivore', 'Yes if that is its main diet. "carnivore" means the diet; ask "carnivoran" for the group Carnivora'),
+    ('Legs', 'legless / no legs, two legs, biped, four legs, quadruped, six legs, eight legs, many legs, any number, has legs', 'counts the legs or limbs it walks on (flippers and fins count as none)'),
+    ('Beak', 'beak, bill', 'Yes / No'),
+    ('Size', 'bigger / larger / heavier / taller / smaller / lighter than a person, child, baby, car, bus, truck, house, horse, cow, or any animal on the chart ("bigger than a mouse")', 'compares rough weights; within 15% is **About the same**; groups use the middle weight of their genera'),
+    ('Time', 'Precambrian, Ediacaran, Cambrian, Ordovician, Silurian, Devonian, Carboniferous, Permian, Triassic, Jurassic, Cretaceous, Paleocene, Eocene, Oligocene, Miocene, Pliocene, Pleistocene / ice age, Holocene, Paleogene, Neogene, Quaternary, Paleozoic, Mesozoic / age of dinosaurs, Cenozoic', 'Yes if the time it lived overlaps that period ("was it alive during the Cambrian?")'),
+    ('Venom', 'venom, venomous, sting, stinger', 'Yes / No'),
+    ('Eggs', 'lays eggs, hatches from an egg; live birth, gives birth, born alive', 'Yes / No, or **Unknown** for animals where nobody knows'),
+]:
+    w('| %s | %s | %s |' % (a, b, c))
+w('')
+w('A question that is really a name (for example "short-beaked echidna" or "parrot-beaked dinosaur") is answered as a name, not as a trait.')
+w('')
 w('## Special words')
 w('')
 w('These have their own meaning instead of one group on the chart.')

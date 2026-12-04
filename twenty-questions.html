@@ -52,6 +52,7 @@ ol.log .q{flex:1}
 ol.log .a{font-weight:700;white-space:nowrap}
 ol.log .a.yes{color:var(--yes)}
 ol.log .a.no{color:var(--no)}
+ol.log .a.mid{color:var(--gold)}
 ol.log .why{display:block;color:var(--muted);font-size:11px;margin-top:2px}
 .reveal{text-align:center}
 .reveal h2{font:700 26px Georgia,serif;margin:6px 0 2px}
@@ -116,7 +117,12 @@ details p,details li{line-height:1.55}
         <li>When you can&rsquo;t afford a round, you earn <strong>5 tokens every 10 minutes</strong> (even while away) until you&rsquo;re back to 25.</li>
         <li>Ask about <strong>groups</strong>: &ldquo;Is it a mammal?&rdquo;, &ldquo;Is it a bird?&rdquo;, &ldquo;Is it a fish?&rdquo;, &ldquo;Is it in Carnivora?&rdquo;, &ldquo;Is it in the cat family?&rdquo;. Any group on the chart works, by scientific or common name.</li>
         <li>Ask about the <strong>past</strong>: &ldquo;Is it extinct?&rdquo; or &ldquo;Is it still alive?&rdquo;.</li>
-        <li>A few body questions work too: &ldquo;Does it have fur?&rdquo;, &ldquo;Does it have feathers?&rdquo;, &ldquo;Does it have a backbone?&rdquo;, &ldquo;Does it have eight legs?&rdquo;.</li>
+        <li>Body questions: &ldquo;Does it have fur?&rdquo;, &ldquo;Does it have feathers?&rdquo;, &ldquo;Does it have a backbone?&rdquo;, &ldquo;Does it have a beak?&rdquo;, &ldquo;Does it walk on four legs?&rdquo;, &ldquo;Does it have legs?&rdquo;, &ldquo;Is it venomous?&rdquo;, &ldquo;Does it lay eggs?&rdquo;.</li>
+        <li>Where it lives: &ldquo;Is it aquatic?&rdquo;, &ldquo;Is it semi-aquatic?&rdquo;, &ldquo;Is it a land animal?&rdquo;, &ldquo;Can it fly?&rdquo;, &ldquo;Can it glide?&rdquo;.</li>
+        <li>What it eats: &ldquo;Is it a carnivore?&rdquo; (the diet, not Carnivora), &ldquo;herbivore&rdquo;, &ldquo;omnivore&rdquo;, &ldquo;insectivore&rdquo;, &ldquo;filter feeder&rdquo;, &ldquo;parasite&rdquo;.</li>
+        <li>Size: &ldquo;Is it bigger than a person?&rdquo;, &ldquo;Is it smaller than a cat?&rdquo;, or any other animal (compared by weight).</li>
+        <li>Time: &ldquo;Was it alive during the Cambrian?&rdquo;, &ldquo;Did it live in the Jurassic?&rdquo;, &ldquo;the ice age&rdquo;, &ldquo;the Mesozoic&rdquo;&hellip; any geologic period or era.</li>
+        <li>Some answers are <strong>Partly</strong> (semi-aquatic animals), <strong>About the same</strong> (size) or <strong>Unknown</strong> (things scientists don&rsquo;t know). Sizes and dates are approximate.</li>
         <li>Questions the game can&rsquo;t understand don&rsquo;t use up a question. Guesses do, and so does asking &ldquo;Is it a lion?&rdquo;.</li>
         <li>Answers follow the tree, so birds count as dinosaurs, and whales are inside Cetartiodactyla with hippos.</li>
       </ul>
@@ -145,7 +151,8 @@ function norm(s){return String(s||'').toLowerCase().replace(/[’']/g,'').replac
 const STOP=new Set('the a an and of extinct giant great common true typical small large little big early other wild desert north south northern southern eastern western american european african asian australian golden red blue green black white brown grey gray sea species relative kin like type group family order class genus lizard'.split(' '));
 
 // ---------- tree ----------
-const N=RAW.map((r,i)=>({i,t:r[0],p:r[1],s:r[2],k:r[3],x:!!r[4],al:r[5]||'',ex:(r[6]||'').split('|').filter(Boolean),kids:[]}));
+const N=RAW.map((r,i)=>({i,t:r[0],p:r[1],s:r[2],k:r[3],x:!!r[4],al:r[5]||'',ex:(r[6]||'').split('|').filter(Boolean),kids:[],
+  tr:r[7]?{hab:r[7][0],fly:r[7][1],diet:r[7][2],legs:r[7][3],beak:r[7][4],kg:r[7][5],from:r[7][6],to:r[7][7],venom:r[7][8],eggs:r[7][9]}:null}));
 N.forEach(n=>{if(n.p>=0)N[n.p].kids.push(n.i)});
 function anc(i){const a=[];let p=N[i].p;while(p>=0){a.push(p);p=N[p].p}return a}
 const genCount=new Array(N.length).fill(0);
@@ -216,9 +223,9 @@ const SPECIAL={
   'odd toed ungulate':{label:'an odd-toed ungulate (Perissodactyla: horses, rhinos, tapirs)',test:t=>inG(t,'Perissodactyla')},
   'even toed ungulate':{label:'an even-toed ungulate (deer, cattle, pigs, camels, giraffes, hippos)',test:t=>inG(t,'Cetartiodactyla')&&!inG(t,'Cetacea'),note:t=>inG(t,'Cetacea')?'Whales evolved from even-toed ungulates, but here they don’t count.':''}
 };
-const WORDS={mammal:'Mammalia',bird:'Aves',amphibian:'Amphibia',insect:'Insecta',bug:'Insecta',spider:'Araneae',arachnid:'Arachnida',crustacean:'Crustacea',shark:'Selachii',ray:'Batoidea',whale:'Cetacea',dolphin:'Delphinidae',cobra:'Naja',orangutan:'Pongo',cetacean:'Cetacea',primate:'Primates',rodent:'Rodentia',marsupial:'Marsupialia',snake:'Serpentes',lizard:'Lacertilia',turtle:'Testudines',frog:'Anura',salamander:'Caudata',newt:'Caudata',mollusc:'Mollusca',mollusk:'Mollusca',cephalopod:'Cephalopoda',jellyfish:'Cnidaria',cnidarian:'Cnidaria',coral:'Anthozoa',vertebrate:'Vertebrata',carnivore:'Carnivora',cat:'Felidae',dog:'Canidae',bear:'Ursidae',bat:'Chiroptera',pterosaur:'Pterosauria',beetle:'Coleoptera',butterfly:'Lepidoptera',moth:'Lepidoptera',ape:'Hominoidea',sponge:'Porifera',crocodilian:'Crocodylia',echinoderm:'Echinodermata',arthropod:'Arthropoda'};
+const WORDS={mammal:'Mammalia',bird:'Aves',amphibian:'Amphibia',insect:'Insecta',bug:'Insecta',spider:'Araneae',arachnid:'Arachnida',crustacean:'Crustacea',shark:'Selachii',ray:'Batoidea',whale:'Cetacea',dolphin:'Delphinidae',cobra:'Naja',orangutan:'Pongo',cetacean:'Cetacea',primate:'Primates',rodent:'Rodentia',marsupial:'Marsupialia',snake:'Serpentes',lizard:'Lacertilia',turtle:'Testudines',frog:'Anura',salamander:'Caudata',newt:'Caudata',mollusc:'Mollusca',mollusk:'Mollusca',cephalopod:'Cephalopoda',jellyfish:'Cnidaria',cnidarian:'Cnidaria',coral:'Anthozoa',vertebrate:'Vertebrata',carnivoran:'Carnivora',cat:'Felidae',dog:'Canidae',bear:'Ursidae',bat:'Chiroptera',pterosaur:'Pterosauria',beetle:'Coleoptera',butterfly:'Lepidoptera',moth:'Lepidoptera',ape:'Hominoidea',sponge:'Porifera',crocodilian:'Crocodylia',echinoderm:'Echinodermata',arthropod:'Arthropoda'};
 // Words that mean several unrelated groups (or a behaviour), so a yes/no answer would mislead.
-const VAGUE=new Set(['worm','fly','flyer','flying','swim','swimmer','swimming','sea creature','sea animal','water animal','land animal','predator','herbivore','plant eater','meat eater','pet','monster','big','small','creature','bug eater']);
+const VAGUE=new Set(['worm','fly','flyer','flying','pet','monster','big','small','huge','tiny','creature','bug eater']);
 
 // ---------- spelling help: "Did you mean ...?" ----------
 function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let prev=Array.from({length:b.length+1},(_,j)=>j);
@@ -266,7 +273,7 @@ function drawRound(){const r=st.round;$('lobby').classList.toggle('hidden',!!(r&
   const ol=$('log');ol.textContent='';let k=0;
   r.log.forEach(e=>{const li=document.createElement('li');const n=document.createElement('span');n.className='n';n.textContent=e.counts?(++k)+'.':'–';
     const q=document.createElement('span');q.className='q';q.textContent=e.q;if(e.why){const w=document.createElement('span');w.className='why';w.textContent=e.why;q.append(w)}
-    const a=document.createElement('span');a.className='a '+(e.a==='Yes'||e.a==='Correct!'?'yes':(e.a==='No'||e.a==='Wrong'?'no':''));a.textContent=e.a;li.append(n,q,a);ol.prepend(li)});
+    const a=document.createElement('span');a.className='a '+(e.a==='Yes'||e.a==='Correct!'?'yes':(e.a==='No'||e.a==='Wrong'?'no':'mid'));a.textContent=e.a;li.append(n,q,a);ol.prepend(li)});
   if(r.over)drawReveal();else $('reveal').classList.add('hidden')}
 function pictureFor(name){const ce=(window.ANIMAL_ATLAS_CONTENT||{}).entries||{};
   const tryN=n=>{const e=ce[n];return e&&e.images&&e.images[0]?e.images[0].data:null};
@@ -299,16 +306,86 @@ function finish(won,gaveUp){const r=st.round;r.over=true;r.won=won;r.gaveUp=!!ga
 function used(){return st.round.log.filter(e=>e.counts).length}
 function record(q,a,why,counts){st.round.log.push({q,a,why,counts});save();drawRound();
   if(counts&&used()>=MAXQ&&!st.round.over)finish(false)}
+// ---------- trait questions (habitat, flight, diet, legs, beak, size, time, venom, eggs) ----------
+const PERIODS=[ // [words, name, from Ma, to Ma]
+  [/\bprecambrian\b/,'Precambrian',4000,538.8],[/\bediacaran\b/,'Ediacaran',635,538.8],[/\bcambrian\b/,'Cambrian',538.8,485.4],[/\bordovician\b/,'Ordovician',485.4,443.8],
+  [/\bsilurian\b/,'Silurian',443.8,419.2],[/\bdevonian\b/,'Devonian',419.2,358.9],[/\bcarboniferous\b/,'Carboniferous',358.9,298.9],[/\bpermian\b/,'Permian',298.9,251.9],
+  [/\btriassic\b/,'Triassic',251.9,201.4],[/\bjurassic\b/,'Jurassic',201.4,145],[/\bcretaceous\b/,'Cretaceous',145,66],
+  [/\bpaleocene|palaeocene\b/,'Paleocene',66,56],[/\beocene\b/,'Eocene',56,33.9],[/\boligocene\b/,'Oligocene',33.9,23.03],[/\bmiocene\b/,'Miocene',23.03,5.33],[/\bpliocene\b/,'Pliocene',5.33,2.58],
+  [/\b(pleistocene|ice ages?|last ice age)\b/,'Pleistocene (the ice age)',2.58,0.0117],[/\bholocene\b/,'Holocene (the last 11,700 years)',0.0117,0],
+  [/\bpaleogene|palaeogene\b/,'Paleogene',66,23.03],[/\bneogene\b/,'Neogene',23.03,2.58],[/\bquaternary\b/,'Quaternary',2.58,0],
+  [/\b(paleozoic|palaeozoic)\b/,'Paleozoic era',538.8,251.9],[/\b(mesozoic|age of (the )?dinosaurs|dinosaur age)\b/,'Mesozoic era (the age of dinosaurs)',251.9,66],[/\bcenozoic\b/,'Cenozoic era',66,0]];
+const REFKG={person:70,human:70,man:70,woman:70,adult:70,people:70,me:70,child:25,kid:25,baby:4,car:1500,bus:12000,truck:10000,house:50000,horse:500,cow:700};
+const DIETS={C:'a carnivore (eats meat)',H:'a herbivore (eats plants)',O:'an omnivore (eats plants and animals)',I:'an insectivore (eats insects and other small invertebrates)',F:'a filter feeder (strains tiny food from the water)',P:'a parasite or bloodsucker',D:'a bottom or detritus feeder (eats mud, scraps and tiny food)'};
+const NUMS={zero:0,no:0,none:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,fourteen:14,hundred:100,thousand:1000};
+const fmtMa=v=>v===0?'today':(v<0.01?Math.round(v*1e6).toLocaleString()+' years ago':(v<1?Math.round(v*1000).toLocaleString()+' thousand years ago':(+v.toFixed(v<10?1:0))+' million years ago'));
+function kgOf(n){if(n.tr)return n.tr.kg;const ks=[];N.forEach(g=>{if(g.tr&&anc(g.i).includes(n.i))ks.push(g.tr.kg)});if(!ks.length)return null;ks.sort((a,b)=>a-b);return ks[Math.floor(ks.length/2)]}
+const fmtKg=k=>k<0.001?'tiny (under a gram)':k<1?Math.round(k*1000)+' g':k<1000?(+k.toFixed(k<10?1:0))+' kg':(+(k/1000).toFixed(1))+' tonnes';
+function traitAnswer(q,t,neg){const T=t.tr;if(!T)return null;
+  const yn=(yes,why)=>({a:(neg?!yes:yes)?'Yes':'No',why,counts:true});
+  // time periods (checked first: "alive during the Cambrian" is about time, not about being alive today)
+  for(const [re,name,from,to] of PERIODS)if(re.test(q)){const overlap=T.from>to&&T.to<from||(T.to===0&&to===0);
+    return yn(overlap,'It lived from '+fmtMa(T.from)+' to '+fmtMa(T.to)+'; the '+name+' was '+fmtMa(from)+' to '+fmtMa(to)+'.')}
+  // habitat
+  const hab={W:'It lives in water.',S:'It lives both in water and on land (semi-aquatic).',L:'It lives on land.'}[T.hab];
+  if(/\b(semi[- ]?aquatic|amphibious|both (in )?water and (on )?land|water and land)\b/.test(q))return yn(T.hab==='S',hab);
+  if(/\b(aquatic|live[sd]? in (the )?(water|sea|ocean|oceans|rivers?|lakes?|freshwater)|water animal|sea animal|sea creature|marine|underwater|swims?|swimmer|ocean animal)\b/.test(q)){
+    if(T.hab==='S')return{a:'Partly',why:hab,counts:true};return yn(T.hab==='W',hab)}
+  if(/\b(land animal|live[sd]? on land|terrestrial|on land|land[- ]dwelling|land creature)\b/.test(q)){
+    if(T.hab==='S')return{a:'Partly',why:hab,counts:true};return yn(T.hab==='L',hab)}
+  // flight
+  if(/\b(can|could|does|do|did) (it|they) (fly|glide)\b|\b(able to|capable of) (fly|flying|flight|glid)|\b(is it|was it) a (flyer|flier|flying animal|glider)\b|\bfly or\b/.test(q)){
+    const askGlide=/glid/.test(q);
+    const why=T.fly===1?'It can fly.':(T.fly===2?'It glides but can’t truly fly.':'It can’t fly.');
+    return yn(askGlide?T.fly>=1:T.fly===1,why)}
+  // diet
+  const dietQ=[[/\b(carnivore|carnivorous|eat(s|ing)? meat|meat[- ]eat(er|ing)|predator|predatory|hunt(s|er|ing)?|eat(s)? (other )?animals|eat(s)? fish|piscivore)\b/,'C'],
+    [/\b(herbivore|herbivorous|plant[- ]eat(er|ing)|eat(s|ing)? plants|vegetarian|eat(s)? (leaves|grass|fruit|seeds))\b/,'H'],
+    [/\b(omnivore|omnivorous|eat(s)? (both|everything|anything)|eat(s)? plants and (meat|animals)|eat(s)? meat and plants)\b/,'O'],
+    [/\b(insectivore|insectivorous|eat(s|ing)? (insects|bugs|ants|termites|worms))\b/,'I'],
+    [/\b(filter[- ]?feed(er|ing|s)?|eat(s)? plankton|strain(s)? (its )?food)\b/,'F'],
+    [/\b(parasite|parasitic|blood ?(sucker|sucking|drinker|feeder)|drink(s)? blood|suck(s)? blood)\b/,'P'],
+    [/\b(detritivore|scavenge(r|s)?|bottom[- ]feed(er|ing)?|eat(s)? mud)\b/,'D']];
+  for(const [re,code] of dietQ)if(re.test(q)){const yes=T.diet===code||(code==='D'&&T.diet==='D');return yn(yes,'It is '+DIETS[T.diet]+'.')}
+  // beak
+  if(/\b(beak|beaked|bill)\b/.test(q))return yn(T.beak===1,T.beak?'It has a beak.':'It has no beak.');
+  // venom & eggs
+  if(/\b(venom|venomous|sting(s|er)?|stinging)\b/.test(q))return yn(T.venom===1,T.venom?'It is venomous (it can inject or sting with toxin).':'It is not venomous.');
+  if(/\b(lay(s|ing)? eggs|egg[- ]laying|hatch(es|ed)? from (an )?eggs?|come from eggs)\b/.test(q)){if(T.eggs==='?')return{a:'Unknown',why:'Nobody knows whether it laid eggs.',counts:true};return yn(T.eggs==='1',T.eggs==='1'?'It lays eggs.':'It gives birth to live young.')}
+  if(/\b(live birth|give(s)? birth|born alive|live young)\b/.test(q)){if(T.eggs==='?')return{a:'Unknown',why:'Nobody knows how it had its young.',counts:true};return yn(T.eggs==='0',T.eggs==='1'?'It lays eggs.':'It gives birth to live young.')}
+  // legs
+  const legsWhy=T.legs<0?'It has many legs.':(T.legs===0?'It has no legs to walk on.':'It walks on '+T.legs+' legs.');
+  if(/\b(legless|no legs|without legs)\b/.test(q))return yn(T.legs===0,legsWhy);
+  if(/\b(biped|bipedal|on two legs|on 2 legs|two[- ]legged|walk(s)? upright)\b/.test(q))return yn(T.legs===2,legsWhy);
+  if(/\b(quadruped|quadrupedal|on (all )?four legs|on (all )?4 legs|four[- ]legged)\b/.test(q))return yn(T.legs===4,legsWhy);
+  {const m=q.match(/\b(\d+|zero|no|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fourteen|hundred|thousand|many|lots of|a lot of) legs?\b/);
+    if(m){const w=m[1];if(/many|lots|lot/.test(w))return yn(T.legs<0||T.legs>10,legsWhy);const n=/^\d+$/.test(w)?+w:NUMS[w];if(n!==undefined)return yn(n>10?T.legs<0:T.legs===n,legsWhy)}}
+  if(/\b(have|has|got|with) legs\b|\blegs\b/.test(q)&&/\b(have|has|got|does|do|with)\b/.test(q))return yn(T.legs!==0,legsWhy);
+  // size
+  const sm=q.match(/\b(bigger|larger|heavier|taller|smaller|lighter|tinier)( or (smaller|bigger|larger) )? than (an? |the |your |my )?(.+)$/);
+  if(sm){const bigger=/bigger|larger|heavier|taller/.test(sm[1]);const what=sm[5].trim();
+    let ref=REFKG[what.replace(/s$/,'')]??REFKG[what],label='a '+what;
+    if(ref==null){const M=matchSet(norm(what));if(M.length){const k=kgOf(M[0]);if(k!=null){ref=k;label=M[0].t+' ('+what+')'}}}
+    if(ref==null)return null;
+    const why='It weighs about '+fmtKg(T.kg)+'; '+label+' weighs about '+fmtKg(ref)+'.';
+    if(T.kg>ref*1.15)return yn(bigger,why);if(T.kg<ref*0.87)return yn(!bigger,why);return{a:'About the same',why,counts:true}}
+  if(/\b(same size as|about as big as)\b/.test(q))return null;
+  return null}
+// The thing a question asks about: "Is it in the cat family?" -> "cat".
+function stripQ(q){let x=q.replace(/^(is|was|are|does|did|can|could|would|will)\s+(it|this|that|the animal|this animal|your animal|the genus|they|its)\s+/,'');
+  let prev;do{prev=x;x=x.replace(/^(a|an|the|some|kind of|type of|sort of|part of|in|inside|within|from|a member of|member of|related to|considered|classified as|belong to|belongs to|belonging to|under|one of|of|any|an example of|example of)\s+/,'')}while(x!==prev);
+  return x.replace(/\s+(family|order|class|group|clade|genus|phylum|superorder|suborder|infraclass|subfamily|tribe)$/,'')}
 function answerGroup(t,g,label){const yes=t.i===g.i||anc(t.i).includes(g.i);return{a:yes?'Yes':'No',why:(yes?'It is in ':'It is not in ')+g.t+(label?' ('+label+')':(g.s?' ('+g.s+')':''))}}
 function interpret(raw){const t=target();const q=raw.toLowerCase().replace(/[’]/g,"'").replace(/[?!.]+/g,' ').replace(/\s+/g,' ').trim();
   if(!q)return null;
   const neg=/\b(not|n't|no longer)\b/.test(q);
+  // A multi-word name of an entry (e.g. "Cambrian apex predator", "short-beaked echidna") is a name question, not a trait question.
+  const Xq=norm(stripQ(q));const nameHit=Xq.includes(' ')&&N.some(n=>score(n,Xq)>=90);
+  const tr=nameHit?null:traitAnswer(q,t,neg);if(tr)return tr;
   if(/\b(extinct|died out|dead|prehistoric|gone extinct|fossil only)\b/.test(q)){const yes=neg?!t.x:t.x;return{a:yes?'Yes':'No',why:t.x?'It is extinct.':'It is still alive today.',counts:true}}
   if(/\b(alive|living|extant|still around|exist today|exists today|around today|still exist)\b/.test(q)){const yes=neg?t.x:!t.x;return{a:yes?'Yes':'No',why:t.x?'It is extinct.':'It is still alive today.',counts:true}}
   if(/\b(have|has|got|with)\b/.test(q))for(const [re,title,label] of TRAITS)if(re.test(q)){const g=T(title);const r=answerGroup(t,g,label);r.counts=true;return r}
-  let x=q.replace(/^(is|was|are|does|did|can|could|would|will)\s+(it|this|that|the animal|this animal|your animal|the genus|they|its)\s+/,'');
-  let prev;do{prev=x;x=x.replace(/^(a|an|the|some|kind of|type of|sort of|part of|in|inside|within|from|a member of|member of|related to|considered|classified as|belong to|belongs to|belonging to|under|one of|of|any|an example of|example of)\s+/,'')}while(x!==prev);
-  x=x.replace(/\s+(family|order|class|group|clade|genus|phylum|superorder|suborder|infraclass|subfamily|tribe)$/,'');
+  const x=stripQ(q);
   const X=norm(x);if(!X)return null;
   if(SPECIAL[X]){const sp=SPECIAL[X];const yes=sp.test(t);return{a:yes?'Yes':'No',why:(yes?'It is ':'It is not ')+sp.label+'.'+(sp.note&&sp.note(t)?' '+sp.note(t):''),counts:true}}
   if(WORDS[X]){const g=T(WORDS[X]);if(g){const r=answerGroup(t,g);if(r.a==='Yes'&&isBird(t)&&g.t==='Reptilia')r.why+=' Birds are reptiles on the tree.';r.counts=true;return r}}
@@ -323,7 +400,11 @@ function interpret(raw){const t=target();const q=raw.toLowerCase().replace(/[’
   return r}
 function ask(e){if(e)e.preventDefault();const r=st.round;if(!r||r.over)return;const raw=$('qIn').value.trim();if(!raw)return;
   const res=interpret(raw);$('qIn').value='';
-  if(res&&res.vague!==undefined){$('msg').className='msg warn';$('msg').textContent='“'+res.vague+'” covers several unrelated groups, so I can’t answer that (it didn’t use a question). Try a more exact group, e.g. annelid (earthworms), flatworm or roundworm.';return}
+  if(res&&res.vague!==undefined){$('msg').className='msg warn';
+    const v=res.vague.toLowerCase();
+    $('msg').textContent=/^(big|small|huge|tiny)$/.test(v)?'“'+res.vague+'” is too vague to answer (it didn’t use a question). Try “Is it bigger than a person?” or “Is it smaller than a cat?”.'
+      :/^(fly|flyer|flying)$/.test(v)?'Do you mean flying? Ask “Can it fly?” (it didn’t use a question). For the insects, ask “Is it in Diptera?”.'
+      :'“'+res.vague+'” covers several unrelated groups, so I can’t answer that (it didn’t use a question). Try a more exact group, e.g. annelid (earthworms), flatworm or roundworm.';return}
   if(!res||res.unknown!==undefined){
     const word=res&&res.unknown?suggest(norm(res.unknown),false):null;
     if(word){const low=raw.toLowerCase();const at=low.lastIndexOf(res.unknown);
@@ -345,7 +426,7 @@ function guess(){const r=st.round;if(!r||r.over)return;const raw=$('qIn').value.
   if(ok){record('Guess: '+raw,'Correct!','',true);finish(true)}else record('Guess: '+raw,'Wrong','',true)}
 function giveUp(){if(!st.round||st.round.over)return;if(!confirm('Give up this round? The 5 tokens are not returned.'))return;finish(false,true)}
 
-const CHIPS=['Is it a mammal?','Is it extinct?','Is it a bird?','Is it a fish?','Is it a dinosaur?','Is it an invertebrate?','Is it in Carnivora?','Does it have fur?'];
+const CHIPS=['Is it a mammal?','Is it extinct?','Is it aquatic?','Can it fly?','Is it a carnivore?','Is it bigger than a person?','Was it alive in the Jurassic?','Does it walk on four legs?','Is it a dinosaur?','Does it have a beak?'];
 CHIPS.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{$('qIn').value=c;$('qIn').focus()};$('chips').append(b)});
 $('startBtn').onclick=start;$('askForm').addEventListener('submit',ask);$('guessBtn').onclick=guess;$('giveBtn').onclick=giveUp;
 try{const p=localStorage.getItem('atlas20qPool');if(p)$('pool').value=p}catch(e){}
