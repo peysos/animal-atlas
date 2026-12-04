@@ -119,7 +119,7 @@ Strength of each name: **whole description** (the box's subtitle, e.g. "octopuse
 
 Names are shown in their singular form; plurals work too.
 
-## Genera you can guess (545)
+## Genera you can guess (547)
 
 Guessing any of these names wins when that genus is the secret. "Is it a [name]?" works the same way. A dagger (†) marks extinct genera.
 
@@ -401,6 +401,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | † Koolasuchus | last-surviving temnospondyl |
 | Lacerta | green lizard |
 | Lama | alpaca, guanaco, llama |
+| Lampris | moonfish, opah, opah - moonfish |
 | Larus | typical gull |
 | Laticauda | sea krait |
 | † Leedsichthys | giant filter-feeding fish |
@@ -653,6 +654,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Typhlonectes | rubber eel |
 | † Tyrannosaurus | t rex, trex, tyrant king |
 | † Uintatherium | six-horned mammal |
+| Uromastyx | spiny-tailed lizard, uro |
 | Ursus | bear, black bear, brown, brown bear, grizzly, grizzly bear, polar bear |
 | † Utahraptor | giant sickle-clawed raptor |
 | Vampyroteuthis | vampire squid |

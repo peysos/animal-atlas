@@ -10,16 +10,17 @@ User rule, effective 2026-11-12. This replaces the earlier rule that every versi
 
 ## Current state
 
-- Current version: **v7.3**
-- Pending separate single-entry requests: **4 / 5**
-- Next automatic single-entry version bump: **v7.4**, after one more qualifying request. A batch request can trigger it sooner.
+- Current version: **v7.4**
+- Pending separate single-entry requests: **1 / 5**
+- Next automatic single-entry version bump: **v7.5**, after four more qualifying requests. A batch request can trigger it sooner.
 
-## Current cycle — toward v7.4
+## Current cycle — toward v7.5
 
-1. 2026-12-01 — Amphiumidae (amphiumas), added above Amphiuma under Caudata.
-2. 2026-12-01 — Hemitheconyx (African fat-tailed geckos) in Eublepharidae.
-3. 2026-12-02 — Amphicyonidae (bear dogs) under Carnivora, with Amphicyon.
-4. 2026-12-02 — Prototaxites, as its own extinct kingdom under Eukaryota.
+1. 2026-12-03 — Lampris (opahs) in Lampriformes.
+
+## Completed release — v7.4
+
+Five separate single-entry additions after v7.3: Amphiumidae (2026-12-01), Hemitheconyx (2026-12-01), Amphicyonidae with Amphicyon (2026-12-02), Prototaxites (2026-12-02) and Uromastyx (2026-12-03). The fifth triggered exactly one +0.1 bump to v7.4.
 
 ## Completed release — v7.3
 
