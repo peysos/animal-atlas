@@ -119,7 +119,7 @@ Strength of each name: **whole description** (the box's subtitle, e.g. "octopuse
 
 Names are shown in their singular form; plurals work too.
 
-## Genera you can guess (548)
+## Genera you can guess (551)
 
 Guessing any of these names wins when that genus is the secret. "Is it a [name]?" works the same way. A dagger (†) marks extinct genera.
 
@@ -164,7 +164,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Apus | common swift |
 | Aquila | eagle, golden eagle |
 | Ara | macaw, parrot, scarlet macaw |
-| † Arandaspis | arandaspid, early armored jawless fish, ostracoderm |
+| † Arandaspis | arandaspid, early armored jawless fish |
 | Arapaima | arapaima - pirarucu, pirarucu |
 | † Archaeoindris | gorilla-sized lemur |
 | † Archaeopteryx | early bird |
@@ -300,7 +300,9 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | † Diplodocus | long-necked sauropod |
 | † Diprotodon | rhino-sized marsupial |
 | † Doedicurus | club-tailed glyptodont |
+| † Doryaspis | saw-snouted armored jawless fish |
 | Draco | flying lizard |
+| † Drepanaspis | flat shovel-headed jawless fish |
 | Dromaius | emu, emus |
 | Dromiciops | monito del monte |
 | Drosophila | fruit fly, vinegar fly |
@@ -556,6 +558,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | † Protosphyraena | swordfish-like pachycormid |
 | † Psittacosaurus | parrot-beaked dinosaur |
 | † Pteranodon | crested pterosaur |
+| † Pteraspis | spined armored jawless fish |
 | Pterocles | old world sandgrouse |
 | † Pterodactylus | winged reptile |
 | Pterois | lionfish |
@@ -674,7 +677,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | † Zygolophodon | miocene mastodon |
 | † Zygomaturus | bull-sized diprotodontid |
 
-## Groups you can ask about (635)
+## Groups you can ask about (636)
 
 Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name listed.
 
@@ -1195,6 +1198,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Psittaciformes | order | parrot |
 | † Psittacosauridae | family | early ceratopsian |
 | † Pteranodontidae | family | crested pterosaur |
+| † Pteraspidomorpha | clade | armored jawless fish |
 | Pteroclidiformes | order | sandgrouse |
 | Pteropodidae | family | flying fox, fruit bat |
 | † Pterosauria | order | flying reptile |

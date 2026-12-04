@@ -209,6 +209,8 @@ const SPECIAL={
   animal:{label:'an animal',test:t=>inG(t,'Animalia')},
   'bird of prey':{label:'a bird of prey (hawks, eagles, falcons, owls and New World vultures)',test:t=>['Accipitriformes','Falconiformes','Strigiformes','Cathartiformes'].some(g=>inG(t,g))},
   dinosaur:{label:'a dinosaur (Dinosauria)',test:t=>inG(t,'Dinosauria'),note:t=>isBird(t)?'Birds are living dinosaurs!':''},
+  ostracoderm:{label:'an ostracoderm (an extinct armored jawless fish)',test:t=>['Arandaspis','Pteraspis','Doryaspis','Drepanaspis'].includes(t.t)},
+  heterostracan:{label:'a heterostracan (an extinct armored jawless fish like Pteraspis)',test:t=>['Pteraspis','Doryaspis','Drepanaspis'].includes(t.t)},
   monkey:{label:'a monkey (Old World or New World monkey, not an ape)',test:t=>['Cercopithecidae','Atelidae','Cebidae'].some(g=>inG(t,g))},
   ungulate:UNG,'hoofed mammal':UNG,'hoofed animal':UNG,'hooved mammal':UNG,'hooved animal':UNG,
   'odd toed ungulate':{label:'an odd-toed ungulate (Perissodactyla: horses, rhinos, tapirs)',test:t=>inG(t,'Perissodactyla')},

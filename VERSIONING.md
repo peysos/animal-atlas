@@ -10,13 +10,17 @@ User rule, effective 2026-11-12. This replaces the earlier rule that every versi
 
 ## Current state
 
-- Current version: **v7.5**
+- Current version: **v7.6**
 - Pending separate single-entry requests: **0 / 5**
-- Next automatic single-entry version bump: **v7.6**, after five more qualifying requests. A batch request can trigger it sooner.
+- Next automatic single-entry version bump: **v7.7**, after five more qualifying requests. A batch request can trigger it sooner.
 
-## Current cycle — toward v7.6
+## Current cycle — toward v7.7
 
 No pending separate single-entry additions.
+
+## Completed release — v7.6
+
+The 2026-12-03 batch request added Pteraspis, Doryaspis and Drepanaspis, grouped with Arandaspis under the new clade Pteraspidomorpha. This triggers exactly one +0.1 bump to v7.6 and leaves the separate-entry counter at 0/5 toward v7.7.
 
 ## Completed release — v7.5
 
