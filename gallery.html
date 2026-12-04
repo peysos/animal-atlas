@@ -29,7 +29,10 @@ h1{font:700 24px Georgia,serif;margin:0;white-space:nowrap}
 .bar .total{color:var(--muted)}
 main{padding:6px 16px 30px;max-width:1500px;margin:0 auto}
 h2{font:700 20px Georgia,serif;margin:22px 0 10px;display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
-h2 .k{font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
+h2 .k,h3 .k{font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
+h2.part{font-size:26px;margin:30px 0 4px;border-bottom:2px solid var(--muted)}
+h2.part:first-child{margin-top:14px}
+h3{font:700 18px Georgia,serif;margin:18px 0 10px;display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
 .tile{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:zoom-in;display:flex;flex-direction:column}
 .tile:hover{border-color:var(--txt)}
@@ -58,6 +61,7 @@ h2 .k{font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
 <div class="bar">
   <input id="q" type="search" placeholder="Search names or captions" aria-label="Search the gallery">
   <select id="sec" aria-label="Which group to show"></select>
+  <select id="when" aria-label="Extinct or living"><option value="all">Extinct &amp; living</option><option value="Extinct">Extinct only</option><option value="Living">Living only</option></select>
   <span class="total" id="total" role="status" aria-live="polite"></span>
 </div>
 <main id="main"></main>
@@ -72,6 +76,7 @@ h2 .k{font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
 <script src="entry-content.js"></script>
 <script src="flashcards-data.js"></script>
 <script src="entry-groups.js"></script>
+<script src="twenty-questions-data.js"></script>
 <script>
 (function(){
 const root=document.documentElement;
@@ -79,12 +84,40 @@ try{const t=localStorage.getItem('atlasTheme');if(t&&t!=='teal'&&t!=='light')roo
 const content=window.ANIMAL_ATLAS_CONTENT||{entries:{}};
 const editing=content.editingEnabled!==false;
 const $=id=>document.getElementById(id);
-// Groups follow the flashcard sections; pictures for entries that are not extinct genera go in "More of the tree".
-const ORDER=[['Invertebrates','\u{1F982}'],['Fish','\u{1F41F}'],['Amphibians & early tetrapods','\u{1F438}'],['Synapsids','\u{1F9B4}'],['Mammals','\u{1F9A3}'],['Reptiles','\u{1F422}'],['Marine reptiles','\u{1F30A}'],['Crocodile relatives','\u{1F40A}'],['Pterosaurs','\u{1F409}'],['Dinosaurs','\u{1F996}'],['Birds','\u{1F426}'],['More of the tree','\u{1F333}']];
-const sectionOf={};(window.ANIMAL_ATLAS_FLASHCARDS||[]).forEach(c=>{sectionOf[c.n]=c.g});
-// Saved pages linked to a chart entry (entry-groups.js, e.g. Ramapithecus -> Sivapithecus) use that entry's group.
-Object.entries(window.ANIMAL_ATLAS_ENTRY_GROUPS||{}).forEach(([k,ms])=>{if(sectionOf[k])(ms||[]).forEach(m=>{if(m&&m.name&&!sectionOf[m.name])sectionOf[m.name]=sectionOf[k]})});
-const OTHER='More of the tree';
+// Every picture is placed by its entry's spot in the tree: extinct animals first, then living animals, both in the
+// flashcard groups, then "the rest of the tree" (LUCA, bacteria, plants, fungi, and big groups that span several animal groups).
+const ORDER=[['Invertebrates','\u{1F982}'],['Fish','\u{1F41F}'],['Amphibians & early tetrapods','\u{1F438}'],['Synapsids','\u{1F9B4}'],['Mammals','\u{1F9A3}'],['Reptiles','\u{1F422}'],['Marine reptiles','\u{1F30A}'],['Crocodile relatives','\u{1F40A}'],['Pterosaurs','\u{1F409}'],['Dinosaurs','\u{1F996}'],['Birds','\u{1F426}']];
+const REST='The rest of the tree';
+const PARTS=[['Extinct','\u2020 Extinct animals'],['Living','Living animals'],[REST,'\u{1F333} The rest of the tree']];
+const TREE=(window.ANIMAL_ATLAS_20Q||[]).map((r,i)=>({i,t:r[0],p:r[1],s:r[2],k:r[3],x:!!r[4]}));
+const byTitle={};TREE.forEach(n=>{byTitle[n.t]=n});
+const ancTitles=n=>{const a=[];let p=n.p;while(p>=0){a.push(TREE[p].t);p=TREE[p].p}return a};
+function genusSection(n){const a=ancTitles(n);const has=x=>a.includes(x);
+  if(!has('Animalia'))return REST;
+  if(!has('Chordata'))return 'Invertebrates';
+  if(!has('Tetrapoda'))return 'Fish';
+  if(!has('Amniota'))return 'Amphibians & early tetrapods';
+  if(has('Synapsida'))return has('Mammalia')?'Mammals':'Synapsids';
+  if(has('Avialae'))return 'Birds';
+  if(has('Dinosauria'))return 'Dinosaurs';
+  if(has('Pterosauria'))return 'Pterosaurs';
+  if(has('Crocodylomorpha'))return 'Crocodile relatives';
+  if(has('Sauropterygia')||has('Ichthyosauria')||has('Mosasauridae'))return 'Marine reptiles';
+  return 'Reptiles'}
+// A group goes in an animal group only if everything under it does; otherwise (e.g. Bilateria) it goes in the rest of the tree.
+const secOf=new Map();
+(function(){const kids=TREE.map(()=>[]);TREE.forEach(n=>{if(n.p>=0)kids[n.p].push(n.i)});
+  const sets=TREE.map(()=>null);
+  const walk=i=>{if(sets[i])return sets[i];const n=TREE[i];let s;
+    if(n.k==='genus')s=new Set([genusSection(n)]);
+    else{s=new Set();kids[i].forEach(k=>walk(k).forEach(x=>s.add(x)));if(!s.size)s.add(genusSection(n))}
+    return sets[i]=s};
+  TREE.forEach(n=>{const s=walk(n.i);secOf.set(n.t,s.size===1?[...s][0]:REST)})})();
+// Saved pages without their own box (e.g. Megalania, Ramapithecus) use the box they are linked to in entry-groups.js.
+function placeOf(name){let n=byTitle[name],ext=n?n.x:null;
+  if(!n){for(const [k,ms] of Object.entries(window.ANIMAL_ATLAS_ENTRY_GROUPS||{})){const m=(ms||[]).find(x=>x&&x.name===name);if(m&&byTitle[k]){n=byTitle[k];ext=/^extinct\b/i.test(m.subtitle||'')||n.x;break}}}
+  if(!n)return{sec:REST,part:REST};
+  const sec=secOf.get(n.t)||REST;return{sec,part:sec===REST?REST:(ext?'Extinct':'Living')}}
 const safe=/^(?:data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+|entry-images\/[A-Za-z0-9-]+\.(?:webp|jpg|png))$/;
 
 // While editing is on, pictures saved in this browser replace the published ones for the same entry (as in the info windows).
@@ -99,24 +132,28 @@ async function load(){
   for(const [n,e] of Object.entries(content.entries||{}))if(e&&Array.isArray(e.images))recs.set(n,e.images);
   for(const r of await localRecords())if(r&&typeof r.name==='string'&&Array.isArray(r.images))recs.set(r.name,r.images);
   pics=[];
-  for(const [n,imgs] of recs)imgs.forEach((im,i)=>{if(im&&typeof im.data==='string'&&safe.test(im.data))pics.push({name:n,i:i+1,of:imgs.length,src:im.data,cap:typeof im.caption==='string'?im.caption:'',sec:sectionOf[n]||OTHER})});
-  const rank=Object.fromEntries(ORDER.map((s,i)=>[s[0],i]));
-  pics.sort((a,b)=>(rank[a.sec]??99)-(rank[b.sec]??99)||a.name.localeCompare(b.name)||a.i-b.i);
+  for(const [n,imgs] of recs)imgs.forEach((im,i)=>{if(im&&typeof im.data==='string'&&safe.test(im.data)){const pl=placeOf(n);pics.push({name:n,i:i+1,of:imgs.length,src:im.data,cap:typeof im.caption==='string'?im.caption:'',sec:pl.sec,part:pl.part})}});
+  const rank=Object.fromEntries(ORDER.map((s,i)=>[s[0],i]));const prank=Object.fromEntries(PARTS.map((s,i)=>[s[0],i]));
+  pics.sort((a,b)=>prank[a.part]-prank[b.part]||(rank[a.sec]??99)-(rank[b.sec]??99)||a.name.localeCompare(b.name)||a.i-b.i);
   const sel=$('sec');sel.innerHTML='';
   const add=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.append(o)};
   add('all','All groups ('+pics.length+')');
   ORDER.forEach(([s,em])=>{const k=pics.filter(p=>p.sec===s).length;if(k)add(s,em+' '+s+' ('+k+')')});
+  {const k=pics.filter(p=>p.sec===REST).length;if(k)add(REST,'\u{1F333} '+REST+' ('+k+')')}
   render();
 }
 function render(){
-  const q=$('q').value.trim().toLowerCase(),sec=$('sec').value||'all';
-  shown=pics.filter(p=>(sec==='all'||p.sec===sec)&&(!q||p.name.toLowerCase().includes(q)||p.cap.toLowerCase().includes(q)));
+  const q=$('q').value.trim().toLowerCase(),sec=$('sec').value||'all',when=$('when').value||'all';
+  shown=pics.filter(p=>(sec==='all'||p.sec===sec)&&(when==='all'||p.part===when||(p.part===REST&&sec===REST))&&(!q||p.name.toLowerCase().includes(q)||p.cap.toLowerCase().includes(q)));
   const main=$('main');main.textContent='';
   $('total').textContent=shown.length+' picture'+(shown.length===1?'':'s');
   if(!shown.length){const d=document.createElement('p');d.className='empty';d.textContent=pics.length?'No pictures match.':'No pictures yet. Add them in an entry’s info window or on the flashcards.';main.append(d);return}
-  let grid=null,last=null;
+  let grid=null,last=null,lastPart=null;
+  const count=(f)=>{const k=shown.filter(f).length;return k+' picture'+(k===1?'':'s')};
   shown.forEach((p,idx)=>{
-    if(p.sec!==last){last=p.sec;const em=(ORDER.find(s=>s[0]===p.sec)||['','\u{1F9EC}'])[1];const h=document.createElement('h2');h.textContent=em+' '+p.sec+' ';const k=document.createElement('span');k.className='k';k.textContent=shown.filter(x=>x.sec===p.sec).length+' pictures';h.append(k);main.append(h);grid=document.createElement('div');grid.className='grid';main.append(grid)}
+    if(p.part!==lastPart){lastPart=p.part;last=null;const h=document.createElement('h2');h.className='part';h.textContent=(PARTS.find(x=>x[0]===p.part)||['',p.part])[1]+' ';const k=document.createElement('span');k.className='k';k.textContent=count(x=>x.part===p.part);h.append(k);main.append(h);
+      if(p.part===REST){grid=document.createElement('div');grid.className='grid';main.append(grid)}}
+    if(p.part!==REST&&p.sec!==last){last=p.sec;const em=(ORDER.find(s=>s[0]===p.sec)||['','\u{1F9EC}'])[1];const h=document.createElement('h3');h.textContent=em+' '+p.sec+' ';const k=document.createElement('span');k.className='k';k.textContent=count(x=>x.part===p.part&&x.sec===p.sec);h.append(k);main.append(h);grid=document.createElement('div');grid.className='grid';main.append(grid)}
     const f=document.createElement('figure');f.className='tile';f.tabIndex=0;f.setAttribute('role','button');
     const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.src=p.src;img.alt=p.cap||p.name;
     const c=document.createElement('figcaption');const nm=document.createElement('span');nm.className='nm';nm.textContent=p.name+(p.of>1?' ('+p.i+'/'+p.of+')':'');c.append(nm);
@@ -126,13 +163,13 @@ function render(){
     grid.append(f);
   });
 }
-function open(i){cur=(i+shown.length)%shown.length;const p=shown[cur];$('lbImg').src=p.src;$('lbImg').alt=p.cap||p.name;const cap=$('lbCap');cap.textContent=p.name+(p.cap&&p.cap!==p.name?' — '+p.cap:'');const s=document.createElement('small');s.textContent=p.sec+' · '+(cur+1)+' / '+shown.length;cap.append(s);$('lb').classList.add('open');$('lbX').focus()}
+function open(i){cur=(i+shown.length)%shown.length;const p=shown[cur];$('lbImg').src=p.src;$('lbImg').alt=p.cap||p.name;const cap=$('lbCap');cap.textContent=p.name+(p.cap&&p.cap!==p.name?' — '+p.cap:'');const s=document.createElement('small');s.textContent=(p.part===REST?REST:(p.part+' · '+p.sec))+' · '+(cur+1)+' / '+shown.length;cap.append(s);$('lb').classList.add('open');$('lbX').focus()}
 function close(){$('lb').classList.remove('open');cur=-1}
 $('lbX').onclick=close;$('lbP').onclick=e=>{e.stopPropagation();open(cur-1)};$('lbN').onclick=e=>{e.stopPropagation();open(cur+1)};
 $('lb').addEventListener('click',e=>{if(e.target===$('lb'))close()});
 document.addEventListener('keydown',e=>{if(cur<0)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')open(cur-1);else if(e.key==='ArrowRight')open(cur+1)});
 let sx=null;$('lb').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});$('lb').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)open(cur+(dx<0?1:-1))});
-$('q').addEventListener('input',render);$('sec').addEventListener('change',render);
+$('q').addEventListener('input',render);$('sec').addEventListener('change',render);$('when').addEventListener('change',render);
 $('note').textContent=editing?'Shows every published picture, plus any you have added in this browser that are not published yet. Click a picture to enlarge it; use the arrow keys or swipe to move through them.':'Every picture published in the Animal Atlas. Click a picture to enlarge it; use the arrow keys or swipe to move through them.';
 load();
 })();

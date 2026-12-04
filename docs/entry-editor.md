@@ -45,4 +45,4 @@ The Extinct Flashcards page (gear menu, then Flashcards) reads and adds images i
 
 ## Gallery
 
-`gallery.html` (gear menu, then Gallery) shows every picture on one scrolling page with the entry name and caption, grouped like the flashcards (entries that are not extinct genera go under "More of the tree"). While editing is enabled, pictures saved in this browser replace the published ones for the same entry, matching the information windows. It only reads storage, never writes.
+`gallery.html` (gear menu, then Gallery) shows every picture on one scrolling page with the entry name and caption, in three parts: extinct animals, then living animals, both grouped like the flashcards, then "The rest of the tree" (LUCA, bacteria, plants, fungi and big groups that span several animal groups). While editing is enabled, pictures saved in this browser replace the published ones for the same entry, matching the information windows. It only reads storage, never writes.

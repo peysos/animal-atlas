@@ -17,7 +17,7 @@ C:\Users\pkepe\OneDrive\Desktop\My computer\vibecode\Animal Atlas\
 | `entry-editor.js` | shared per-entry text/image editor and read-only information window |
 | `entry-content.js` | published content/configuration; editing still enabled. Since 2026-11-27 it holds the user's 184 published entries (219 pictures), written by `tools\publish-backup.ps1` |
 | `entry-images\` | the published pictures, one file per image (`<Name>-<n>.webp`), referenced by path from entry-content.js |
-| `gallery.html` | Gallery page (gear menu → 🖼️ Gallery on both charts, plus a link on the flashcards): every published picture, plus unpublished ones in this browser, grouped by flashcard section, with search and a full-screen viewer |
+| `gallery.html` | Gallery page (gear menu → 🖼️ Gallery on both charts, plus a link on the flashcards): every published picture, plus unpublished ones in this browser. Since 2026-12-04 it reads the tree from `twenty-questions-data.js` and shows three parts: extinct animals, living animals (both in the flashcard groups, worked out from each entry's ancestors like `build-flashcards.ps1`), then "The rest of the tree" (non-animals and groups whose descendants span several animal groups, e.g. Bilateria). Linked saved pages (entry-groups.js, e.g. Megalania → Varanus) use their box's group, and count as extinct when their saved subtitle starts with "extinct". Search, a group picker, an Extinct only / Living only picker and a full-screen viewer |
 | `tools\` | All build/verify PowerShell scripts (copied out of temp — treat these as the canonical copies) |
 | `backups\` | `*-v2.7.html` snapshot of both sites taken 2026-11-06 **before** the v2.8 color work |
 | `HANDOFF.md` | This file |
