@@ -1,6 +1,6 @@
 # HANDOFF — Animal Atlas Evolution Tree
 
-**Date of handoff:** 2026-12-03 · **Current version: v7.4**
+**Date of handoff:** 2026-12-03 · **Current version: v7.5**
 
 ## 1. Where the project is
 
@@ -31,7 +31,7 @@ Two synced interactive evolutionary-tree sites of animal life (plus context node
 - **Card site**: absolutely-positioned HTML cards + SVG elbow-path connectors (down → across the row gap → down, routed at `m=(p[4]+n[4])/2`). Search box with autocomplete (scientific names + rank word; common names via an alias map).
 - **D3 site**: `d3.stratify` + bezier links, `.n` nodes as `rect`s, same data, same search.
 
-**1182 taxa / 1181 links. No further removals without explicit consent; every retained node keeps a parent, exactly one root (LUCA).**
+**1184 taxa / 1183 links. No further removals without explicit consent; every retained node keeps a parent, exactly one root (LUCA).**
 
 ## 3. Data model
 
@@ -64,7 +64,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\serve-positions.ps1
 //   body: JSON.stringify(r.descendants().map(d=>({id:d.data.id,title:d.data.title,x:d.x,y:-d.y})))})
 # 3. generate the card file
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\rebuild-manual-full.ps1
-#    → must print: Manual nodes: 1182 · Bad parent indices: 0 · Overlapping card pairs: 0
+#    → must print: Manual nodes: 1184 · Bad parent indices: 0 · Overlapping card pairs: 0
 #      Only in manual: 0 · Only in D3: 0 · World: 60766 x 4550 · Root: LUCA parent=null
 # 4. cleanup (kills servers, DELETES positions.json)
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\stop-animaltree-servers.ps1
@@ -81,7 +81,7 @@ Notes:
 2. **Version badge** follows [VERSIONING.md](VERSIONING.md): +0.1 after five separate single-entry addition requests, or exactly once per batch request. Supporting taxonomy nodes are not extra requested animals; duplicates and non-addition edits do not count. Explicit version requests take precedence. Current **v6.2**, counter **0 / 5**, after the 2026-11-19 batch of Protocetus and Eobasileus. Next automatic +0.1 release is v6.3. Persist the ledger in VERSIONING.md and keep both badges/changelogs in sync.
 3. **Changelog**: clicking the badge opens a modal (closes via Close button, backdrop, or Escape). Every version gets a `What&rsquo;s new</h2><h3>vX.Y</h3>` section in **both** files. Insert newest before the current top section (`<h3>v6.2 &mdash;`).
 4. **Both files stay in full parity** (same taxa, titles, subtitles, ranks). The D3 file is the data source; the card file's `D` is generated.
-5. **After every change, verify on both live pages**: no console errors, 1182 cards / 1181 links, 0 card-card overlaps, 0 line-through-card hits, one root, full title parity. See §8 snippets.
+5. **After every change, verify on both live pages**: no console errors, 1184 cards / 1183 links, 0 card-card overlaps, 0 line-through-card hits, one root, full title parity. See §8 snippets.
 6. Badge wording of ranks: see `kindName` in both files (must list identical words).
 
 ## 6. Rank & color system (v3.4)
@@ -122,7 +122,7 @@ Kind = `S` field 5 (or card `D[2]`) → CSS class + search-display word:
 
 **Click behavior (v3.0, both sites) — user rule:** a border keeps its color whether clicked or not. Extinct entries always stay red; never turn a border white on click (v2.9 did this by misreading the request, and the user rejected it). Clicking adds `.active`, which shows a soft white glow outside the border until another entry is clicked; there is no toggle-off or click-background-to-clear. Hover must not change a border's color. Card site: `.card.active` sets the glow via `box-shadow` and a 2px border. D3 site: `G.on('click',…)` plus `.n.active rect`, which sets the glow via `filter:drop-shadow`.
 
-Current kind+accent census in `S` (1182): blank 1·domain 3·kingdom 2·kingdom+a-ext 1·clade 45·root 1·genus+a-ext 183·phylum 18·class 36·genus 364·clade+a-ext 9·class+a-ext 2·order 139·family 265·subphylum 7·subclass 4·superorder 6·order+a-ext 20·family+a-ext 63·suborder+a-ext 1·suborder 4·subfamily 2·tribe 2·subtribe 1·infraclass 2·subclass+a-ext 1 (blank = LUCA).
+Current kind+accent census in `S` (1184): blank 1·domain 3·kingdom 2·kingdom+a-ext 1·clade 45·root 1·genus+a-ext 184·phylum 18·class 36·genus 364·clade+a-ext 10·class+a-ext 2·order 139·family 265·subphylum 7·subclass 4·superorder 6·order+a-ext 20·family+a-ext 63·suborder+a-ext 1·suborder 4·subfamily 2·tribe 2·subtribe 1·infraclass 2·subclass+a-ext 1 (blank = LUCA).
 
 **Card name sizing (v5.5):** `fitCardNames()` measures the bold name (including an extinct dagger) with the rendered font and widens only cards that need it. Base widths remain 104px for families and 124px for other ranks; names stay on one line while subtitles wrap naturally. It runs after card creation and again after fonts are ready. The rebuild preserves this hand-maintained code. Verified all 1001 names fit, with no card overlaps or connector crossings.
 
@@ -194,6 +194,7 @@ Parity check: `r.descendants().map(d=>d.data.title).sort()` (D3) vs `[...new Set
 
 ## 10. Version history
 
+- **v7.5 (2026-12-03, batch release)** — 1184 taxa. Added Ostracodermi (extinct armored jawless fish, an informal grouping) under Vertebrata beside Cyclostomata and Gnathostomata, with Arandaspis inside it. Flashcards: 184. Card world 60766 x 4550.
 - **v7.4 (2026-12-03, fifth single addition)** — 1182 taxa. Added Uromastyx (spiny-tailed lizards) in Agamidae, the fifth separate single-entry addition since v7.3 (after Amphiumidae, Hemitheconyx, Amphicyonidae and Prototaxites), which triggered the bump; then Lampris (opahs) in Lampriformes as the first addition toward v7.5. Card world 60766 x 4550.
 - **v7.3 (2026-12-01, batch release)** — 1173 taxa (103 added) from a review of every major group: insect orders Mantodea, Blattodea, Phasmatodea, Ephemeroptera, Neuroptera, Siphonaptera, Phthiraptera; arachnid orders Opiliones, Solifugae, Amblypygi, Pseudoscorpiones; Euphausiacea, Copepoda and Branchiopoda (Triops, Artemia); Polyplacophora, Vampyroteuthis and the phyla Bryozoa, Brachiopoda, Nemertea, Chaetognatha; Holocephali and seven ray-finned orders; Macroscelidea, Afrosoricida, Dermoptera, Scandentia, Notoryctemorphia, Microbiotheria and the extinct Embrithopoda, Desmostylia (placement debated, under Afrotheria), Mesonychia, Hyaenodonta, Multituberculata and Andrewsarchus (under Cetartiodactyla, following recent work); eight bird orders and the great auk; Ornithischia sorted into Thyreophora, Ornithopoda and Marginocephalia (Ceratopsia + Pachycephalosauridae). Each new order has one or two representative genera. Flashcards: 182. Card world 60159 x 4550.
   - **Same version, 2026-12-01:** at the user's request the tadpole shrimp became the order Notostraca (subtitle "triops & tadpole shrimp") under Branchiopoda, holding Lepidurus and Triops. 1175 taxa; card world 60190 x 4550.

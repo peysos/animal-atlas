@@ -10,13 +10,17 @@ User rule, effective 2026-11-12. This replaces the earlier rule that every versi
 
 ## Current state
 
-- Current version: **v7.4**
-- Pending separate single-entry requests: **1 / 5**
-- Next automatic single-entry version bump: **v7.5**, after four more qualifying requests. A batch request can trigger it sooner.
+- Current version: **v7.5**
+- Pending separate single-entry requests: **0 / 5**
+- Next automatic single-entry version bump: **v7.6**, after five more qualifying requests. A batch request can trigger it sooner.
 
-## Current cycle — toward v7.5
+## Current cycle — toward v7.6
 
-1. 2026-12-03 — Lampris (opahs) in Lampriformes.
+No pending separate single-entry additions.
+
+## Completed release — v7.5
+
+The 2026-12-03 batch request added Ostracodermi (ostracoderms) and Arandaspis. This triggers exactly one +0.1 bump to v7.5 and starts a fresh counter at 0/5 toward v7.6. The single addition logged before it (Lampris, 1/5) is closed by this release.
 
 ## Completed release — v7.4
 

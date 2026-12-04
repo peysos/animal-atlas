@@ -119,7 +119,7 @@ Strength of each name: **whole description** (the box's subtitle, e.g. "octopuse
 
 Names are shown in their singular form; plurals work too.
 
-## Genera you can guess (547)
+## Genera you can guess (548)
 
 Guessing any of these names wins when that genus is the secret. "Is it a [name]?" works the same way. A dagger (†) marks extinct genera.
 
@@ -164,6 +164,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Apus | common swift |
 | Aquila | eagle, golden eagle |
 | Ara | macaw, parrot, scarlet macaw |
+| † Arandaspis | early armored jawless fish |
 | Arapaima | arapaima - pirarucu, pirarucu |
 | † Archaeoindris | gorilla-sized lemur |
 | † Archaeopteryx | early bird |
@@ -673,7 +674,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | † Zygolophodon | miocene mastodon |
 | † Zygomaturus | bull-sized diprotodontid |
 
-## Groups you can ask about (635)
+## Groups you can ask about (636)
 
 Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name listed.
 
@@ -1102,6 +1103,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Orycteropodidae | family | aardvark family |
 | Osteichthyes | clade | bony vertebrate |
 | Osteoglossiformes | order | bonytongue |
+| † Ostracodermi | clade | armored jawless fish, armored jawless fish - informal grouping, informal grouping, ostracoderm |
 | Ostreidae | family | oyster |
 | Otariidae | family | fur seal, sea lion |
 | Other eukaryotes | clade | protist lineage |
