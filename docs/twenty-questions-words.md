@@ -137,7 +137,7 @@ Strength of each name: **whole description** (the box's subtitle, e.g. "octopuse
 
 Names are shown in their singular form; plurals work too.
 
-## Genera you can guess (551)
+## Genera you can guess (555)
 
 Guessing any of these names wins when that genus is the secret. "Is it a [name]?" works the same way. A dagger (†) marks extinct genera.
 
@@ -304,6 +304,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Dendrobates | dyeing poison frog |
 | Desmodus | vampire bat |
 | † Desmostylus | hippo-like sea grazer |
+| † Diadectes | early giant plant-eater |
 | Dibamus | blind skink |
 | † Dickinsonia | ediacaran quilted animal |
 | Didelphis | american opossum, opossum, possum |
@@ -431,6 +432,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Lepisosteus | longnose, longnose gar, spotted gar |
 | Lepus | hare, jackrabbit, snowshoe hare |
 | Libellula | chaser dragonfly |
+| † Limnoscelis | large predatory diadectomorph |
 | Limulus | atlantic horseshoe crab, horseshoe crab |
 | † Liopleurodon | giant sea predator |
 | † Livyatan | raptorial sperm whale |
@@ -614,6 +616,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Scolopendra | tropical giant centipede |
 | Scomber | atlantic, atlantic mackerel, chub mackerel |
 | Setophaga | wood-warbler |
+| † Seymouria | reptile-like tetrapod |
 | † Sharovipteryx | hindwing glider |
 | † Shastasaurus | toothless giant ichthyosaur |
 | † Shonisaurus | bus-sized ichthyosaur |
@@ -687,6 +690,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | Vulpes | arctic fox, fennec fox, fox, red fox, true fox |
 | Vultur | andean condor, condor |
 | † Wakaleo | miocene marsupial lion |
+| † Westlothiana | early stem amniote, lizzie, lizzie the lizard |
 | † Wiwaxia | scaly cambrian slug |
 | Xenopus | african clawed frog |
 | Zaglossus | long-beaked echidna |
@@ -695,7 +699,7 @@ Guessing any of these names wins when that genus is the secret. "Is it a [name]?
 | † Zygolophodon | miocene mastodon |
 | † Zygomaturus | bull-sized diprotodontid |
 
-## Groups you can ask about (636)
+## Groups you can ask about (639)
 
 Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name listed.
 
@@ -897,6 +901,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Dermoptera | order | colugo, colugo - flying lemur, flying lemur |
 | † Desmostylia | order | desmostylian, desmostylian - placement debated, placement debated |
 | Deuterostomia | clade | deuterostome clade |
+| † Diadectomorpha | order | closest amniote relative |
 | Dibamia | clade | blind lizard |
 | † Dicraeosauridae | family | short-necked sauropod |
 | Didelphidae | family | opossum family |
@@ -1014,6 +1019,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | † Ichthyornithiformes | order | toothed seabird |
 | † Ichthyosauria | order | fish-shaped sea reptile |
 | † Ichthyosauridae | family | classic ichthyosaur |
+| † Ichthyostegalia | clade | early devonian tetrapod, early devonian tetrapod informal group, informal group |
 | Ictaluridae | family | north american catfish |
 | Iguania | clade | chameleon, dragon, iguana |
 | Iguanidae | family | iguana |
@@ -1229,6 +1235,7 @@ Ask "Is it a [name]?" or "Is it in [name]?" with the scientific name or any name
 | Ranidae | family | true frog |
 | † Rebbachisauridae | family | rebbachisaurid sauropod |
 | Reptilia | clade | all reptile, all reptile bird included, bird included |
+| Reptiliomorpha | clade | amniote, their stem relative |
 | † Rhamphorhynchidae | family | long-tailed pterosaur |
 | Rheidae | family | rhea |
 | Rhincodontidae | family | whale shark |

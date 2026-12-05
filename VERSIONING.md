@@ -10,13 +10,17 @@ User rule, effective 2026-11-12. This replaces the earlier rule that every versi
 
 ## Current state
 
-- Current version: **v7.6**
+- Current version: **v7.7**
 - Pending separate single-entry requests: **0 / 5**
-- Next automatic single-entry version bump: **v7.7**, after five more qualifying requests. A batch request can trigger it sooner.
+- Next automatic single-entry version bump: **v7.8**, after five more qualifying requests. A batch request can trigger it sooner.
 
-## Current cycle — toward v7.7
+## Current cycle — toward v7.8
 
 No pending separate single-entry additions.
+
+## Completed release — v7.7
+
+The 2026-12-05 batch request added Westlothiana and the stem amniotes Seymouria, Diadectes and Limnoscelis (with Reptiliomorpha and Diadectomorpha), and grouped Ichthyostega and Acanthostega under Ichthyostegalia. This triggers exactly one +0.1 bump to v7.7 and leaves the separate-entry counter at 0/5 toward v7.8.
 
 ## Completed release — v7.6
 

@@ -270,3 +270,7 @@ Zalophus|S|0|C|4|0|300|5|0|0|0
 Zhuchengtyrannus|L|0|C|2|0|6000|74|70|0|1
 Zygolophodon|L|0|H|4|0|5000|20|5|0|0
 Zygomaturus|L|0|H|4|0|500|3|0.04|0|0
+Westlothiana|L|0|I|4|0|0.05|338|336|0|1
+Seymouria|L|0|I|4|0|3|299|272|0|1
+Diadectes|L|0|H|4|0|80|305|272|0|1
+Limnoscelis|L|0|C|4|0|30|307|299|0|1
